@@ -52,7 +52,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         setUpdateMessage(`Yeni sürüm (${res.updateInfo.version}) indiriliyor...`);
       } else {
         setUpdateStatus("latest");
-        setUpdateMessage(`Uygulama güncel (v.${__APP_VERSION__})`);
+        setUpdateMessage(`Uygulama güncel (${__APP_VERSION__})`);
       }
     } catch {
       setUpdateStatus("error");
@@ -346,7 +346,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <div className="flex items-center space-x-2.5">
                   <h3 className="font-semibold text-nwhite text-sm">{t.aboutTitle}</h3>
                   <span className="text-[11px] text-n8e95a5 font-mono select-all">
-                    v.{__APP_VERSION__}
+                    {__APP_VERSION__}
                   </span>
                   <button
                     type="button"

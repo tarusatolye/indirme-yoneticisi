@@ -567,7 +567,20 @@ class SegmentedDownloader {
     if (item.referrer) args.push('--referer', item.referrer);
     if (item.user_agent) args.push('--user-agent', item.user_agent);
 
-    args.push(item.url);
+    if (item.cookies) args.push('--add-headers', `Cookie:${item.cookies}`);
+
+    // blob: URLs only exist inside the browser tab; yt-dlp cannot open them.
+    // Fall back to the page that played the video (its media is resolved by yt-dlp's extractors).
+    let targetUrl = item.url;
+    if (/^blob:/i.test(targetUrl || '')) {
+      if (item.referrer && /^https?:/i.test(item.referrer)) {
+        targetUrl = item.referrer;
+      } else {
+        this.emitError(id, 'Bu video tarayıcıya özel (blob) bir adres; sayfa adresi alınamadı. Videoyu sayfada oynatıp eklentiden tekrar gönderin.');
+        return;
+      }
+    }
+    args.push(targetUrl);
 
     let stderr = '';
     let lastPrintedFile = null;
