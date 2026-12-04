@@ -49,7 +49,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         setUpdateMessage("Geliştirici modunda güncelleme denetlenemez.");
       } else if (res && res.updateInfo && res.updateInfo.version) {
         setUpdateStatus("downloading");
-        setUpdateMessage(`Yeni sürüm (v${res.updateInfo.version}) indiriliyor...`);
+        setUpdateMessage(`Yeni sürüm (${res.updateInfo.version}) indiriliyor...`);
       } else {
         setUpdateStatus("latest");
         setUpdateMessage(`Uygulama güncel (v.${__APP_VERSION__})`);

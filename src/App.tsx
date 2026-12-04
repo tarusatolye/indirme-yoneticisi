@@ -635,7 +635,7 @@ export const App: React.FC = () => {
           <div className="flex-1 min-w-0">
             <h4 className="text-xs font-semibold text-nwhite">Yeni Sürüm Hazır!</h4>
             <p className="text-[11px] text-na0a7b6 mt-0.5 leading-relaxed">
-              İndirme Yöneticisi v{updateDownloadedVersion} indirildi. Güncellemeyi tamamlamak için yeniden başlatın.
+              İndirme Yöneticisi {updateDownloadedVersion} indirildi. Güncellemeyi tamamlamak için yeniden başlatın.
             </p>
             {updateError && (
               <p className="text-[11px] text-red-400 mt-1.5 leading-relaxed break-words">
