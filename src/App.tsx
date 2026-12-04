@@ -546,7 +546,7 @@ export const App: React.FC = () => {
           title="Tarayıcı Eklentisi Ayarları"
         >
           <span className="text-[11px] font-mono text-n8e95a5 select-all">
-            v.{__APP_VERSION__}
+            {__APP_VERSION__}
           </span>
           <div
             className={`w-2 h-2 rounded-full shadow-sm transition-all ${
