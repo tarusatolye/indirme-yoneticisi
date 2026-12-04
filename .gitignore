@@ -6,6 +6,7 @@ dist/
 build/*
 !build/license.txt
 !build/entitlements.mac.plist
+!build/icon.icns
 !build/installer.nsh
 Tools/
 DerivedData/
