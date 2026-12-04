@@ -5,7 +5,7 @@ const t = (k, subs) => { try { return api.i18n.getMessage(k, subs) || k; } catch
 
 document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
 document.documentElement.lang = (() => { try { return api.i18n.getUILanguage(); } catch { return 'en'; } })();
-try { if ($('extVer') && api.runtime?.getManifest) $('extVer').textContent = 'v' + api.runtime.getManifest().version; } catch {}
+try { if ($('extVer') && api.runtime?.getManifest) $('extVer').textContent = api.runtime.getManifest().version; } catch {}
 
 
 // Firefox's browser.runtime.sendMessage only returns a promise (a callback argument is rejected).
