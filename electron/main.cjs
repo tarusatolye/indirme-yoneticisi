@@ -30,13 +30,18 @@ let settings = {
   port: 48213,
   ytdlp_path: 'yt-dlp',
   language: 'tr',
-  theme: 'system'
+  theme: 'system',
+  start_at_login: false,
+  auto_update_check: true
 };
 
 if (fs.existsSync(settingsJsonPath)) {
   try {
     const loaded = JSON.parse(fs.readFileSync(settingsJsonPath, 'utf8'));
     settings = { ...settings, ...loaded };
+    // Eski üç değerli tema (açık/koyu) → Ayarlar kitinin tema kimlikleri.
+    if (settings.theme === 'light') settings.theme = 'modern';
+    else if (settings.theme === 'dark') settings.theme = 'karanlik';
   } catch (e) {
     console.error('Failed to load settings:', e);
   }
@@ -107,11 +112,22 @@ function getFileNameFromUrl(url) {
 }
 
 let mainWindow = null;
+let settingsWindow = null;
 
+// Olay, açık tüm pencerelere (ana pencere + Ayarlar penceresi) gider.
 function emitTauriEvent(event, payload) {
-  if (mainWindow && !mainWindow.isDestroyed()) {
-    mainWindow.webContents.send('tauri-event', { event, payload });
+  for (const win of BrowserWindow.getAllWindows()) {
+    if (!win.isDestroyed()) {
+      win.webContents.send('tauri-event', { event, payload });
+    }
   }
+}
+
+// Güncelleme durumu (Ayarlar > Hakkında > GuncellemeKarti `GuncellemeDurumu` biçimi).
+let updateState = { kind: 'idle' };
+function setUpdateState(next) {
+  updateState = next;
+  emitTauriEvent('update_state', updateState);
 }
 
 function sanitizeFileName(name) {
@@ -355,8 +371,26 @@ ipcMain.handle('tauri-invoke', async (_e, cmd, args) => {
       const newSettings = args.newSettings || args.settings || {};
       settings = { ...settings, ...newSettings };
       saveSettingsFile();
+      applyLoginItem();
+      emitTauriEvent('settings_changed', settings);
       return settings;
     }
+
+    case 'get_app_info':
+      return { version: app.getVersion(), configPath: settingsJsonPath, packaged: app.isPackaged };
+
+    case 'open_settings':
+      openSettingsWindow();
+      return true;
+
+    case 'open_external': {
+      const url = String(args?.url || '');
+      if (/^https:\/\//i.test(url)) shell.openExternal(url);
+      return true;
+    }
+
+    case 'get_update_state':
+      return updateState;
 
     case 'add_download': {
       const payload = args.payload;
@@ -456,14 +490,16 @@ ipcMain.handle('tauri-invoke', async (_e, cmd, args) => {
 
     case 'check_for_updates': {
       if (!app.isPackaged) {
-        return { status: 'dev_mode', message: 'Geliştirici modunda güncelleme denetlenemez.' };
+        setUpdateState({ kind: 'error', message: 'Geliştirici modunda güncelleme denetlenemez.' });
+        return updateState;
       }
+      // Durumu autoUpdater olayları (checking-for-update, update-not-available, …) ilerletir.
       try {
-        const res = await autoUpdater.checkForUpdates();
-        return { status: 'checked', updateInfo: res ? res.updateInfo : null };
+        await autoUpdater.checkForUpdates();
       } catch (err) {
-        return { status: 'error', error: err ? err.message : String(err) };
+        setUpdateState({ kind: 'error', message: err ? err.message : String(err) });
       }
+      return updateState;
     }
 
     case 'restart_and_update': {
@@ -540,6 +576,50 @@ ipcMain.handle('tauri-invoke', async (_e, cmd, args) => {
       return null;
   }
 });
+
+// Ayarlar modal değil, ayrı pencere (masaüstü standardı §3A): 780×600, en az 680×480.
+const AYAR_PENCERE = { width: 780, height: 600, minWidth: 680, minHeight: 480 };
+
+function applyLoginItem() {
+  if (!app.isPackaged) return; // geliştirme sırasında Electron çalıştırıcısı oturum açılışına eklenmez
+  try {
+    app.setLoginItemSettings({ openAtLogin: !!settings.start_at_login });
+  } catch (e) {
+    console.error('Failed to set login item:', e);
+  }
+}
+
+function openSettingsWindow() {
+  if (settingsWindow && !settingsWindow.isDestroyed()) {
+    if (settingsWindow.isMinimized()) settingsWindow.restore();
+    settingsWindow.focus();
+    return;
+  }
+  settingsWindow = new BrowserWindow({
+    ...AYAR_PENCERE,
+    resizable: true,
+    title: settings.language === 'en' ? 'Settings' : 'Ayarlar',
+    icon: path.join(__dirname, '..', 'docs', 'icon.png'),
+    backgroundColor: '#1e2124',
+    show: false,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.cjs'),
+      contextIsolation: true,
+      nodeIntegration: false
+    }
+  });
+  settingsWindow.setMenuBarVisibility(false);
+  settingsWindow.once('ready-to-show', () => settingsWindow && settingsWindow.show());
+  const distPath = path.join(__dirname, '..', 'dist', 'ayarlar.html');
+  if (fs.existsSync(distPath)) {
+    settingsWindow.loadFile(distPath);
+  } else {
+    settingsWindow.loadURL('http://localhost:5173/ayarlar.html');
+  }
+  settingsWindow.on('closed', () => {
+    settingsWindow = null;
+  });
+}
 
 function createWindow() {
   Menu.setApplicationMenu(null); // Remove default File/Edit menu
@@ -622,11 +702,25 @@ let updateDownloaded = false;
 autoUpdater.autoDownload = true;
 autoUpdater.autoInstallOnAppQuit = true;
 
+autoUpdater.on('checking-for-update', () => {
+  setUpdateState({ kind: 'checking' });
+});
+
 autoUpdater.on('update-available', (info) => {
   emitTauriEvent('update_available', {
     version: info.version,
     releaseNotes: info.releaseNotes
   });
+  setUpdateState({ kind: 'downloading', version: info.version, percent: null });
+});
+
+autoUpdater.on('update-not-available', () => {
+  setUpdateState({ kind: 'none' });
+});
+
+autoUpdater.on('download-progress', (p) => {
+  const version = updateState.version || '';
+  setUpdateState({ kind: 'downloading', version, percent: Math.round(p.percent || 0) });
 });
 
 autoUpdater.on('update-downloaded', (info) => {
@@ -634,6 +728,7 @@ autoUpdater.on('update-downloaded', (info) => {
   emitTauriEvent('update_downloaded', {
     version: info.version
   });
+  setUpdateState({ kind: 'ready', version: info.version });
 });
 
 autoUpdater.on('error', (err) => {
@@ -646,9 +741,13 @@ autoUpdater.on('error', (err) => {
       message: err ? err.message : 'Güncelleme hatası'
     });
   }
+  if (updateState.kind === 'checking' || updateState.kind === 'downloading') {
+    setUpdateState({ kind: 'error', message: err ? err.message : 'Güncelleme hatası' });
+  }
 });
 
 app.whenReady().then(() => {
+  applyLoginItem();
   prepareExtensionDirectory();
   createWindow();
 
@@ -662,11 +761,13 @@ app.whenReady().then(() => {
   if (app.isPackaged) {
     // Check after 5 seconds on launch
     setTimeout(() => {
+      if (settings.auto_update_check === false) return;
       autoUpdater.checkForUpdates().catch((e) => console.log('Auto-update check on launch error:', e));
     }, 5000);
 
     // Periodic check every 1 hour
     setInterval(() => {
+      if (settings.auto_update_check === false) return;
       autoUpdater.checkForUpdates().catch((e) => console.log('Hourly update check error:', e));
     }, 60 * 60 * 1000);
   }

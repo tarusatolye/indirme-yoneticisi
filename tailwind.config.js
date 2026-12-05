@@ -6,7 +6,11 @@ export default {
   ],
   theme: {
     extend: {
+      // Kabuk Combobox.tsx (Tailwind v4 @theme eşlemesi) için: px-m, gap-xs, text-nano, text-danger …
+      spacing: { xs: '6px', s: '8px', m: '12px', l: '16px', xl: '24px' },
+      fontSize: { nano: '9px', tiny: '10px' },
       colors: {
+        danger: 'var(--danger)',
         nwhite: 'rgb(var(--nwhite) / <alpha-value>)',
         n2c374d: 'rgb(var(--n2c374d) / <alpha-value>)',
         n28395a: 'rgb(var(--n28395a) / <alpha-value>)',

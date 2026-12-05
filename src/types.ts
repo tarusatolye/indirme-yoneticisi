@@ -56,6 +56,8 @@ export interface AppSettings {
   language: "tr" | "en";
   theme?: ThemeMode;
   autoCloseDetail?: boolean;
+  start_at_login?: boolean;
+  auto_update_check?: boolean;
 }
 
 export interface AddDownloadPayload {
@@ -77,4 +79,4 @@ export interface ExtensionInfo {
   port: number;
 }
 
-export type ThemeMode = "system" | "light" | "dark";
+export type ThemeMode = "system" | "karanlik" | "modern" | "sage" | "ocean" | "forest" | "sunset" | "violet" | "sand";

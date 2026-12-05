@@ -14,7 +14,8 @@ function kaynaklar(dir) {
 test('arayüzde yerel select, alert ve confirm kullanılmaz', () => {
   const kaba = [];
   for (const f of kaynaklar(path.join(__dirname, '..', 'src'))) {
-    const s = fs.readFileSync(f, 'utf8');
+    // Yorum satırları sayılmaz (kit dosyaları «yerel <select> yok» diye anar).
+    const s = fs.readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     if (/<select[\s>]/.test(s)) kaba.push(`${f}: <select>`);
     if (/\b(window\.)?(alert|confirm)\(/.test(s)) kaba.push(`${f}: alert/confirm`);
   }
@@ -88,4 +89,43 @@ test('tema: varsayılan sistem, açık palet tanımlı, nötr renkler sabit hex 
     if (/\b(bg|text|border)-\[#(181a1e|8e95a5|343a46)\]/.test(fs.readFileSync(f, 'utf8'))) kaba.push(f);
   }
   assert.deepEqual(kaba, []);
+});
+
+test('Ayarlar modal değil, ayrı pencere: kit kopyası, 780×600 pencere, anında kayıt', () => {
+  const kok = path.join(__dirname, '..');
+  const oku = (...p) => fs.readFileSync(path.join(kok, ...p), 'utf8');
+  // Eski modal ve Kaydet/Vazgeç yok.
+  assert.ok(!fs.existsSync(path.join(kok, 'src', 'components', 'SettingsModal.tsx')));
+  assert.ok(!/SettingsModal/.test(oku('src', 'App.tsx')));
+  assert.ok(!/settingsModal\.(save|cancel)/.test(oku('src', 'AyarlarPenceresi.tsx')));
+  // Kit dosyaları ve kabuk bağımlılıkları yerinde.
+  for (const f of ['AyarlarSayfasi', 'AyarBolumu', 'AyarSatiri', 'Anahtar', 'Secim', 'Dugme', 'SekmeSimgeleri', 'TemaBolumu',
+    'GenelBolumu', 'GuncellemeKarti', 'HakkindaBolumu']) {
+    assert.ok(fs.existsSync(path.join(kok, 'src', 'components', 'ayarlar', `${f}.tsx`)), `${f}.tsx yok`);
+  }
+  for (const f of ['src/components/ayarlar/ayarlar.i18n.ts', 'src/components/ayarlar/index.ts', 'src/styles/tarus-masaustu-ayarlar.css',
+    'src/components/ui/Combobox.tsx', 'src/utils/turkce.ts']) {
+    assert.ok(fs.existsSync(path.join(kok, f)), `${f} yok`);
+  }
+  // Ayrı pencere, standart boyut (AYAR_PENCERE ile aynı).
+  const kit = oku('src', 'components', 'ayarlar', 'AyarlarSayfasi.tsx');
+  assert.match(kit, /genislik: 780, yukseklik: 600, enAzGenislik: 680, enAzYukseklik: 480/);
+  const main = oku('electron', 'main.cjs');
+  assert.match(main, /AYAR_PENCERE = \{ width: 780, height: 600, minWidth: 680, minHeight: 480 \}/);
+  assert.match(main, /case 'open_settings'/);
+  assert.match(oku('vite.config.ts'), /ayarlar: resolve\(__dirname, "ayarlar\.html"\)/);
+  // Sekmeler: Tema ilk (kit), Genel, eklenti, Hakkında + güncelleme kartı; anında kayıt.
+  const pencere = oku('src', 'AyarlarPenceresi.tsx');
+  assert.match(pencere, /tur: "eklenti"/);
+  assert.match(pencere, /<GuncellemeKarti/);
+  assert.match(pencere, /invoke\("save_settings"/);
+});
+
+test('güncelleme durumu electron-updater olaylarından üretilir', () => {
+  const main = fs.readFileSync(path.join(__dirname, '..', 'electron', 'main.cjs'), 'utf8');
+  for (const olay of ['checking-for-update', 'update-available', 'update-not-available', 'download-progress', 'update-downloaded']) {
+    assert.match(main, new RegExp(`autoUpdater\\.on\\('${olay}'`), olay);
+  }
+  assert.match(main, /case 'get_update_state'/);
+  assert.match(main, /auto_update_check === false/);
 });

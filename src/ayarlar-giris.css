@@ -1,0 +1,11 @@
+/* Ayarlar penceresi stil girişi. Yükleme sırası: tailwind (index.css) → kabuk taban → tarus → bilesen →
+   tema yaması → atomik → Ayarlar kiti. `@import` Vite'ta satır içine alınır; kabuk dosyalarındaki
+   `@layer` blokları böylece Tailwind v3'ün tek CSS'inde çözülür. Uygulamaya özgü stil `ayarlar-uygulama.css`'te. */
+@import "./index.css";
+@import "./styles/tarus-taban.css";
+@import "./styles/tarus.css";
+@import "./styles/tarus-bilesen.css";
+@import "./styles/tarus-tema-yamasi.css";
+@import "./styles/tarus-atomik.css";
+@import "./styles/tarus-masaustu-ayarlar.css";
+@import "./ayarlar-uygulama.css";

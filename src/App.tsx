@@ -19,11 +19,11 @@ import { DownloadItem, AppSettings, AddDownloadPayload, ExtensionInfo } from "./
 import { Sidebar } from "./components/Sidebar";
 import { DownloadTable } from "./components/DownloadTable";
 import { AddDownloadModal } from "./components/AddDownloadModal";
-import { SettingsModal } from "./components/SettingsModal";
 import { SegmentsModal } from "./components/SegmentsModal";
 import { ExtensionModal } from "./components/ExtensionModal";
 import { ConfirmModal } from "./components/ConfirmModal";
 import { translations } from "./i18n";
+import { temaUygula } from "./tema";
 
 export const App: React.FC = () => {
   const [items, setItems] = useState<DownloadItem[]>([]);
@@ -43,25 +43,14 @@ export const App: React.FC = () => {
   const [clearAllConfirmOpen, setClearAllConfirmOpen] = useState(false);
 
   const [isAddOpen, setIsAddOpen] = useState(false);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isExtensionOpen, setIsExtensionOpen] = useState(false);
   const [extensionInfo, setExtensionInfo] = useState<ExtensionInfo | null>(null);
   const [detailItem, setDetailItem] = useState<DownloadItem | null>(null);
   const [updateDownloadedVersion, setUpdateDownloadedVersion] = useState<string | null>(null);
   const [updateError, setUpdateError] = useState<string | null>(null);
 
-  // Tema: sistem seçiliyken işletim sistemi temasını izler.
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: light)");
-    const apply = () => {
-      const mode = settings.theme || "system";
-      const light = mode === "light" || (mode === "system" && mq.matches);
-      document.documentElement.dataset.theme = light ? "light" : "dark";
-    };
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, [settings.theme]);
+  // Tema: kabuk tema sınıfı + data-theme; sistem seçiliyken işletim sistemini izler.
+  useEffect(() => temaUygula(settings.theme), [settings.theme]);
 
   const lang = settings.language || "tr";
   const t = translations[lang];
@@ -128,6 +117,10 @@ export const App: React.FC = () => {
       setDetailItem((curr) => (curr && curr.id === event.payload ? null : curr));
     });
 
+    const unlistenSettings = listen<AppSettings>("settings_changed", (event) => {
+      setSettings(event.payload);
+    });
+
     const unlistenUpdateDownloaded = listen<{ version: string }>("update_downloaded", (event) => {
       setUpdateDownloadedVersion(event.payload?.version || "Yeni");
     });
@@ -162,6 +155,7 @@ export const App: React.FC = () => {
       unlistenAdd.then((f) => f());
       unlistenUpdate.then((f) => f());
       unlistenDelete.then((f) => f());
+      unlistenSettings.then((f) => f());
       unlistenUpdateDownloaded.then((f) => f());
       unlistenUpdateError.then((f) => f());
       unlistenExtStatus.then((f) => f());
@@ -266,11 +260,6 @@ export const App: React.FC = () => {
       fileName: item.fileName,
       isVideo: item.kind === "video" || item.category === "video",
     });
-  };
-
-  const handleSaveSettings = async (newSettings: AppSettings) => {
-    setSettings(newSettings);
-    await invoke("save_settings", { newSettings });
   };
 
   const handlePauseAll = () => {
@@ -488,7 +477,7 @@ export const App: React.FC = () => {
           </button>
 
           <button
-            onClick={() => setIsSettingsOpen(true)}
+            onClick={() => invoke("open_settings")}
             title={t.toolbar.settings}
             className="p-1.5 text-ncfd3dc hover:text-nwhite hover:bg-n383f4b rounded transition-colors"
           >
@@ -607,14 +596,6 @@ export const App: React.FC = () => {
           onCancel={() => setClearAllConfirmOpen(false)}
         />
       )}
-
-      <SettingsModal
-        isOpen={isSettingsOpen}
-        onClose={() => setIsSettingsOpen(false)}
-        settings={settings}
-        onSave={handleSaveSettings}
-        lang={lang}
-      />
 
       <SegmentsModal
         item={detailItem}
