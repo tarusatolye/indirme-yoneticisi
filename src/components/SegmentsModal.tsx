@@ -110,9 +110,10 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
           </div>
           <button
             onClick={onClose}
+            aria-label={translations[lang].extensionModal.close}
             className="text-n8e95a5 hover:text-nwhite p-1 rounded hover:bg-n343a46 transition-colors"
           >
-            <X size={15} />
+            <X size={16} />
           </button>
         </div>
 

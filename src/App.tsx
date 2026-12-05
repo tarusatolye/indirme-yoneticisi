@@ -24,6 +24,7 @@ import { ExtensionModal } from "./components/ExtensionModal";
 import { ConfirmModal } from "./components/ConfirmModal";
 import { translations } from "./i18n";
 import { temaUygula } from "./tema";
+import { useEscape } from "./useEscape";
 
 export const App: React.FC = () => {
   const [items, setItems] = useState<DownloadItem[]>([]);
@@ -51,6 +52,11 @@ export const App: React.FC = () => {
 
   // Tema: kabuk tema sınıfı + data-theme; sistem seçiliyken işletim sistemini izler.
   useEffect(() => temaUygula(settings.theme), [settings.theme]);
+
+  // Modallar Escape ile kapanır (onay penceresi kendi Escape'ini işler).
+  useEscape(isAddOpen, () => setIsAddOpen(false));
+  useEscape(isExtensionOpen, () => setIsExtensionOpen(false));
+  useEscape(!!detailItem, () => setDetailItem(null));
 
   const lang = settings.language || "tr";
   const t = translations[lang];
@@ -359,6 +365,7 @@ export const App: React.FC = () => {
           <button
             onClick={() => setIsAddOpen(true)}
             title={t.toolbar.addUrl}
+            aria-label={t.toolbar.addUrl}
             className="p-1.5 text-ncfd3dc hover:text-nwhite hover:bg-n383f4b rounded transition-colors"
           >
             <div className="relative">
@@ -370,17 +377,19 @@ export const App: React.FC = () => {
           <button
             onClick={handleResumeAll}
             title={t.toolbar.startQueue}
+            aria-label={t.toolbar.startQueue}
             className="p-1.5 text-ncfd3dc hover:text-nwhite hover:bg-n383f4b rounded transition-colors"
           >
-            <Play size={15} />
+            <Play size={16} />
           </button>
 
           <button
             onClick={handlePauseAll}
             title={t.toolbar.stopAll}
+            aria-label={t.toolbar.stopAll}
             className="p-1.5 text-ncfd3dc hover:text-nwhite hover:bg-n383f4b rounded transition-colors"
           >
-            <Square size={14} />
+            <Square size={16} />
           </button>
 
           {/* Clear Dropdown Menu */}
@@ -389,16 +398,18 @@ export const App: React.FC = () => {
               <button
                 onClick={handleClearFinished}
                 title={t.toolbar.clearFinished}
+                aria-label={t.toolbar.clearFinished}
                 className="p-1.5 text-ncfd3dc hover:text-nwhite hover:bg-n383f4b rounded-l transition-colors"
               >
-                <Trash2 size={15} />
+                <Trash2 size={16} />
               </button>
               <button
                 onClick={() => setClearMenuOpen(!clearMenuOpen)}
                 title="Temizleme Seçenekleri"
+                aria-label="Temizleme Seçenekleri"
                 className="p-1 text-n8e95a5 hover:text-nwhite hover:bg-n383f4b rounded-r border-l border-n373d47 transition-colors"
               >
-                <ChevronDown size={11} />
+                <ChevronDown size={16} />
               </button>
             </div>
 
@@ -443,9 +454,10 @@ export const App: React.FC = () => {
               <button
                 onClick={handleDeleteSelected}
                 title={`${t.toolbar.deleteSelected} (${selectedIds.length})`}
+                aria-label={`${t.toolbar.deleteSelected} (${selectedIds.length})`}
                 className="flex items-center space-x-1 px-2 py-1 text-xs bg-red-950/60 hover:bg-red-900/80 text-red-300 rounded border border-red-800/60 transition-colors"
               >
-                <Trash2 size={13} />
+                <Trash2 size={16} />
                 <span>{selectedIds.length}</span>
               </button>
             </>
@@ -455,6 +467,7 @@ export const App: React.FC = () => {
 
           <button
             onClick={() => setIsExtensionOpen(true)}
+            aria-label={t.toolbar.extension}
             title={
               extensionInfo?.isConnected
                 ? `${t.toolbar.extension} (${t.statusBar.extensionConnected})`
@@ -466,7 +479,7 @@ export const App: React.FC = () => {
                 : "text-ncfd3dc hover:text-nwhite hover:bg-n383f4b"
             }`}
           >
-            <Puzzle size={15} />
+            <Puzzle size={16} />
             <span
               className={`absolute top-1 right-1 w-2 h-2 rounded-full border border-n2b3038 ${
                 extensionInfo?.isConnected
@@ -479,15 +492,16 @@ export const App: React.FC = () => {
           <button
             onClick={() => invoke("open_settings")}
             title={t.toolbar.settings}
+            aria-label={t.toolbar.settings}
             className="p-1.5 text-ncfd3dc hover:text-nwhite hover:bg-n383f4b rounded transition-colors"
           >
-            <SettingsIcon size={15} />
+            <SettingsIcon size={16} />
           </button>
         </div>
 
         {/* Search Bar matching docs/main.png */}
         <div className="relative w-56">
-          <Search size={14} className="absolute left-2.5 top-2 text-n8e95a5" />
+          <Search size={16} className="absolute left-2.5 top-2 text-n8e95a5" />
           <input
             type="text"
             value={searchQuery}
@@ -558,12 +572,12 @@ export const App: React.FC = () => {
         {/* Stats on the right */}
         <div className="flex items-center space-x-4 text-[12px] text-na0a7b6 font-mono">
           <div className="flex items-center space-x-1.5" title="Total downloads">
-            <List size={14} className="text-n8e95a5" />
+            <List size={16} className="text-n8e95a5" />
             <span>{items.length}</span>
           </div>
 
           <div className="flex items-center space-x-1.5" title="Total download speed">
-            <CloudDownload size={14} className="text-n8e95a5" />
+            <CloudDownload size={16} className="text-n8e95a5" />
             <span>{formatTotalSpeed(totalSpeed)}</span>
           </div>
         </div>
@@ -611,7 +625,7 @@ export const App: React.FC = () => {
       {(updateDownloadedVersion || updateError) && (
         <div className="fixed bottom-10 right-4 z-50 bg-[#1e232d] border border-blue-500/60 shadow-2xl rounded-lg p-3.5 max-w-sm flex items-start space-x-3 backdrop-blur-md">
           <div className="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
-            <CloudDownload size={18} />
+            <CloudDownload size={16} />
           </div>
           <div className="flex-1 min-w-0">
             <h4 className="text-xs font-semibold text-nwhite">Yeni Sürüm Hazır!</h4>

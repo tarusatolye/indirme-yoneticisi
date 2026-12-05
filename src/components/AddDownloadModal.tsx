@@ -52,14 +52,15 @@ export const AddDownloadModal: React.FC<AddDownloadModalProps> = ({
         {/* Header */}
         <div className="h-9 px-4 bg-n1e2126 border-b border-n323843 flex items-center justify-between select-none">
           <div className="flex items-center space-x-2">
-            <Link2 size={14} className="text-blue-400" />
+            <Link2 size={16} className="text-blue-400" />
             <span className="font-medium text-nwhite">{t.title}</span>
           </div>
           <button
             onClick={onClose}
+            aria-label={t.cancel}
             className="text-n8e95a5 hover:text-nwhite p-1 rounded hover:bg-n343a46 transition-colors"
           >
-            <X size={14} />
+            <X size={16} />
           </button>
         </div>
 

@@ -47,7 +47,7 @@ export function Combobox<T extends string | number>({ value, options, onChange, 
         className="w-full flex items-center justify-between bg-n181a1e border border-n343a46 rounded-md px-3 py-1.5 text-xs text-nwhite text-left focus:outline-none focus:border-blue-500 transition-colors"
       >
         <span className="truncate">{selected?.label ?? ""}</span>
-        <ChevronDown size={14} className="text-n8e95a5 shrink-0 ml-2" />
+        <ChevronDown size={16} className="text-n8e95a5 shrink-0 ml-2" />
       </button>
       {open && (
         <ul
@@ -66,7 +66,7 @@ export function Combobox<T extends string | number>({ value, options, onChange, 
                 className="w-full flex items-center justify-between px-3 py-1.5 text-xs text-left text-nwhite hover:bg-n2c374d"
               >
                 <span>{o.label}</span>
-                {o.value === value && <Check size={14} className="text-blue-400" />}
+                {o.value === value && <Check size={16} className="text-blue-400" />}
               </button>
             </li>
           ))}

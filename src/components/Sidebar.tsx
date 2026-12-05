@@ -47,13 +47,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const categories: { id: FileCategory; label: string; icon: React.ReactNode }[] = [
-    { id: "image", label: t.sidebar.image, icon: <ImageIcon size={15} /> },
-    { id: "music", label: t.sidebar.music, icon: <Music size={15} /> },
-    { id: "video", label: t.sidebar.video, icon: <Film size={15} /> },
-    { id: "apps", label: t.sidebar.apps, icon: <LayoutGrid size={15} /> },
-    { id: "document", label: t.sidebar.document, icon: <FileText size={15} /> },
-    { id: "compressed", label: t.sidebar.compressed, icon: <Archive size={15} /> },
-    { id: "other", label: t.sidebar.other, icon: <File size={15} /> },
+    { id: "image", label: t.sidebar.image, icon: <ImageIcon size={16} /> },
+    { id: "music", label: t.sidebar.music, icon: <Music size={16} /> },
+    { id: "video", label: t.sidebar.video, icon: <Film size={16} /> },
+    { id: "apps", label: t.sidebar.apps, icon: <LayoutGrid size={16} /> },
+    { id: "document", label: t.sidebar.document, icon: <FileText size={16} /> },
+    { id: "compressed", label: t.sidebar.compressed, icon: <Archive size={16} /> },
+    { id: "other", label: t.sidebar.other, icon: <File size={16} /> },
   ];
 
   const allCount = getCount("all");
@@ -67,8 +67,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <span className="text-xs font-medium opacity-60">
           {t.sidebar.library}
         </span>
-        <button className="hover:text-nwhite transition-colors">
-          <PanelLeftClose size={15} />
+        <button aria-label={t.sidebar.library} className="hover:text-nwhite transition-colors">
+          <PanelLeftClose size={16} />
         </button>
       </div>
 
@@ -88,9 +88,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 e.stopPropagation();
                 setCategoriesOpen(!categoriesOpen);
               }}
+              aria-label={t.sidebar.all}
+              aria-expanded={categoriesOpen}
               className="text-n8e95a5 hover:text-nwhite p-0.5"
             >
-              {categoriesOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+              {categoriesOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
             </button>
             <Folder size={16} className="text-n8e95a5" />
             <span>{t.sidebar.all}</span>
@@ -144,20 +146,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
           }`}
         >
           <div className="flex items-center space-x-2.5 pl-4">
-            <CheckCircle2 size={15} className="text-n8e95a5" />
+            <CheckCircle2 size={16} className="text-n8e95a5" />
             <span>{t.sidebar.finished}</span>
           </div>
           <div className="flex items-center space-x-1.5">
             {finishedCount > 0 && onClearFinished && (
               <button
                 title={t.toolbar.clearFinished}
+                aria-label={t.toolbar.clearFinished}
                 onClick={(e) => {
                   e.stopPropagation();
                   onClearFinished();
                 }}
                 className="tarus-satir-islem p-0.5 hover:text-red-400 text-n8e95a5 rounded"
               >
-                <Trash2 size={12} />
+                <Trash2 size={16} />
               </button>
             )}
             {finishedCount > 0 && (
@@ -176,20 +179,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
           }`}
         >
           <div className="flex items-center space-x-2.5 pl-4">
-            <History size={15} className="text-n8e95a5" />
+            <History size={16} className="text-n8e95a5" />
             <span>{t.sidebar.unfinished}</span>
           </div>
           <div className="flex items-center space-x-1.5">
             {unfinishedCount > 0 && onClearUnfinished && (
               <button
                 title={t.toolbar.clearUnfinished}
+                aria-label={t.toolbar.clearUnfinished}
                 onClick={(e) => {
                   e.stopPropagation();
                   onClearUnfinished();
                 }}
                 className="tarus-satir-islem p-0.5 hover:text-red-400 text-n8e95a5 rounded"
               >
-                <Trash2 size={12} />
+                <Trash2 size={16} />
               </button>
             )}
             {unfinishedCount > 0 && (

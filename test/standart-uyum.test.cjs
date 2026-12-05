@@ -129,3 +129,29 @@ test('güncelleme durumu electron-updater olaylarından üretilir', () => {
   assert.match(main, /case 'get_update_state'/);
   assert.match(main, /auto_update_check === false/);
 });
+
+test('modallar Escape ile kapanır, ikon düğmelerinin erişilebilir adı var', () => {
+  const kok = path.join(__dirname, '..');
+  const app = fs.readFileSync(path.join(kok, 'src', 'App.tsx'), 'utf8');
+  for (const durum of ['isAddOpen', 'isExtensionOpen', '!!detailItem']) {
+    assert.match(app, new RegExp(`useEscape\\(${durum.replace('!', '!')}`), durum);
+  }
+  // Kenar çubuğu, araç çubuğu ve modal kapat düğmeleri aria-label taşır.
+  const araclar = (app.match(/aria-label=/g) || []).length;
+  assert.ok(araclar >= 8, `App.tsx aria-label sayısı ${araclar}`);
+  for (const f of ['AddDownloadModal', 'ExtensionModal', 'SegmentsModal']) {
+    assert.match(fs.readFileSync(path.join(kok, 'src', 'components', `${f}.tsx`), 'utf8'), /aria-label=/, f);
+  }
+});
+
+test('ikonlar (büyük boş durum ikonu hariç) 16 px', () => {
+  const kaba = [];
+  for (const f of kaynaklar(path.join(__dirname, '..', 'src', 'components'))) {
+    if (/components[\\/]ui[\\/]/.test(f)) continue; // kabuk kopyası
+    const s = fs.readFileSync(f, 'utf8');
+    for (const m of s.matchAll(/<([A-Z]\w+) size=\{(\d+)\}/g)) {
+      if (m[2] !== '16' && !(m[1] === 'FileText' && m[2] === '42') && !(m[1] === 'Plus' && m[2] === '10')) kaba.push(`${path.basename(f)}: ${m[1]} ${m[2]}`);
+    }
+  }
+  assert.deepEqual(kaba, []);
+});

@@ -177,13 +177,13 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
 
   const getCategoryIcon = (category: FileCategory) => {
     switch (category) {
-      case "image": return <ImageIcon size={18} className="text-n8e95a5" />;
-      case "music": return <Music size={18} className="text-n8e95a5" />;
-      case "video": return <Film size={18} className="text-n8e95a5" />;
-      case "apps": return <LayoutGrid size={18} className="text-n8e95a5" />;
-      case "document": return <FileText size={18} className="text-n8e95a5" />;
-      case "compressed": return <Archive size={18} className="text-n8e95a5" />;
-      default: return <File size={18} className="text-n8e95a5" />;
+      case "image": return <ImageIcon size={16} className="text-n8e95a5" />;
+      case "music": return <Music size={16} className="text-n8e95a5" />;
+      case "video": return <Film size={16} className="text-n8e95a5" />;
+      case "apps": return <LayoutGrid size={16} className="text-n8e95a5" />;
+      case "document": return <FileText size={16} className="text-n8e95a5" />;
+      case "compressed": return <Archive size={16} className="text-n8e95a5" />;
+      default: return <File size={16} className="text-n8e95a5" />;
     }
   };
 
@@ -381,56 +381,61 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                   <div className="flex items-center space-x-1 tarus-satir-islem">
                     <button
                       title={t.detail.showDetails}
+                      aria-label={t.detail.showDetails}
                       onClick={(e) => {
                         e.stopPropagation();
                         onOpenDetail(item);
                       }}
                       className="p-1 hover:text-nwhite text-n8e95a5 rounded hover:bg-n343a46"
                     >
-                      <Info size={14} />
+                      <Info size={16} />
                     </button>
                     {item.state === "downloading" ? (
                       <button
                         title={t.detail.pause}
+                        aria-label={t.detail.pause}
                         onClick={(e) => {
                           e.stopPropagation();
                           onPause(item.id);
                         }}
                         className="p-1 hover:text-nwhite text-n8e95a5 rounded hover:bg-n343a46"
                       >
-                        <Pause size={14} />
+                        <Pause size={16} />
                       </button>
                     ) : item.state === "paused" || item.state === "failed" ? (
                       <button
                         title={t.detail.resume}
+                        aria-label={t.detail.resume}
                         onClick={(e) => {
                           e.stopPropagation();
                           onResume(item.id);
                         }}
                         className="p-1 hover:text-nwhite text-n8e95a5 rounded hover:bg-n343a46"
                       >
-                        <Play size={14} />
+                        <Play size={16} />
                       </button>
                     ) : null}
                     <button
                       title={t.detail.showInFolder}
+                      aria-label={t.detail.showInFolder}
                       onClick={(e) => {
                         e.stopPropagation();
                         onOpenFolder(item.savePath);
                       }}
                       className="p-1 hover:text-nwhite text-n8e95a5 rounded hover:bg-n343a46"
                     >
-                      <FolderOpen size={14} />
+                      <FolderOpen size={16} />
                     </button>
                     <button
                       title={t.toolbar.clearFinished}
+                      aria-label={t.toolbar.clearFinished}
                       onClick={(e) => {
                         e.stopPropagation();
                         onDelete(item.id);
                       }}
                       className="p-1 hover:text-red-400 text-n8e95a5 rounded hover:bg-n343a46"
                     >
-                      <Trash2 size={14} />
+                      <Trash2 size={16} />
                     </button>
                   </div>
                 </div>
@@ -458,7 +463,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 }}
                 className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left font-medium text-blue-300"
               >
-                <FileDown size={14} className="text-blue-400" />
+                <FileDown size={16} className="text-blue-400" />
                 <span>{t.contextMenu.openFile}</span>
               </button>
             )}
@@ -470,7 +475,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
               }}
               className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
             >
-              <FolderOpen size={14} className="text-n8e95a5" />
+              <FolderOpen size={16} className="text-n8e95a5" />
               <span>{t.contextMenu.openFolder}</span>
             </button>
           </div>
@@ -485,7 +490,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 }}
                 className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
               >
-                <Pause size={14} className="text-amber-400" />
+                <Pause size={16} className="text-amber-400" />
                 <span>{t.contextMenu.pause}</span>
               </button>
             ) : (
@@ -496,7 +501,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 }}
                 className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
               >
-                <Play size={14} className="text-emerald-400" />
+                <Play size={16} className="text-emerald-400" />
                 <span>{t.contextMenu.resume}</span>
               </button>
             )}
@@ -509,7 +514,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 }}
                 className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
               >
-                <RotateCw size={14} className="text-blue-400" />
+                <RotateCw size={16} className="text-blue-400" />
                 <span>{t.contextMenu.redownload}</span>
               </button>
             )}
@@ -521,7 +526,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
               onClick={() => handleCopyUrl(contextMenu.item!.url)}
               className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
             >
-              <Copy size={14} className="text-n8e95a5" />
+              <Copy size={16} className="text-n8e95a5" />
               <span>{t.contextMenu.copyUrl}</span>
             </button>
 
@@ -532,7 +537,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
               }}
               className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
             >
-              <Info size={14} className="text-n8e95a5" />
+              <Info size={16} className="text-n8e95a5" />
               <span>{t.contextMenu.showDetails}</span>
             </button>
           </div>
@@ -546,7 +551,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
               }}
               className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left text-red-300"
             >
-              <Trash2 size={14} className="text-red-400" />
+              <Trash2 size={16} className="text-red-400" />
               <span>{t.contextMenu.removeFromList}</span>
             </button>
 
@@ -557,7 +562,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
               }}
               className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-red-900/60 hover:text-red-200 text-left text-red-400 font-medium"
             >
-              <Trash2 size={14} className="text-red-500" />
+              <Trash2 size={16} className="text-red-500" />
               <span>{t.contextMenu.deleteWithFile}</span>
             </button>
           </div>

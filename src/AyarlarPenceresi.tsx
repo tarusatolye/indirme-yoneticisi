@@ -11,11 +11,9 @@ import { translations } from "./i18n";
 import { temaNormallestir, temaUygula } from "./tema";
 
 const DEPO = "https://github.com/tarusatolye/indirme-yoneticisi";
+// Kompakt: tek satır (Hakkında 600 px yüksekliğe sığsın).
 const UCUNCU_TARAF = [
-  { ad: "yt-dlp", lisans: "Unlicense", url: "https://github.com/yt-dlp/yt-dlp" },
-  { ad: "FFmpeg", lisans: "LGPL / GPL", url: "https://ffmpeg.org" },
-  { ad: "React", lisans: "MIT", url: "https://github.com/facebook/react" },
-  { ad: "Electron", lisans: "MIT", url: "https://github.com/electron/electron" },
+  { ad: "yt-dlp · FFmpeg · React · Electron", lisans: "Unlicense · LGPL · MIT · MIT" },
 ];
 
 const VARSAYILAN: AppSettings = {

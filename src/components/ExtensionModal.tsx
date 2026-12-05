@@ -108,35 +108,35 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
       id: "chrome",
       name: "Google Chrome",
       urlName: "chrome://extensions",
-      icon: <Globe size={15} />,
+      icon: <Globe size={16} />,
       color: "#4285F4",
     },
     {
       id: "edge",
       name: "Microsoft Edge",
       urlName: "edge://extensions",
-      icon: <Compass size={15} />,
+      icon: <Compass size={16} />,
       color: "#0078D7",
     },
     {
       id: "brave",
       name: "Brave",
       urlName: "brave://extensions",
-      icon: <ShieldCheck size={15} />,
+      icon: <ShieldCheck size={16} />,
       color: "#FB542B",
     },
     {
       id: "firefox",
       name: "Mozilla Firefox",
       urlName: "about:debugging",
-      icon: <Puzzle size={15} />,
+      icon: <Puzzle size={16} />,
       color: "#FF7139",
     },
     {
       id: "opera",
       name: "Opera",
       urlName: "opera://extensions",
-      icon: <Compass size={15} />,
+      icon: <Compass size={16} />,
       color: "#FF1B2D",
     },
   ];
@@ -150,7 +150,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
         <div className="h-11 px-4 bg-n1e2126 border-b border-n323843 flex items-center justify-between select-none">
           <div className="flex items-center space-x-2.5">
             <div className="w-6 h-6 rounded-md bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
-              <Puzzle size={14} />
+              <Puzzle size={16} />
             </div>
             <div>
               <span className="font-semibold text-nwhite text-[13px] block leading-tight">
@@ -163,9 +163,10 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
           </div>
           <button
             onClick={onClose}
+            aria-label={t.close}
             className="text-n8e95a5 hover:text-nwhite p-1 rounded hover:bg-n343a46 transition-colors"
           >
-            <X size={15} />
+            <X size={16} />
           </button>
         </div>
 
@@ -187,9 +188,9 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
                 }`}
               >
                 {isConnected ? (
-                  <CheckCircle2 size={18} />
+                  <CheckCircle2 size={16} />
                 ) : (
-                  <AlertCircle size={18} />
+                  <AlertCircle size={16} />
                 )}
               </div>
               <div>
@@ -285,7 +286,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
                   disabled={isOpening}
                   className="inline-flex items-center space-x-1.5 bg-[#2f6feb] hover:bg-[#255ec4] text-white px-3 py-1.5 rounded-md font-medium text-xs transition-colors shadow-sm"
                 >
-                  <ExternalLink size={12} />
+                  <ExternalLink size={16} />
                   <span>
                     {browsers.find((b) => b.id === selectedBrowser)?.name}{" "}
                     Eklentiler Sayfasını Aç
@@ -328,7 +329,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
                     onClick={handleOpenFolder}
                     className="inline-flex items-center space-x-1.5 bg-n2d323b hover:bg-n383e4a text-nwhite px-3 py-1.5 rounded-md border border-n3f4654 transition-colors"
                   >
-                    <FolderOpen size={12} className="text-amber-400" />
+                    <FolderOpen size={16} className="text-amber-400" />
                     <span>{t.btnOpenFolder}</span>
                   </button>
 
@@ -338,9 +339,9 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
                     className="inline-flex items-center space-x-1.5 bg-n2d323b hover:bg-n383e4a text-ncfd3dc px-3 py-1.5 rounded-md border border-n3f4654 transition-colors"
                   >
                     {copied ? (
-                      <Check size={12} className="text-emerald-400" />
+                      <Check size={16} className="text-emerald-400" />
                     ) : (
-                      <Copy size={12} />
+                      <Copy size={16} />
                     )}
                     <span>{copied ? t.copied : t.btnCopyPath}</span>
                   </button>
@@ -367,7 +368,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
         {/* Footer */}
         <div className="h-12 px-5 bg-n1e2126 border-t border-n323843 flex items-center justify-between select-none">
           <div className="flex items-center space-x-1.5 text-[11px] text-n8e95a5">
-            <RefreshCw size={11} className="animate-spin text-blue-400" />
+            <RefreshCw size={16} className="animate-spin text-blue-400" />
             <span>Otomatik algılama devrede</span>
           </div>
 
