@@ -49,7 +49,6 @@ body { background-color: var(--bg); color: var(--text); user-select: none; trans
 .indir-arama .tarus-input { width: 100%; height: var(--sp-8); padding-left: calc(var(--sp-8)); }
 
 /* ---- Durum çubuğu ---- */
-.indir-surum { font-variant-numeric: tabular-nums; }
 .indir-durum-eklenti { display: inline-flex; align-items: center; gap: var(--sp-2); border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .indir-durum-eklenti:hover { color: var(--text); }
 .indir-durum-sayac { display: inline-flex; align-items: center; gap: var(--sp-1); font-variant-numeric: tabular-nums; }
