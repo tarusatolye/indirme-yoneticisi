@@ -3,7 +3,6 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import {
   Link2,
-  Plus,
   Play,
   Square,
   Trash2,
@@ -12,8 +11,9 @@ import {
   CloudDownload,
   List,
   ChevronDown,
-  RotateCcw,
   Puzzle,
+  Download,
+  SearchX,
 } from "lucide-react";
 import { DownloadItem, AppSettings, AddDownloadPayload, ExtensionInfo } from "./types";
 import { Sidebar } from "./components/Sidebar";
@@ -25,6 +25,7 @@ import { ConfirmModal } from "./components/ConfirmModal";
 import { translations } from "./i18n";
 import { temaUygula } from "./tema";
 import { useEscape } from "./useEscape";
+import { BosDurum, Dugme, SimgeDugmesi, UygulamaKabugu } from "./components/ayarlar";
 
 export const App: React.FC = () => {
   const [items, setItems] = useState<DownloadItem[]>([]);
@@ -331,257 +332,126 @@ export const App: React.FC = () => {
     return (bytes / (1024 * 1024)).toFixed(1) + " MB/s";
   };
 
+  const kayitVar = items.length > 0;
+  const bos = kayitVar ? (
+    <BosDurum simge={SearchX} baslik={t.noResults.title} aciklama={t.noResults.desc} />
+  ) : (
+    <BosDurum
+      simge={Download}
+      baslik={t.emptyTitle}
+      aciklama={t.emptyDesc}
+      eylem={<Dugme gorunum="birincil" simge={Link2} onClick={() => setIsAddOpen(true)}>{t.toolbar.addUrl}</Dugme>}
+    />
+  );
+  const eklentiBagli = !!extensionInfo?.isConnected;
+  const eklentiBasligi = `${t.toolbar.extension} (${eklentiBagli ? t.statusBar.extensionConnected : t.statusBar.extensionNotConnected})`;
+  const silinecekler = (...durumlar: string[]) => items.filter((i) => durumlar.includes(i.state)).length;
+
   return (
-    <div className="flex h-screen bg-n181a1e text-nd6d9e0 flex-col overflow-hidden font-sans select-none">
-      {/* Top macOS Style Toolbar matching docs/main.png */}
-      <header className="h-12 bg-n212429 border-b border-n16181b px-4 flex items-center justify-between shrink-0">
-        {/* App Title with tarus Brand Mark */}
-        <div className="flex items-center space-x-2.5">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 512 512"
-            className="w-6 h-6 shrink-0 rounded-[5px] shadow"
-          >
-            <rect width="512" height="512" rx="96" fill="#1e3a8a" />
-            <g
-              transform="translate(64 64) scale(16)"
-              color="#ffffff"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            >
-              <path d="M17 9.00195C19.175 9.01406 20.3529 9.11051 21.1213 9.8789C22 10.7576 22 12.1718 22 15.0002V16.0002C22 18.8286 22 20.2429 21.1213 21.1215C20.2426 22.0002 18.8284 22.0002 16 22.0002H8C5.17157 22.0002 3.75736 22.0002 2.87868 21.1215C2 20.2429 2 18.8286 2 16.0002L2 15.0002C2 12.1718 2 10.7576 2.87868 9.87889C3.64706 9.11051 4.82497 9.01406 7 9.00195" />
-              <path strokeLinejoin="round" d="M12 2L12 15M15 11.5L12 15L9 11.5" />
-            </g>
-          </svg>
-          <h1 className="text-sm font-semibold tracking-wide text-nwhite">
-            {t.appTitle}
-          </h1>
-        </div>
-
-        {/* Action Button Group (Compact Pill Toolbar) */}
-        <div className="flex items-center space-x-1.5 bg-n2b3038 p-1 rounded-lg border border-n373d47">
-          <button
-            onClick={() => setIsAddOpen(true)}
-            title={t.toolbar.addUrl}
-            aria-label={t.toolbar.addUrl}
-            className="p-1.5 text-ncfd3dc hover:text-nwhite hover:bg-n383f4b rounded transition-colors"
-          >
-            <div className="relative">
-              <Link2 size={16} />
-              <Plus size={10} className="absolute -top-1 -right-1 text-blue-400 font-bold" />
-            </div>
-          </button>
-
-          <button
-            onClick={handleResumeAll}
-            title={t.toolbar.startQueue}
-            aria-label={t.toolbar.startQueue}
-            className="p-1.5 text-ncfd3dc hover:text-nwhite hover:bg-n383f4b rounded transition-colors"
-          >
-            <Play size={16} />
-          </button>
-
-          <button
-            onClick={handlePauseAll}
-            title={t.toolbar.stopAll}
-            aria-label={t.toolbar.stopAll}
-            className="p-1.5 text-ncfd3dc hover:text-nwhite hover:bg-n383f4b rounded transition-colors"
-          >
-            <Square size={16} />
-          </button>
-
-          {/* Clear Dropdown Menu */}
-          <div className="relative">
-            <div className="flex items-center">
-              <button
-                onClick={handleClearFinished}
-                title={t.toolbar.clearFinished}
-                aria-label={t.toolbar.clearFinished}
-                className="p-1.5 text-ncfd3dc hover:text-nwhite hover:bg-n383f4b rounded-l transition-colors"
-              >
-                <Trash2 size={16} />
-              </button>
-              <button
-                onClick={() => setClearMenuOpen(!clearMenuOpen)}
-                title="Temizleme Seçenekleri"
-                aria-label="Temizleme Seçenekleri"
-                className="p-1 text-n8e95a5 hover:text-nwhite hover:bg-n383f4b rounded-r border-l border-n373d47 transition-colors"
-              >
-                <ChevronDown size={16} />
-              </button>
-            </div>
-
-            {clearMenuOpen && (
-              <div
-                className="absolute right-0 top-full mt-1.5 w-52 bg-n212429 border border-n373d47 rounded-lg shadow-xl py-1 z-50 text-xs text-nd6d9e0"
-                onMouseLeave={() => setClearMenuOpen(false)}
-              >
-                <button
-                  onClick={handleClearFinished}
-                  className="w-full text-left px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite flex items-center justify-between"
-                >
-                  <span>{t.toolbar.clearFinished}</span>
-                  <span className="text-[11px] text-n8e95a5 font-mono">
-                    {items.filter((i) => i.state === "completed" || i.state === "cancelled").length}
-                  </span>
-                </button>
-                <button
-                  onClick={handleClearUnfinished}
-                  className="w-full text-left px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite flex items-center justify-between"
-                >
-                  <span>{t.toolbar.clearUnfinished}</span>
-                  <span className="text-[11px] text-n8e95a5 font-mono">
-                    {items.filter((i) => i.state === "paused" || i.state === "failed").length}
-                  </span>
-                </button>
-                <div className="h-px bg-n323843 my-1" />
-                <button
-                  onClick={handleClearAll}
-                  className="w-full text-left px-3 py-1.5 hover:bg-red-900/50 hover:text-red-200 text-red-400 flex items-center justify-between"
-                >
-                  <span>{t.toolbar.clearAll}</span>
-                  <span className="text-[11px] font-mono">{items.length}</span>
-                </button>
+    <>
+      <UygulamaKabugu
+        uygulama={t.appTitle}
+        simge={<img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />}
+        className="indir-kabuk"
+        arac={
+          <>
+            <div className="indir-arac-grup">
+              <SimgeDugmesi simge={Link2} etiket={t.toolbar.addUrl} onClick={() => setIsAddOpen(true)} />
+              <SimgeDugmesi simge={Play} etiket={t.toolbar.startQueue} onClick={handleResumeAll} />
+              <SimgeDugmesi simge={Square} etiket={t.toolbar.stopAll} onClick={handlePauseAll} />
+              <div className="indir-temizle">
+                <SimgeDugmesi simge={Trash2} etiket={t.toolbar.clearFinished} onClick={handleClearFinished} />
+                <SimgeDugmesi simge={ChevronDown} etiket={t.toolbar.clearOptions} onClick={() => setClearMenuOpen(!clearMenuOpen)} />
+                {clearMenuOpen && (
+                  <div className="indir-menu" onMouseLeave={() => setClearMenuOpen(false)}>
+                    <button type="button" className="indir-menu-oge" onClick={handleClearFinished}>
+                      <span>{t.toolbar.clearFinished}</span>
+                      <span className="indir-sayi">{silinecekler("completed", "cancelled")}</span>
+                    </button>
+                    <button type="button" className="indir-menu-oge" onClick={handleClearUnfinished}>
+                      <span>{t.toolbar.clearUnfinished}</span>
+                      <span className="indir-sayi">{silinecekler("paused", "failed")}</span>
+                    </button>
+                    <div className="indir-menu-ayrac" />
+                    <button type="button" className="indir-menu-oge is-tehlike" onClick={handleClearAll}>
+                      <span>{t.toolbar.clearAll}</span>
+                      <span className="indir-sayi">{items.length}</span>
+                    </button>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-
-          {selectedIds.length > 0 && (
-            <>
-              <div className="w-px h-4 bg-n3d4452 mx-1" />
-              <button
-                onClick={handleDeleteSelected}
-                title={`${t.toolbar.deleteSelected} (${selectedIds.length})`}
-                aria-label={`${t.toolbar.deleteSelected} (${selectedIds.length})`}
-                className="flex items-center space-x-1 px-2 py-1 text-xs bg-red-950/60 hover:bg-red-900/80 text-red-300 rounded border border-red-800/60 transition-colors"
-              >
-                <Trash2 size={16} />
-                <span>{selectedIds.length}</span>
-              </button>
-            </>
-          )}
-
-          <div className="w-px h-4 bg-n3d4452 mx-1" />
-
-          <button
-            onClick={() => setIsExtensionOpen(true)}
-            aria-label={t.toolbar.extension}
-            title={
-              extensionInfo?.isConnected
-                ? `${t.toolbar.extension} (${t.statusBar.extensionConnected})`
-                : `${t.toolbar.extension} (${t.statusBar.extensionNotConnected})`
-            }
-            className={`relative p-1.5 rounded transition-colors ${
-              extensionInfo?.isConnected
-                ? "text-emerald-400 hover:text-emerald-300 hover:bg-n383f4b"
-                : "text-ncfd3dc hover:text-nwhite hover:bg-n383f4b"
-            }`}
-          >
-            <Puzzle size={16} />
-            <span
-              className={`absolute top-1 right-1 w-2 h-2 rounded-full border border-n2b3038 ${
-                extensionInfo?.isConnected
-                  ? "bg-emerald-400 shadow-sm shadow-emerald-400"
-                  : "bg-amber-400"
-              }`}
-            />
-          </button>
-
-          <button
-            onClick={() => invoke("open_settings")}
-            title={t.toolbar.settings}
-            aria-label={t.toolbar.settings}
-            className="p-1.5 text-ncfd3dc hover:text-nwhite hover:bg-n383f4b rounded transition-colors"
-          >
-            <SettingsIcon size={16} />
-          </button>
-        </div>
-
-        {/* Search Bar matching docs/main.png */}
-        <div className="relative w-56">
-          <Search size={16} className="absolute left-2.5 top-2 text-n8e95a5" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t.toolbar.searchPrompt}
-            className="w-full bg-n181a1e border border-n343a46 rounded-md pl-8 pr-3 py-1 text-xs text-ncfd3dc placeholder-n6f7787 focus:outline-none focus:border-blue-500 transition-colors"
-          />
-        </div>
-      </header>
-
-      {/* Main Split View: Sidebar + Downloads Table */}
-      <div className="flex flex-1 overflow-hidden">
-        <Sidebar
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
-          items={items}
-          lang={lang}
-          onClearFinished={handleClearFinished}
-          onClearUnfinished={handleClearUnfinished}
-        />
-        <main className="flex-1 flex flex-col overflow-hidden">
-          <DownloadTable
-            items={filteredItems}
-            selectedIds={selectedIds}
-            onSelectIds={setSelectedIds}
-            onOpenDetail={(item) => setDetailItem(item)}
-            onPause={handlePause}
-            onResume={handleResume}
-            onCancel={handleCancel}
-            onDelete={handleDelete}
-            onOpenFolder={handleOpenFolder}
-            onOpenFile={handleOpenFile}
-            onRedownload={handleRedownload}
+              {selectedIds.length > 0 && (
+                <Dugme gorunum="tehlike" simge={Trash2} onClick={handleDeleteSelected} aria-label={`${t.toolbar.deleteSelected} (${selectedIds.length})`}>
+                  {selectedIds.length}
+                </Dugme>
+              )}
+              <span className="indir-eklenti-dugme">
+                <SimgeDugmesi simge={Puzzle} etiket={eklentiBasligi} onClick={() => setIsExtensionOpen(true)} />
+                <span className={`indir-nokta${eklentiBagli ? " is-bagli" : ""}`} aria-hidden="true" />
+              </span>
+              <SimgeDugmesi simge={SettingsIcon} etiket={t.toolbar.settings} onClick={() => invoke("open_settings")} />
+            </div>
+            <div className="indir-arama">
+              <Search aria-hidden="true" />
+              <input
+                type="text"
+                className="tarus-input"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={t.toolbar.searchPrompt}
+                aria-label={t.toolbar.searchPrompt}
+              />
+            </div>
+          </>
+        }
+        yan={
+          <Sidebar
+            selectedCategory={selectedCategory}
+            onSelectCategory={setSelectedCategory}
+            items={items}
             lang={lang}
+            onClearFinished={handleClearFinished}
+            onClearUnfinished={handleClearUnfinished}
           />
-        </main>
-      </div>
-
-      {/* Bottom Status Bar matching docs/main.png */}
-      <footer className="h-7 bg-n1c1f24 border-t border-n16181b px-4 flex items-center justify-between text-xs text-n8e95a5">
-        {/* Left: Version + Bridge & Extension indicator */}
-        <div
-          onClick={() => setIsExtensionOpen(true)}
-          className="flex items-center space-x-2.5 cursor-pointer hover:text-nwhite transition-colors group"
-          title="Tarayıcı Eklentisi Ayarları"
-        >
-          <span className="text-[11px] font-mono text-n8e95a5 select-all">
-            {__APP_VERSION__}
-          </span>
-          <div
-            className={`w-2 h-2 rounded-full shadow-sm transition-all ${
-              extensionInfo?.isConnected
-                ? "bg-emerald-500 shadow-emerald-500/50"
-                : "bg-amber-500 shadow-amber-500/50"
-            }`}
-          />
-          <span className="text-[12px] text-na0a7b6 group-hover:text-nwhite transition-colors">
-            {extensionInfo?.isConnected
-              ? `${t.statusBar.extensionConnected}${
-                  extensionInfo.browser
-                    ? ` (${extensionInfo.browser.toUpperCase()})`
-                    : ""
-                }`
-              : t.statusBar.extensionNotConnected}
-          </span>
-        </div>
-
-        {/* Stats on the right */}
-        <div className="flex items-center space-x-4 text-[12px] text-na0a7b6 font-mono">
-          <div className="flex items-center space-x-1.5" title="Total downloads">
-            <List size={16} className="text-n8e95a5" />
-            <span>{items.length}</span>
-          </div>
-
-          <div className="flex items-center space-x-1.5" title="Total download speed">
-            <CloudDownload size={16} className="text-n8e95a5" />
-            <span>{formatTotalSpeed(totalSpeed)}</span>
-          </div>
-        </div>
-      </footer>
+        }
+        durum={
+          <>
+            <span className="indir-surum">{__APP_VERSION__}</span>
+            <button type="button" className="indir-durum-eklenti" onClick={() => setIsExtensionOpen(true)} title={t.toolbar.extension}>
+              <span className={`indir-nokta${eklentiBagli ? " is-bagli" : ""}`} aria-hidden="true" />
+              <span>
+                {eklentiBagli
+                  ? `${t.statusBar.extensionConnected}${extensionInfo?.browser ? ` (${extensionInfo.browser.toUpperCase()})` : ""}`
+                  : t.statusBar.extensionNotConnected}
+              </span>
+            </button>
+            <span className="indir-durum-sayac" title={t.statusBar.totalDownloads}>
+              <List aria-hidden="true" />
+              <span>{items.length}</span>
+            </span>
+            <span className="indir-durum-sayac" title={t.statusBar.totalSpeed}>
+              <CloudDownload aria-hidden="true" />
+              <span>{formatTotalSpeed(totalSpeed)}</span>
+            </span>
+          </>
+        }
+      >
+        <DownloadTable
+          items={filteredItems}
+          selectedIds={selectedIds}
+          onSelectIds={setSelectedIds}
+          onOpenDetail={(item) => setDetailItem(item)}
+          onPause={handlePause}
+          onResume={handleResume}
+          onCancel={handleCancel}
+          onDelete={handleDelete}
+          onOpenFolder={handleOpenFolder}
+          onOpenFile={handleOpenFile}
+          onRedownload={handleRedownload}
+          lang={lang}
+          bos={bos}
+        />
+      </UygulamaKabugu>
 
       {/* Modals */}
       <AddDownloadModal
@@ -654,6 +524,6 @@ export const App: React.FC = () => {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 };

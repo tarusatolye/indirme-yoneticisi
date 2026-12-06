@@ -1,0 +1,61 @@
+/* İndirme Yöneticisi — uygulamaya özgü stiller. Kabuk dosyaları (tarus*.css) ve kit CSS'i birebir kopyadır;
+   burada yalnız yerleşim yazılır, değerler kabuk token'larından gelir (--sp-*, --r-*, --text, --muted, --bdr-*, --fs-*). */
+:root {
+  /* Uygulama rengi: simge plakası (docs/icon.svg, #1E3A8A). Kit, ana pencere ve Ayarlar'da --accent'i buna bağlar. */
+  --uygulama-renk: #1E3A8A;
+}
+
+html, body, #root { margin: 0; height: 100%; }
+body { background-color: var(--bg); color: var(--text); user-select: none; transition: none; }
+
+/* ---- Ayarlar penceresi ---- */
+.indir-ayar-giris { width: calc(var(--sp-8) * 6); }
+.indir-ayar-giris.is-genis { width: calc(var(--sp-8) * 10); }
+
+/* ---- Ana pencere: içerik yuvası tabloya bırakılır ---- */
+.indir-kabuk .tarus-kabuk-icerik { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.indir-kabuk {
+  /* Kit düğme ölçüleri `.tarus-ayar-sayfa` kapsamında tanımlı; kabukta da aynı token'lar (kit ayarı kabukta düzeltilince silinir). */
+  --ayar-cizgi: calc(var(--sp-1) / 4);
+  --ayar-denetim-h: var(--sp-8);
+  --ayar-ikon: var(--sp-4);
+}
+.indir-kabuk .tarus-kabuk-yan { padding: 0; overflow-x: hidden; }
+.indir-kabuk .tarus-kabuk-arac { justify-content: space-between; position: relative; z-index: 20; }
+.indir-kabuk .tarus-bos-durum { margin: auto; }
+
+.indir-arac-grup { display: flex; align-items: center; gap: var(--sp-1); }
+.indir-temizle { position: relative; display: flex; align-items: center; }
+.indir-eklenti-dugme { position: relative; display: inline-flex; }
+.indir-eklenti-dugme .indir-nokta { position: absolute; top: var(--sp-1); right: var(--sp-1); pointer-events: none; }
+.indir-nokta { width: var(--sp-2); height: var(--sp-2); border-radius: var(--r-pill); background: var(--warning); flex-shrink: 0; }
+.indir-nokta.is-bagli { background: var(--success); }
+
+.indir-menu {
+  position: absolute; top: 100%; left: 0; margin-top: var(--sp-1); min-width: calc(var(--sp-8) * 6); padding: var(--sp-1);
+  background: var(--card); border: 1px solid var(--bdr-2); border-radius: var(--r-md); box-shadow: var(--elev-2, 0 8px 24px rgb(0 0 0 / .35));
+}
+.indir-menu-oge {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--sp-3); height: var(--sp-8); padding: 0 var(--sp-3);
+  border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text); font-size: var(--fs-sm); text-align: left; cursor: pointer;
+}
+.indir-menu-oge:hover { background: var(--ovl-3); }
+.indir-menu-oge.is-tehlike { color: var(--danger-text); }
+.indir-menu-ayrac { height: 1px; margin: var(--sp-1) 0; background: var(--bdr-1); }
+.indir-sayi { font-size: var(--fs-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.indir-arama { position: relative; width: calc(var(--sp-8) * 7); }
+.indir-arama svg { position: absolute; left: var(--sp-3); top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.indir-arama .tarus-input { width: 100%; height: var(--sp-8); padding-left: calc(var(--sp-8)); }
+
+/* ---- Kütüphane (yan yuva) ---- */
+.indir-kutuphane { padding: var(--sp-3); }
+.indir-kutuphane-baslik { padding: 0 var(--sp-2) var(--sp-2); font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+
+/* ---- Durum çubuğu ---- */
+.indir-surum { font-variant-numeric: tabular-nums; }
+.indir-durum-eklenti { display: inline-flex; align-items: center; gap: var(--sp-2); border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.indir-durum-eklenti:hover { color: var(--text); }
+.indir-durum-sayac { display: inline-flex; align-items: center; gap: var(--sp-1); font-variant-numeric: tabular-nums; }
+.indir-durum-sayac:first-of-type { margin-left: auto; }
+.tarus-kabuk-durum .indir-durum-sayac svg { color: var(--muted); }

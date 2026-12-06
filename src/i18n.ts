@@ -12,6 +12,7 @@ export const translations = {
       extension: "Tarayıcı Eklentisi",
       searchPrompt: "Listede ara...",
       deleteSelected: "Seçilenleri Sil",
+      clearOptions: "Temizleme Seçenekleri",
     },
     confirm: {
       yes: "Evet",
@@ -65,6 +66,8 @@ export const translations = {
       bridgeRunning: "Tarayıcı köprüsü çalışıyor",
       extensionConnected: "Eklenti bağlı",
       extensionNotConnected: "Eklenti bağlı değil",
+      totalDownloads: "Toplam İndirme",
+      totalSpeed: "Toplam Hız",
     },
     detail: {
       url: "URL",
@@ -92,6 +95,12 @@ export const translations = {
       colStart: "Başlangıç",
       colInfo: "Bilgi",
       standby: "Beklemede",
+    },
+    emptyTitle: "İndirme Yok",
+    emptyDesc: "Tarayıcıdan bir dosya indirebilir veya bağlantı ekleyebilirsiniz.",
+    noResults: {
+      title: "Sonuç Bulunamadı",
+      desc: "Arama ya da kategoriyle eşleşen indirme yok.",
     },
     settingsPage: {
       title: "Ayarlar",
@@ -177,7 +186,6 @@ export const translations = {
       start: "İndirmeyi Başlat",
       cancel: "Vazgeç",
     },
-    emptyState: "İndirme listesi boş.\nTarayıcıdan bir dosya indirebilir veya yukarıdaki 'Bağlantı Ekle' butonunu kullanabilirsiniz.",
   },
   en: {
     appTitle: "Download Manager",
@@ -192,6 +200,7 @@ export const translations = {
       extension: "Browser Extension",
       searchPrompt: "Search in the list",
       deleteSelected: "Delete Selected",
+      clearOptions: "Clear Options",
     },
     confirm: {
       yes: "Yes",
@@ -245,6 +254,8 @@ export const translations = {
       bridgeRunning: "Browser bridge is running",
       extensionConnected: "Extension connected",
       extensionNotConnected: "Extension not connected",
+      totalDownloads: "Total Downloads",
+      totalSpeed: "Total Speed",
     },
     detail: {
       url: "URL",
@@ -272,6 +283,12 @@ export const translations = {
       colStart: "Start",
       colInfo: "Info",
       standby: "Standby",
+    },
+    emptyTitle: "No Downloads",
+    emptyDesc: "Download a file from your browser or add a link.",
+    noResults: {
+      title: "No Results Found",
+      desc: "No download matches the search or category.",
     },
     settingsPage: {
       title: "Settings",
@@ -357,6 +374,5 @@ export const translations = {
       start: "Download",
       cancel: "Cancel",
     },
-    emptyState: "Download list is empty.\nStart a download from your browser or click 'Add URL' above.",
   },
 };

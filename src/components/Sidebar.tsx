@@ -12,8 +12,6 @@ import {
   History,
   ChevronDown,
   ChevronRight,
-  PanelLeftClose,
-  PanelLeft,
   Trash2,
 } from "lucide-react";
 import { FileCategory, DownloadItem } from "../types";
@@ -61,18 +59,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const unfinishedCount = getCount("unfinished");
 
   return (
-    <aside className="w-56 bg-n212429 border-r border-n16181b flex flex-col select-none text-ncfd3dc text-[13px] font-sans">
-      {/* Sidebar header toggle */}
-      <div className="h-10 px-3 flex items-center justify-between border-b border-n16181b text-n8e95a5">
-        <span className="text-xs font-medium opacity-60">
-          {t.sidebar.library}
-        </span>
-        <button aria-label={t.sidebar.library} className="hover:text-nwhite transition-colors">
-          <PanelLeftClose size={16} />
-        </button>
-      </div>
+    <div className="indir-kutuphane">
+      <div className="indir-kutuphane-baslik">{t.sidebar.library}</div>
 
-      <div className="flex-1 overflow-y-auto py-2 px-2 space-y-0.5">
+      <div className="space-y-0.5">
         {/* All Group Header */}
         <div
           onClick={() => onSelectCategory("all")}
@@ -202,6 +192,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         </div>
       </div>
-    </aside>
+    </div>
   );
 };

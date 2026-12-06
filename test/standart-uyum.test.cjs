@@ -137,7 +137,7 @@ test('modallar Escape ile kapanır, ikon düğmelerinin erişilebilir adı var',
     assert.match(app, new RegExp(`useEscape\\(${durum.replace('!', '!')}`), durum);
   }
   // Kenar çubuğu, araç çubuğu ve modal kapat düğmeleri aria-label taşır.
-  const araclar = (app.match(/aria-label=/g) || []).length;
+  const araclar = (app.match(/aria-label=|etiket=/g) || []).length;
   assert.ok(araclar >= 8, `App.tsx aria-label sayısı ${araclar}`);
   for (const f of ['AddDownloadModal', 'ExtensionModal', 'SegmentsModal']) {
     assert.match(fs.readFileSync(path.join(kok, 'src', 'components', `${f}.tsx`), 'utf8'), /aria-label=/, f);
@@ -154,4 +154,21 @@ test('ikonlar (büyük boş durum ikonu hariç) 16 px', () => {
     }
   }
   assert.deepEqual(kaba, []);
+});
+
+test('ana pencere ortak UygulamaKabugu ve BosDurum kullanır, uygulama rengi tanımlı', () => {
+  const kok = path.join(__dirname, '..');
+  const oku = (...p) => fs.readFileSync(path.join(kok, ...p), 'utf8');
+  const app = oku('src', 'App.tsx');
+  assert.match(app, /<UygulamaKabugu/);
+  assert.match(app, /<BosDurum/);
+  assert.ok(!/<(header|footer|aside)\b/.test(app), 'elle yazılmış başlık/alt çubuk kalmamalı');
+  assert.ok(!/<aside\b/.test(oku('src', 'components', 'Sidebar.tsx')));
+  // İkon düğmeleri SimgeDugmesi (etiket zorunlu), ham araç çubuğu düğmesi yok.
+  assert.match(app, /<SimgeDugmesi[^>]*etiket=/);
+  assert.match(oku('src', 'styles', 'app.css'), /--uygulama-renk:\s*#[0-9a-fA-F]{6}/);
+  assert.match(oku('src', 'ana-giris.css'), /tarus-masaustu-ayarlar\.css[\s\S]*styles\/app\.css/);
+  // Boş durum metinleri (TR + EN) i18n'de.
+  const i18n = oku('src', 'i18n.ts');
+  for (const k of ['İndirme Yok', 'Sonuç Bulunamadı', 'No Downloads', 'No Results Found']) assert.ok(i18n.includes(k), k);
 });

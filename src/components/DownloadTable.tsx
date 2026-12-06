@@ -55,11 +55,14 @@ interface DownloadTableProps {
   onOpenFolder: (path: string) => void;
   onOpenFile?: (path: string) => void;
   onRedownload?: (item: DownloadItem) => void;
+  /** Liste boşken gösterilen BosDurum. */
+  bos?: React.ReactNode;
 }
 
 export const DownloadTable: React.FC<DownloadTableProps> = ({
   items,
   lang,
+  bos,
   selectedIds,
   onSelectIds,
   onOpenDetail,
@@ -282,10 +285,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
       {/* Table Body */}
       <div className="flex-1 overflow-y-auto">
         {items.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-n6e7687 text-center p-8 space-y-3">
-            <FileText size={42} className="opacity-40" />
-            <p className="whitespace-pre-line text-sm max-w-sm leading-relaxed">{t.emptyState}</p>
-          </div>
+          <>{bos}</>
         ) : (
           items.map((item, index) => {
             const isSelected = selectedIds.includes(item.id);

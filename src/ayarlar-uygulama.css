@@ -1,3 +1,0 @@
-/* Ayarlar penceresine özgü küçük eklemeler; kit sınıflarını (tarus-ayar-*) ezmez. */
-.indir-ayar-giris { width: calc(var(--sp-8) * 6); }
-.indir-ayar-giris.is-genis { width: calc(var(--sp-8) * 10); }
