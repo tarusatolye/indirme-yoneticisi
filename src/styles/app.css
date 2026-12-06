@@ -9,8 +9,8 @@ html, body, #root { margin: 0; height: 100%; }
 body { background-color: var(--bg); color: var(--text); user-select: none; transition: none; }
 
 /* ---- Ayarlar sayfası (ana pencere içinde) ---- */
-.indir-ayar-giris { width: calc(var(--sp-8) * 6); }
-.indir-ayar-giris.is-genis { width: calc(var(--sp-8) * 10); }
+.indir-ayar-giris { width: min(100%, calc(var(--sp-8) * 6)); }
+.indir-ayar-giris.is-genis { width: min(100%, calc(var(--sp-8) * 10)); }
 
 /* ---- Ana pencere: içerik yuvası tabloya bırakılır ---- */
 .indir-kabuk .tarus-kabuk-icerik { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
@@ -56,7 +56,16 @@ body { background-color: var(--bg); color: var(--text); user-select: none; trans
 .indir-durum-sayac:first-of-type { margin-left: auto; }
 .tarus-kabuk-durum .indir-durum-sayac svg { color: var(--muted); }
 
-.indir-kabuk .tarus-ayar-sayfa { height: 100%; min-height: 0; flex: 1; }
+/* Ayarlar/Hakkında içerik yuvasında: sayfa dolgusu --sp-*, sekme şeridi sabit (üstte nefes alanı), kaydırma yalnız içerik alanında,
+   içerik kolonu en çok 640 px ve ortalı (kit .tarus-ayar-icerik-kolon). */
+.indir-kabuk .tarus-ayar-sayfa { height: 100%; min-height: 0; flex: 1; gap: 0; padding: var(--sp-4) var(--sp-4) 0; overflow: hidden; }
+.indir-kabuk .tarus-ayar-sekmeler { flex-shrink: 0; padding-bottom: var(--sp-3); }
+.indir-kabuk .tarus-ayar-icerik { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-4) 0; scrollbar-gutter: stable both-edges; }
+.indir-kabuk .tarus-ayar-alan { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-4); scrollbar-gutter: stable both-edges; }
+.indir-kabuk .tarus-ayar-icerik-kolon { width: 100%; }
+/* Dar pencerede (min 680) satır taşmaz: etiket ve denetim birlikte daralır. */
+.indir-kabuk .tarus-ayar-satir-metin { flex-shrink: 1; min-width: calc(var(--sp-8) * 4); }
+.indir-kabuk .tarus-ayar-satir-denetim { flex-shrink: 1; }
 
 /* Başlık: pencerenin yerel başlık çubuğu (macOS/Windows) var; içeride ikinci bir logo+ad satırı çizilmez (kit kuralı). */
 .indir-kabuk > .tarus-kabuk-baslik { display: none; }
