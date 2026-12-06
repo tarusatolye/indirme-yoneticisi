@@ -54,7 +54,7 @@ export const AddDownloadModal: React.FC<AddDownloadModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 modal-perde backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-n24272d border border-n3b424e rounded-xl w-full max-w-md shadow-2xl overflow-hidden text-nd4d8e2 text-xs font-sans">
+      <div className="bg-n24272d border border-n3b424e rounded-xl w-full max-w-md shadow-2xl overflow-hidden text-nd4d8e2 text-fs-sm font-sans">
         {/* Header */}
         <div className="h-9 px-4 bg-n1e2126 border-b border-n323843 flex items-center justify-between select-none">
           <div className="flex items-center space-x-2">
@@ -81,7 +81,7 @@ export const AddDownloadModal: React.FC<AddDownloadModalProps> = ({
               value={url}
               onChange={(e) => handleUrlChange(e.target.value)}
               placeholder="https://..."
-              className="w-full bg-n181a1e border border-n343a46 rounded-md px-3 py-1.5 text-xs text-nwhite placeholder-n6f7787 focus:outline-none focus:border-blue-500 font-mono transition-colors"
+              className="w-full bg-n181a1e border border-n343a46 rounded-md px-3 py-1.5 text-fs-sm text-nwhite placeholder-n6f7787 focus:outline-none focus:border-blue-500 tabular-nums transition-colors"
             />
           </div>
 
@@ -92,7 +92,7 @@ export const AddDownloadModal: React.FC<AddDownloadModalProps> = ({
               value={fileName}
               onChange={(e) => setFileName(e.target.value)}
               placeholder="example.zip"
-              className="w-full bg-n181a1e border border-n343a46 rounded-md px-3 py-1.5 text-xs text-nwhite placeholder-n6f7787 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full bg-n181a1e border border-n343a46 rounded-md px-3 py-1.5 text-fs-sm text-nwhite placeholder-n6f7787 focus:outline-none focus:border-blue-500 transition-colors"
             />
           </div>
 

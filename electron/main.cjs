@@ -581,14 +581,17 @@ function applyLoginItem() {
   }
 }
 
+const ANA_PENCERE = { width: 780, height: 600, minWidth: 680, minHeight: 480 };
+
 function createWindow() {
   Menu.setApplicationMenu(null); // Remove default File/Edit menu
 
   mainWindow = new BrowserWindow({
-    width: 1000,
-    height: 650,
-    minWidth: 800,
-    minHeight: 480,
+    // Ana pencere tek boyut (masaüstü standardı §3A): 780×600, en az 680×480, yeniden boyutlanır, ortada açılır.
+    ...ANA_PENCERE,
+    useContentSize: true, // 780×600 içerik alanı (Tauri iç boyutuyla aynı)
+    center: true,
+    resizable: true,
     title: 'İndirme Yöneticisi',
     icon: path.join(__dirname, '..', 'docs', 'icon.png'),
     backgroundColor: '#1e2124',

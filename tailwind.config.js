@@ -8,7 +8,14 @@ export default {
     extend: {
       // Kabuk Combobox.tsx (Tailwind v4 @theme eşlemesi) için: px-m, gap-xs, text-nano, text-danger …
       spacing: { xs: '6px', s: '8px', m: '12px', l: '16px', xl: '24px' },
-      fontSize: { nano: '9px', tiny: '10px' },
+      // Yazı boyutları yalnız kit token'ları (--fs-*): text-fs-xs, text-fs-sm, text-fs-md …
+      fontSize: {
+        nano: 'var(--fs-nano)', tiny: 'var(--fs-tiny)',
+        'fs-nano': 'var(--fs-nano)', 'fs-tiny': 'var(--fs-tiny)', 'fs-xs': 'var(--fs-xs)', 'fs-sm': 'var(--fs-sm)',
+        'fs-md': 'var(--fs-md)', 'fs-lg': 'var(--fs-lg)', 'fs-xl': 'var(--fs-xl)',
+      },
+      // Yazı ailesi kit tabanındaki Inter; ayrı monospace yok (sayılar `tabular-nums` ile hizalanır).
+      fontFamily: { sans: ["Inter", "sans-serif"], mono: ["Inter", "sans-serif"] },
       colors: {
         danger: 'var(--danger)',
         nwhite: 'rgb(var(--nwhite) / <alpha-value>)',

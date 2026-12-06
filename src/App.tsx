@@ -534,25 +534,25 @@ export const App: React.FC = () => {
             <CloudDownload size={16} />
           </div>
           <div className="flex-1 min-w-0">
-            <h4 className="text-xs font-semibold text-nwhite">Yeni Sürüm Hazır!</h4>
-            <p className="text-[11px] text-na0a7b6 mt-0.5 leading-relaxed">
+            <h4 className="text-fs-sm font-semibold text-nwhite">Yeni Sürüm Hazır!</h4>
+            <p className="text-fs-xs text-na0a7b6 mt-0.5 leading-relaxed">
               İndirme Yöneticisi {updateDownloadedVersion} indirildi. Güncellemeyi tamamlamak için yeniden başlatın.
             </p>
             {updateError && (
-              <p className="text-[11px] text-red-400 mt-1.5 leading-relaxed break-words">
+              <p className="text-fs-xs text-red-400 mt-1.5 leading-relaxed break-words">
                 Güncelleme kurulamadı: {updateError}
               </p>
             )}
             <div className="mt-2.5 flex items-center space-x-2">
               <button
                 onClick={() => invoke("restart_and_update")}
-                className="px-2.5 py-1 text-xs bg-blue-600 hover:bg-blue-500 text-white rounded font-medium shadow-sm transition-colors"
+                className="px-2.5 py-1 text-fs-sm bg-blue-600 hover:bg-blue-500 text-white rounded font-medium shadow-sm transition-colors"
               >
                 Yeniden Başlat ve Güncelle
               </button>
               <button
                 onClick={() => { setUpdateDownloadedVersion(null); setUpdateError(null); }}
-                className="px-2 py-1 text-xs text-n8e95a5 hover:text-nwhite transition-colors"
+                className="px-2 py-1 text-fs-sm text-n8e95a5 hover:text-nwhite transition-colors"
               >
                 Sonra
               </button>

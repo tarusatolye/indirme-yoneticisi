@@ -26,6 +26,8 @@ type ColumnWidths = { size: number; status: number; speed: number };
 const DEFAULT_WIDTHS: ColumnWidths = { size: 160, status: 140, speed: 190 };
 const MIN_WIDTHS: ColumnWidths = { size: 90, status: 90, speed: 150 };
 const NAME_MIN_WIDTH = 180;
+// Dar pencerede (780×600, en az 680×480) sütunlar en küçük genişliğe doğru daralır; önce Hız, Durum, Boyut; son çare ad sütunu.
+const NAME_MIN_NARROW = 120;
 const WIDTHS_KEY = "tarus-dm-column-widths";
 
 function loadWidths(): ColumnWidths {
@@ -95,7 +97,29 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
 
   const [widths, setWidths] = useState<ColumnWidths>(loadWidths);
   const tableRef = useRef<HTMLDivElement>(null);
-  const gridTemplateColumns = `minmax(${NAME_MIN_WIDTH}px, 1fr) ${widths.size}px ${widths.status}px ${widths.speed}px`;
+  const [tableWidth, setTableWidth] = useState(0);
+  useEffect(() => {
+    const el = tableRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setTableWidth(el.clientWidth));
+    ro.observe(el);
+    setTableWidth(el.clientWidth);
+    return () => ro.disconnect();
+  }, []);
+  const fit = (() => {
+    const w = { ...widths };
+    let nameMin = NAME_MIN_WIDTH;
+    let over = tableWidth > 0 ? nameMin + w.size + w.status + w.speed - tableWidth : 0;
+    for (const k of ["speed", "status", "size"] as const) {
+      if (over <= 0) break;
+      const cut = Math.min(over, w[k] - MIN_WIDTHS[k]);
+      w[k] -= cut;
+      over -= cut;
+    }
+    if (over > 0) nameMin = Math.max(NAME_MIN_NARROW, nameMin - over);
+    return { w, nameMin };
+  })();
+  const gridTemplateColumns = `minmax(${fit.nameMin}px, 1fr) ${fit.w.size}px ${fit.w.status}px ${fit.w.speed}px`;
 
   useEffect(() => {
     try { localStorage.setItem(WIDTHS_KEY, JSON.stringify(widths)); } catch {}
@@ -263,7 +287,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
   return (
     <div
       ref={tableRef}
-      className="flex-1 flex flex-col overflow-hidden bg-n181a1e select-none text-nd6d9e0 text-[13px] relative"
+      className="flex-1 flex flex-col overflow-hidden bg-n181a1e select-none text-nd6d9e0 text-fs-md relative"
       onContextMenu={(e) => {
         // Prevent default browser menu if clicking background
         if ((e.target as HTMLElement).tagName !== "INPUT") {
@@ -273,7 +297,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
     >
       {/* Table Header */}
       <div
-        className="h-7 bg-n212429 border-b border-n2d323b grid text-n8e95a5 text-xs font-medium px-4 items-center"
+        className="h-7 bg-n212429 border-b border-n2d323b grid text-n8e95a5 text-fs-sm font-medium px-4 items-center"
         style={{ gridTemplateColumns }}
       >
         <div className="pr-2 truncate">{t.table.name}</div>
@@ -310,8 +334,8 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 <div className="flex items-center space-x-3 pr-2 min-w-0">
                   <div className="shrink-0">{getCategoryIcon(item.category)}</div>
                   <div className="min-w-0">
-                    <div className="font-medium truncate text-[13px]">{item.fileName}</div>
-                    <div className="text-[11px] text-n8e95a5 truncate">
+                    <div className="font-medium truncate text-fs-md">{item.fileName}</div>
+                    <div className="text-fs-xs text-n8e95a5 truncate">
                       {getCategoryLabel(item.category)}
                       {item.state === "downloading" && (
                         <span className="text-[#62a4f8] ml-1.5 font-medium">
@@ -323,10 +347,10 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 </div>
 
                 {/* Size Column */}
-                <div className="px-3 min-w-0 font-mono text-[12px] text-nc0c5d1">
+                <div className="px-3 min-w-0 tabular-nums text-fs-sm text-nc0c5d1">
                   {item.state === "downloading" ? (
                     <div>
-                      <div className="truncate text-[11px]">
+                      <div className="truncate text-fs-xs">
                         {item.totalBytes > 0
                           ? `${formatSize(item.receivedBytes)} / ${formatSize(item.totalBytes)}`
                           : formatSize(item.receivedBytes)}
@@ -351,7 +375,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 </div>
 
                 {/* Status Column */}
-                <div className="px-3 min-w-0 truncate text-[12px]">
+                <div className="px-3 min-w-0 truncate text-fs-sm">
                   <span
                     className={
                       item.state === "completed"
@@ -368,7 +392,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 </div>
 
                 {/* Speed Column + Actions on Hover */}
-                <div className="px-3 flex items-center justify-between min-w-0 font-mono text-[12px] text-nc0c5d1">
+                <div className="px-3 flex items-center justify-between min-w-0 tabular-nums text-fs-sm text-nc0c5d1">
                   <span className="truncate text-[#62a4f8] font-semibold">
                     {item.state === "downloading" && item.speed > 0
                       ? formatSpeed(item.speed)
@@ -450,7 +474,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
         <div
           ref={menuRef}
           style={{ top: `${contextMenu.y}px`, left: `${contextMenu.x}px` }}
-          className="fixed z-50 w-56 bg-n212429 border border-n343a46 rounded-lg shadow-2xl py-1 text-xs text-nd6d9e0 font-sans divide-y divide-n2c313a"
+          className="fixed z-50 w-56 bg-n212429 border border-n343a46 rounded-lg shadow-2xl py-1 text-fs-sm text-nd6d9e0 font-sans divide-y divide-n2c313a"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Section 1: File Actions */}

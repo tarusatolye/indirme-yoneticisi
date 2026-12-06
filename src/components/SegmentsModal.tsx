@@ -106,13 +106,13 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 modal-perde backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-n24272d border border-n3b424e rounded-xl shadow-2xl w-full max-w-xl text-nd4d8e2 text-[13px] font-sans overflow-hidden">
+      <div className="bg-n24272d border border-n3b424e rounded-xl shadow-2xl w-full max-w-xl text-nd4d8e2 text-fs-md font-sans overflow-hidden">
         {/* macOS style Window Header */}
         <div className="h-9 px-4 bg-n1e2126 border-b border-n323843 flex items-center justify-between select-none">
           <div className="flex items-center space-x-2">
-            <span className="font-mono text-xs text-n8e95a5 font-semibold">{pct}%</span>
+            <span className="tabular-nums text-fs-sm text-n8e95a5 font-semibold">{pct}%</span>
             <span className="text-n626875">·</span>
-            <span className="font-medium text-xs text-nwhite truncate max-w-xs">{item.fileName}</span>
+            <span className="font-medium text-fs-sm text-nwhite truncate max-w-xs">{item.fileName}</span>
           </div>
           <button
             onClick={onClose}
@@ -126,9 +126,9 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
         {/* Content Body */}
         <div className="p-5 space-y-4">
           {/* Two-Column Info Grid matching docs/detail.png */}
-          <div className="grid grid-cols-12 gap-y-2 text-xs">
+          <div className="grid grid-cols-12 gap-y-2 text-fs-sm">
             <div className="col-span-3 text-n8e95a5">{t.detail.url}</div>
-            <div className="col-span-9 font-mono text-nc0c5d1 truncate select-all">{item.url}</div>
+            <div className="col-span-9 tabular-nums text-nc0c5d1 truncate select-all">{item.url}</div>
 
             <div className="col-span-3 text-n8e95a5">{t.detail.status}</div>
             <div className="col-span-9 font-medium">
@@ -148,18 +148,18 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
             </div>
 
             <div className="col-span-3 text-n8e95a5">{t.detail.fileSize}</div>
-            <div className="col-span-9 font-mono text-nc0c5d1">{formatSize(item.totalBytes)}</div>
+            <div className="col-span-9 tabular-nums text-nc0c5d1">{formatSize(item.totalBytes)}</div>
 
             <div className="col-span-3 text-n8e95a5">{t.detail.downloaded}</div>
-            <div className="col-span-9 font-mono text-nc0c5d1">
+            <div className="col-span-9 tabular-nums text-nc0c5d1">
               {formatSize(item.receivedBytes)} ({pct}%)
             </div>
 
             <div className="col-span-3 text-n8e95a5">{t.detail.transferRate}</div>
-            <div className="col-span-9 font-mono text-nc0c5d1">{formatSpeed(item.speed)}</div>
+            <div className="col-span-9 tabular-nums text-nc0c5d1">{formatSpeed(item.speed)}</div>
 
             <div className="col-span-3 text-n8e95a5">{t.detail.timeLeft}</div>
-            <div className="col-span-9 font-mono text-nc0c5d1">{formatTimeLeft()}</div>
+            <div className="col-span-9 tabular-nums text-nc0c5d1">{formatTimeLeft()}</div>
 
             <div className="col-span-3 text-n8e95a5">{t.detail.resumeCapability}</div>
             <div className="col-span-9 text-nc0c5d1">
@@ -167,7 +167,7 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
             </div>
 
             <div className="col-span-3 text-n8e95a5">{t.detail.saveTo}</div>
-            <div className="col-span-9 font-mono text-n8e95a5 truncate select-all">{item.savePath}</div>
+            <div className="col-span-9 tabular-nums text-n8e95a5 truncate select-all">{item.savePath}</div>
           </div>
 
           {/* Primary Progress Bar */}
@@ -183,12 +183,12 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => setShowDetails(!showDetails)}
-                className="px-2.5 py-1 text-xs bg-n2d323b hover:bg-n383e4a text-ncfd3dc rounded border border-n3b424e transition-colors"
+                className="px-2.5 py-1 text-fs-sm bg-n2d323b hover:bg-n383e4a text-ncfd3dc rounded border border-n3b424e transition-colors"
               >
                 {showDetails ? t.detail.hideDetails : t.detail.showDetails}
               </button>
 
-              <label className="flex items-center space-x-1.5 text-xs text-n8e95a5 cursor-pointer">
+              <label className="flex items-center space-x-1.5 text-fs-sm text-n8e95a5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={autoClose}
@@ -203,14 +203,14 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
               {item.state === "downloading" ? (
                 <button
                   onClick={() => onPause(item.id)}
-                  className="px-3 py-1 text-xs bg-n2d323b hover:bg-n383e4a text-nwhite rounded border border-n3b424e transition-colors font-medium"
+                  className="px-3 py-1 text-fs-sm bg-n2d323b hover:bg-n383e4a text-nwhite rounded border border-n3b424e transition-colors font-medium"
                 >
                   {t.detail.pause}
                 </button>
               ) : item.state === "paused" ? (
                 <button
                   onClick={() => onResume(item.id)}
-                  className="px-3 py-1 text-xs bg-[#2f6feb] hover:bg-[#255ec4] text-white rounded border border-[#3b75f2] transition-colors font-medium"
+                  className="px-3 py-1 text-fs-sm bg-[#2f6feb] hover:bg-[#255ec4] text-white rounded border border-[#3b75f2] transition-colors font-medium"
                 >
                   {t.detail.resume}
                 </button>
@@ -219,14 +219,14 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
               {item.state === "completed" ? (
                 <button
                   onClick={() => onOpenFolder(item.savePath)}
-                  className="px-3 py-1 text-xs bg-n2d323b hover:bg-n383e4a text-nwhite rounded border border-n3b424e transition-colors font-medium"
+                  className="px-3 py-1 text-fs-sm bg-n2d323b hover:bg-n383e4a text-nwhite rounded border border-n3b424e transition-colors font-medium"
                 >
                   {t.detail.showInFolder}
                 </button>
               ) : (
                 <button
                   onClick={() => onCancel(item.id)}
-                  className="px-3 py-1 text-xs bg-n2d323b hover:bg-n383e4a text-ncfd3dc rounded border border-n3b424e transition-colors"
+                  className="px-3 py-1 text-fs-sm bg-n2d323b hover:bg-n383e4a text-ncfd3dc rounded border border-n3b424e transition-colors"
                 >
                   {t.detail.cancel}
                 </button>
@@ -237,7 +237,7 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
           {/* Details Section (Connection Segment Bar & Table) */}
           {showDetails && (
             <div className="border-t border-n323843 pt-4 space-y-3">
-              <div className="text-center text-[11px] text-n8e95a5 font-medium tracking-wide">
+              <div className="text-center text-fs-xs text-n8e95a5 font-medium tracking-wide">
                 {t.detail.connectionsTitle}
               </div>
 
@@ -258,7 +258,7 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
               </div>
 
               {/* Connections Table */}
-              <div className="bg-n1b1e23 border border-n323843 rounded-md overflow-hidden text-xs">
+              <div className="bg-n1b1e23 border border-n323843 rounded-md overflow-hidden text-fs-sm">
                 <div className="grid grid-cols-12 bg-n212429 border-b border-n323843 text-n8e95a5 font-medium px-3 py-1">
                   <div className="col-span-1">{t.detail.colN}</div>
                   <div className="col-span-3">{t.detail.colDownloaded}</div>
@@ -270,7 +270,7 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
                   {displaySegments.map((seg, idx) => (
                     <div
                       key={idx}
-                      className="grid grid-cols-12 px-3 py-1.5 font-mono text-[11px] text-nc0c5d1 items-center hover:bg-n252931"
+                      className="grid grid-cols-12 px-3 py-1.5 tabular-nums text-fs-xs text-nc0c5d1 items-center hover:bg-n252931"
                     >
                       <div className="col-span-1 text-n8e95a5 font-sans">{idx + 1}</div>
                       <div className="col-span-3">{formatSize(seg.received)}</div>
