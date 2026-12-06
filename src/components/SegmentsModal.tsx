@@ -135,11 +135,11 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
               <span
                 className={
                   item.state === "completed"
-                    ? "text-[#a2d8a2]"
+                    ? "text-success"
                     : item.state === "downloading"
-                    ? "text-[#62a4f8]"
+                    ? "text-accent-lt"
                     : item.state === "failed"
-                    ? "text-[#f87171]"
+                    ? "text-danger-text"
                     : "text-n8e95a5"
                 }
               >
@@ -173,7 +173,7 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
           {/* Primary Progress Bar */}
           <div className="w-full bg-n16181b h-3 rounded-full overflow-hidden border border-n363c48">
             <div
-              className="bg-[#2f6feb] h-full rounded-full transition-all duration-300"
+              className="bg-accent-lt h-full rounded-full transition-all duration-300"
               style={{ width: `${pct}%` }}
             />
           </div>
@@ -193,7 +193,7 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
                   type="checkbox"
                   checked={autoClose}
                   onChange={(e) => setAutoClose(e.target.checked)}
-                  className="rounded bg-n1e2126 border-n3b424e text-blue-600 focus:ring-0"
+                  className="rounded bg-n1e2126 border-n3b424e text-accent-lt focus:ring-0"
                 />
                 <span>{t.detail.closeWhenCompleted}</span>
               </label>
@@ -210,7 +210,7 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
               ) : item.state === "paused" ? (
                 <button
                   onClick={() => onResume(item.id)}
-                  className="px-3 py-1 text-fs-sm bg-[#2f6feb] hover:bg-[#255ec4] text-white rounded border border-[#3b75f2] transition-colors font-medium"
+                  className="px-3 py-1 text-fs-sm bg-accent hover:bg-accent-lt text-white rounded border border-accent transition-colors font-medium"
                 >
                   {t.detail.resume}
                 </button>
@@ -249,7 +249,7 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
                   return (
                     <div key={i} className="flex-1 bg-n252931 h-full rounded-sm overflow-hidden">
                       <div
-                        className="bg-[#2f6feb] h-full transition-all duration-300"
+                        className="bg-accent-lt h-full transition-all duration-300"
                         style={{ width: `${segPct}%` }}
                       />
                     </div>
@@ -277,9 +277,9 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
                       <div className="col-span-3">{formatSize(seg.start)}</div>
                       <div className="col-span-5 font-sans">
                         {item.state === "completed" ? (
-                          <span className="text-[#a2d8a2]">{t.status.completed}</span>
+                          <span className="text-success">{t.status.completed}</span>
                         ) : seg.active ? (
-                          <span className="text-[#62a4f8]">{t.detail.receivingData}</span>
+                          <span className="text-accent-lt">{t.detail.receivingData}</span>
                         ) : seg.received > 0 ? (
                           <span className="text-n8e95a5">{t.detail.standby}</span>
                         ) : (

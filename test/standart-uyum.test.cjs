@@ -22,15 +22,15 @@ test('arayüzde yerel select, alert ve confirm kullanılmaz', () => {
   assert.deepEqual(kaba, []);
 });
 
-test('modal perdesi sabit bg-black yerine --perde token\'ından gelir', () => {
+test('modal perdesi sabit bg-black yerine tema zemininden (--bg) gelir', () => {
   const kaba = [];
   for (const f of kaynaklar(path.join(__dirname, '..', 'src', 'components'))) {
     const s = fs.readFileSync(f, 'utf8');
     if (/fixed inset-0[^"`']*\bbg-black\//.test(s)) kaba.push(`${f}: bg-black perde`);
   }
   assert.deepEqual(kaba, []);
-  const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'index.css'), 'utf8');
-  assert.match(css, /\.modal-perde\s*{[^}]*var\(--perde\)/);
+  const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles', 'app.css'), 'utf8');
+  assert.match(css, /\.modal-perde\s*{[^}]*var\(--bg\)/);
 });
 
 test('arayüz metninde uzun tire, büyük harf CSS ve gizli satır işlemi yok', () => {
@@ -83,7 +83,10 @@ test('eklenti manifesti hem Chrome (service_worker) hem Firefox (background.scri
 test('tema: varsayılan sistem, açık palet tanımlı, nötr renkler sabit hex değil', () => {
   const kok = path.join(__dirname, '..');
   assert.match(fs.readFileSync(path.join(kok, 'electron', 'main.cjs'), 'utf8'), /theme: 'system'/);
-  assert.match(fs.readFileSync(path.join(kok, 'src', 'index.css'), 'utf8'), /:root\[data-theme='light'\]\s*\{[^}]*--n181a1e/);
+  // Gri sınıflar (bg-n181a1e …) tema token'larına (--bg, --card, --ovl-*, --text, --muted) bağlıdır; ayrı açık palet yok.
+  const cfg = fs.readFileSync(path.join(kok, 'tailwind.config.js'), 'utf8');
+  assert.match(cfg, /n181a1e: 'var\(--bg\)'/);
+  assert.ok(!/:root\[data-theme='light'\]/.test(fs.readFileSync(path.join(kok, 'src', 'index.css'), 'utf8')));
   const kaba = [];
   for (const f of kaynaklar(path.join(kok, 'src'))) {
     if (/\b(bg|text|border)-\[#(181a1e|8e95a5|343a46)\]/.test(fs.readFileSync(f, 'utf8'))) kaba.push(f);
@@ -175,4 +178,25 @@ test('ana pencere ortak UygulamaKabugu ve BosDurum kullanır, uygulama rengi tan
   // Boş durum metinleri (TR + EN) i18n'de.
   const i18n = oku('src', 'i18n.ts');
   for (const k of ['İndirme Yok', 'Sonuç Bulunamadı', 'No Downloads', 'No Results Found']) assert.ok(i18n.includes(k), k);
+});
+
+test('kit dışı dosyalarda sabit renk yok: yalnız tema token\'ları; kabukta ikinci başlık satırı çizilmez', () => {
+  const kok = path.join(__dirname, '..');
+  const yurut = (d, cikti = []) => {
+    for (const ad of fs.readdirSync(d, { withFileTypes: true })) {
+      const yol = path.join(d, ad.name);
+      if (ad.isDirectory()) yurut(yol, cikti); else if (/\.(tsx?|css)$/.test(ad.name)) cikti.push(yol);
+    }
+    return cikti;
+  };
+  const kit = (y) => /components[\\/]ayarlar[\\/]|ui[\\/]Combobox|styles[\\/]tarus/.test(y);
+  const sabit = /#[0-9a-fA-F]{3,8}\b(?![^\n]*\*\/)|\brgba?\(|\bhsla?\(|-(blue|red|green|amber|emerald|yellow|gray|slate)-\d{2,3}\b|text-\[#|bg-\[#/;
+  const kaba = [];
+  for (const y of yurut(path.join(kok, 'src'))) {
+    if (kit(y)) continue;
+    const metin = fs.readFileSync(y, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    metin.split('\n').forEach((s, i) => { if (sabit.test(s) && !/--uygulama-renk:/.test(s)) kaba.push(`${path.relative(kok, y)}:${i + 1}`); });
+  }
+  assert.deepEqual(kaba, []);
+  assert.match(fs.readFileSync(path.join(kok, 'src', 'styles', 'app.css'), 'utf8'), /\.indir-kabuk > \.tarus-kabuk-baslik \{ display: none/);
 });

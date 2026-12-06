@@ -529,8 +529,8 @@ export const App: React.FC = () => {
 
       {/* Auto Update Notification Toast */}
       {(updateDownloadedVersion || updateError) && (
-        <div className="fixed bottom-10 right-4 z-50 bg-[#1e232d] border border-blue-500/60 shadow-2xl rounded-lg p-3.5 max-w-sm flex items-start space-x-3 backdrop-blur-md">
-          <div className="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+        <div className="fixed bottom-10 right-4 z-50 bg-card border border-accent-line shadow-2xl rounded-lg p-3.5 max-w-sm flex items-start space-x-3 backdrop-blur-md">
+          <div className="w-8 h-8 rounded-full bg-accent-soft text-accent-lt flex items-center justify-center shrink-0 mt-0.5">
             <CloudDownload size={16} />
           </div>
           <div className="flex-1 min-w-0">
@@ -539,14 +539,14 @@ export const App: React.FC = () => {
               İndirme Yöneticisi {updateDownloadedVersion} indirildi. Güncellemeyi tamamlamak için yeniden başlatın.
             </p>
             {updateError && (
-              <p className="text-fs-xs text-red-400 mt-1.5 leading-relaxed break-words">
+              <p className="text-fs-xs text-danger-text mt-1.5 leading-relaxed break-words">
                 Güncelleme kurulamadı: {updateError}
               </p>
             )}
             <div className="mt-2.5 flex items-center space-x-2">
               <button
                 onClick={() => invoke("restart_and_update")}
-                className="px-2.5 py-1 text-fs-sm bg-blue-600 hover:bg-blue-500 text-white rounded font-medium shadow-sm transition-colors"
+                className="px-2.5 py-1 text-fs-sm bg-accent hover:bg-accent-lt text-white rounded font-medium shadow-sm transition-colors"
               >
                 Yeniden Başlat ve Güncelle
               </button>

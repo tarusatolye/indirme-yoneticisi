@@ -163,7 +163,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
       onDoubleClick={() => setWidths({ ...DEFAULT_WIDTHS })}
       className="absolute -left-[3px] top-0 h-full w-[6px] cursor-col-resize z-10 group/handle"
     >
-      <div className="mx-auto h-full w-px bg-n2d323b group-hover/handle:bg-[#3b82f6] group-hover/handle:w-0.5" />
+      <div className="mx-auto h-full w-px bg-n2d323b group-hover/handle:bg-accent-lt group-hover/handle:w-0.5" />
     </div>
   );
 
@@ -297,7 +297,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
     >
       {/* Table Header */}
       <div
-        className="h-7 bg-n212429 border-b border-n2d323b grid text-n8e95a5 text-fs-sm font-medium px-4 items-center"
+        className="h-7 bg-n212429 border-b border-n2d323b grid text-muted2 text-fs-sm font-medium px-4 items-center"
         style={{ gridTemplateColumns }}
       >
         <div className="pr-2 truncate">{t.table.name}</div>
@@ -338,7 +338,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                     <div className="text-fs-xs text-n8e95a5 truncate">
                       {getCategoryLabel(item.category)}
                       {item.state === "downloading" && (
-                        <span className="text-[#62a4f8] ml-1.5 font-medium">
+                        <span className="text-accent-lt ml-1.5 font-medium">
                           · {item.segments?.length || 8} Bağlantı
                         </span>
                       )}
@@ -358,7 +358,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                       {item.totalBytes > 0 && (
                         <div className="w-full bg-n2d323b h-1.5 rounded-full mt-1 overflow-hidden">
                           <div
-                            className="bg-[#3b82f6] h-full transition-all duration-300 rounded-full"
+                            className="bg-accent-lt h-full transition-all duration-300 rounded-full"
                             style={{
                               width: `${Math.min(
                                 100,
@@ -379,11 +379,11 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                   <span
                     className={
                       item.state === "completed"
-                        ? "text-[#a2d8a2] font-medium"
+                        ? "text-success font-medium"
                         : item.state === "downloading"
-                        ? "text-[#62a4f8] font-medium"
+                        ? "text-accent-lt font-medium"
                         : item.state === "failed"
-                        ? "text-[#f87171]"
+                        ? "text-danger-text"
                         : "text-n8e95a5"
                     }
                   >
@@ -393,7 +393,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
 
                 {/* Speed Column + Actions on Hover */}
                 <div className="px-3 flex items-center justify-between min-w-0 tabular-nums text-fs-sm text-nc0c5d1">
-                  <span className="truncate text-[#62a4f8] font-semibold">
+                  <span className="truncate text-accent-lt font-semibold">
                     {item.state === "downloading" && item.speed > 0
                       ? formatSpeed(item.speed)
                       : item.state === "downloading"
@@ -457,7 +457,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                         e.stopPropagation();
                         onDelete(item.id);
                       }}
-                      className="p-1 hover:text-red-400 text-n8e95a5 rounded hover:bg-n343a46"
+                      className="p-1 hover:text-danger-text text-n8e95a5 rounded hover:bg-n343a46"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -485,9 +485,9 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                   onOpenFile(contextMenu.item!.savePath);
                   setContextMenu((prev) => ({ ...prev, visible: false }));
                 }}
-                className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left font-medium text-blue-300"
+                className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left font-medium text-accent-lt"
               >
-                <FileDown size={16} className="text-blue-400" />
+                <FileDown size={16} className="text-accent-lt" />
                 <span>{t.contextMenu.openFile}</span>
               </button>
             )}
@@ -514,7 +514,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 }}
                 className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
               >
-                <Pause size={16} className="text-amber-400" />
+                <Pause size={16} className="text-warning" />
                 <span>{t.contextMenu.pause}</span>
               </button>
             ) : (
@@ -525,7 +525,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 }}
                 className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
               >
-                <Play size={16} className="text-emerald-400" />
+                <Play size={16} className="text-success" />
                 <span>{t.contextMenu.resume}</span>
               </button>
             )}
@@ -538,7 +538,7 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 }}
                 className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
               >
-                <RotateCw size={16} className="text-blue-400" />
+                <RotateCw size={16} className="text-accent-lt" />
                 <span>{t.contextMenu.redownload}</span>
               </button>
             )}
@@ -573,9 +573,9 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 onDelete(contextMenu.item!.id, false);
                 setContextMenu((prev) => ({ ...prev, visible: false }));
               }}
-              className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left text-red-300"
+              className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left text-danger-text"
             >
-              <Trash2 size={16} className="text-red-400" />
+              <Trash2 size={16} className="text-danger-text" />
               <span>{t.contextMenu.removeFromList}</span>
             </button>
 
@@ -584,9 +584,9 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 setDeleteFileTarget(contextMenu.item!.id);
                 setContextMenu((prev) => ({ ...prev, visible: false }));
               }}
-              className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-red-900/60 hover:text-red-200 text-left text-red-400 font-medium"
+              className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-danger-soft text-left text-danger-text font-medium"
             >
-              <Trash2 size={16} className="text-red-500" />
+              <Trash2 size={16} className="text-danger-text" />
               <span>{t.contextMenu.deleteWithFile}</span>
             </button>
           </div>

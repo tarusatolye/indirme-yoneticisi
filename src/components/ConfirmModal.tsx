@@ -38,7 +38,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({ message, confirmLabe
           <button
             type="button"
             onClick={onConfirm}
-            className="px-3 py-1.5 text-fs-sm rounded-md bg-red-600 text-white hover:bg-red-500"
+            className="px-3 py-1.5 text-fs-sm rounded-md bg-danger text-white hover:opacity-90"
           >
             {confirmLabel}
           </button>

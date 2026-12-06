@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, shell, Menu, clipboard } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, Menu, clipboard, nativeTheme } = require('electron');
 const { autoUpdater } = require('electron-updater');
 const path = require('path');
 const fs = require('fs');
@@ -594,7 +594,7 @@ function createWindow() {
     resizable: true,
     title: 'İndirme Yöneticisi',
     icon: path.join(__dirname, '..', 'docs', 'icon.png'),
-    backgroundColor: '#1e2124',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#050505' : '#f1f5f9', // kit karanlik/modern --bg (yalnız ilk boyama; sonra tema belirler)
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,

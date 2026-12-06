@@ -2,115 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tema renkleri: koyu varsayılan, data-theme='light' açık palet (sistem/açık/koyu seçimi App'te uygulanır). */
-:root {
-  --nwhite: 255 255 255;
-  --n2c374d: 44 55 77;
-  --n28395a: 40 57 90;
-  --n15171b: 21 23 27;
-  --n16181b: 22 24 27;
-  --n181a1e: 24 26 30;
-  --n1b1e23: 27 30 35;
-  --n1c1e23: 28 30 35;
-  --n1c1f24: 28 31 36;
-  --n1d2025: 29 32 37;
-  --n1e2126: 30 33 38;
-  --n212429: 33 36 41;
-  --n22252b: 34 37 43;
-  --n22252c: 34 37 44;
-  --n24272d: 36 39 45;
-  --n252830: 37 40 48;
-  --n252930: 37 41 48;
-  --n252931: 37 41 49;
-  --n282c33: 40 44 51;
-  --n282c35: 40 44 53;
-  --n282d36: 40 45 54;
-  --n2a2f3a: 42 47 58;
-  --n2b3038: 43 48 56;
-  --n2c313a: 44 49 58;
-  --n2d323b: 45 50 59;
-  --n2d333e: 45 51 62;
-  --n303642: 48 54 66;
-  --n323843: 50 56 67;
-  --n333a46: 51 58 70;
-  --n343a46: 52 58 70;
-  --n353c4a: 53 60 74;
-  --n363c48: 54 60 72;
-  --n373d47: 55 61 71;
-  --n383e4a: 56 62 74;
-  --n383f4b: 56 63 75;
-  --n3b424e: 59 66 78;
-  --n3b4352: 59 67 82;
-  --n3d4452: 61 68 82;
-  --n3f4654: 63 70 84;
-  --n626875: 98 104 117;
-  --n6e7687: 110 118 135;
-  --n6f7787: 111 119 135;
-  --n8e95a5: 142 149 165;
-  --na0a7b6: 160 167 182;
-  --na9b0c0: 169 176 192;
-  --nc0c5d1: 192 197 209;
-  --nc5cad6: 197 202 214;
-  --ncfd3dc: 207 211 220;
-  --nd4d8e2: 212 216 226;
-  --nd6d9e0: 214 217 224;
-}
-:root[data-theme='light'] {
-  color-scheme: light;
-  /* Gri tonlar tarus-kabuk .theme-modern rampası (tarus.css: card #fff, bg #f1f5f9, surface #e2e8f0,
-     muted #56687e, muted2 #475569, text #0f172a); koyu değerin parlaklığına göre ara değer. */
-  --nwhite: 15 23 42;
-  --n2c374d: 219 230 252;
-  --n28395a: 214 227 252;
-  --n15171b: 251 252 253;
-  --n16181b: 250 251 253;
-  --n181a1e: 246 249 251;
-  --n1b1e23: 240 244 248;
-  --n1c1e23: 240 244 248;
-  --n1c1f24: 238 243 248;
-  --n1d2025: 237 242 247;
-  --n1e2126: 236 240 246;
-  --n212429: 231 236 243;
-  --n22252b: 229 235 242;
-  --n22252c: 228 234 242;
-  --n24272d: 226 232 240;
-  --n252830: 224 231 239;
-  --n252930: 224 230 239;
-  --n252931: 224 230 238;
-  --n282c33: 221 228 237;
-  --n282c35: 220 227 236;
-  --n282d36: 219 227 236;
-  --n2a2f3a: 217 224 234;
-  --n2b3038: 217 224 234;
-  --n2c313a: 215 223 233;
-  --n2d323b: 214 222 232;
-  --n2d333e: 213 221 231;
-  --n303642: 209 218 229;
-  --n323843: 208 217 228;
-  --n333a46: 205 215 227;
-  --n343a46: 205 215 226;
-  --n353c4a: 203 213 225;
-  --n363c48: 203 213 225;
-  --n373d47: 203 213 225;
-  --n383e4a: 200 210 223;
-  --n383f4b: 199 209 222;
-  --n3b424e: 195 206 219;
-  --n3b4352: 192 203 217;
-  --n3d4452: 191 202 216;
-  --n3f4654: 188 199 214;
-  --n626875: 140 156 177;
-  --n6e7687: 123 138 160;
-  --n6f7787: 122 138 160;
-  --n8e95a5: 93 110 133;
-  --na0a7b6: 83 100 122;
-  --na9b0c0: 78 93 114;
-  --nc0c5d1: 63 76 96;
-  --nc5cad6: 59 71 91;
-  --ncfd3dc: 51 63 83;
-  --nd4d8e2: 47 58 78;
-  --nd6d9e0: 47 58 78;
-}
-
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -119,38 +10,10 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
+  background: var(--ovl-4);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.4);
+  background: var(--ovl-5);
 }
 
-/* Modal perdesi: koyu temada standart rgba(0,0,0,.60); açık temada hafif slate. */
-:root {
-  --perde: rgba(0, 0, 0, 0.6);
-}
-:root[data-theme='light'],
-.light {
-  --perde: rgba(15, 23, 42, 0.35);
-}
-.modal-perde {
-  background-color: var(--perde);
-}
-
-/* Satır işlemleri hep görünür ama soluk; üstüne gelince, odakta ve dokunmatikte tam renk (STANDARTLAR satır işlemleri). */
-.tarus-satir-islem {
-  opacity: 0.55;
-  transition: opacity 0.15s;
-}
-.group:hover .tarus-satir-islem,
-.tarus-satir-islem:hover,
-.tarus-satir-islem:focus-visible,
-.tarus-satir-islem:focus-within {
-  opacity: 1;
-}
-@media (hover: none) {
-  .tarus-satir-islem {
-    opacity: 1;
-  }
-}

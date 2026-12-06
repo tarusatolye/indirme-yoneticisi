@@ -108,42 +108,36 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
     name: string;
     urlName: string;
     icon: React.ReactNode;
-    color: string;
   }[] = [
     {
       id: "chrome",
       name: "Google Chrome",
       urlName: "chrome://extensions",
       icon: <Globe size={16} />,
-      color: "#4285F4",
     },
     {
       id: "edge",
       name: "Microsoft Edge",
       urlName: "edge://extensions",
       icon: <Compass size={16} />,
-      color: "#0078D7",
     },
     {
       id: "brave",
       name: "Brave",
       urlName: "brave://extensions",
       icon: <ShieldCheck size={16} />,
-      color: "#FB542B",
     },
     {
       id: "firefox",
       name: "Mozilla Firefox",
       urlName: "about:debugging",
       icon: <Puzzle size={16} />,
-      color: "#FF7139",
     },
     {
       id: "opera",
       name: "Opera",
       urlName: "opera://extensions",
       icon: <Compass size={16} />,
-      color: "#FF1B2D",
     },
   ];
 
@@ -155,7 +149,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
         {/* Header */}
         <div className="h-11 px-4 bg-n1e2126 border-b border-n323843 flex items-center justify-between select-none">
           <div className="flex items-center space-x-2.5">
-            <div className="w-6 h-6 rounded-md bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div className="w-6 h-6 rounded-md bg-accent-soft border border-accent-line flex items-center justify-center text-accent-lt">
               <Puzzle size={16} />
             </div>
             <div>
@@ -181,16 +175,16 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
           <div
             className={`p-3.5 rounded-lg border flex items-center justify-between transition-all ${
               isConnected
-                ? "bg-emerald-950/40 border-emerald-700/50 text-emerald-200"
-                : "bg-amber-950/30 border-amber-800/40 text-amber-200"
+                ? "bg-success-soft border-success-line text-success"
+                : "bg-warning-soft border-warning-line text-warning"
             }`}
           >
             <div className="flex items-center space-x-3">
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
                   isConnected
-                    ? "bg-emerald-500/20 text-emerald-400"
-                    : "bg-amber-500/20 text-amber-400"
+                    ? "bg-success-soft text-success"
+                    : "bg-warning-soft text-warning"
                 }`}
               >
                 {isConnected ? (
@@ -207,8 +201,8 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
                   <span
                     className={`inline-block w-2 h-2 rounded-full ${
                       isConnected
-                        ? "bg-emerald-400 animate-pulse shadow-sm shadow-emerald-400"
-                        : "bg-amber-400"
+                        ? "bg-success animate-pulse shadow-sm shadow-success"
+                        : "bg-warning"
                     }`}
                   />
                 </div>
@@ -225,7 +219,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
             </div>
 
             <div className="text-right shrink-0">
-              <span className="text-fs-tiny tabular-nums px-2 py-0.5 rounded bg-nwhite/10 border border-nwhite/10 text-nwhite/80">
+              <span className="text-fs-tiny tabular-nums px-2 py-0.5 rounded bg-ovl-4 border border-ovl-4 text-muted2">
                 Port: {port}
               </span>
             </div>
@@ -246,13 +240,12 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
                     onClick={() => setSelectedBrowser(b.id)}
                     className={`flex flex-col items-center justify-center p-2 rounded-lg border transition-all text-center ${
                       isSelected
-                        ? "bg-n2d333e border-blue-500 text-nwhite shadow-sm"
+                        ? "bg-n2d333e border-accent text-nwhite shadow-sm"
                         : "bg-n1c1e23 border-n323843 text-n8e95a5 hover:text-ncfd3dc hover:bg-n252830"
                     }`}
                   >
                     <div
                       className="mb-1"
-                      style={{ color: isSelected ? b.color : undefined }}
                     >
                       {b.icon}
                     </div>
@@ -276,7 +269,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
 
             {/* Step 1 */}
             <div className="flex items-start space-x-3 bg-n22252c p-3 rounded-lg border border-n303642">
-              <div className="w-5 h-5 rounded-full bg-blue-600/30 text-blue-400 font-bold flex items-center justify-center text-fs-xs shrink-0 mt-0.5">
+              <div className="w-5 h-5 rounded-full bg-accent-soft text-accent-lt font-bold flex items-center justify-center text-fs-xs shrink-0 mt-0.5">
                 1
               </div>
               <div className="flex-1 space-y-1.5">
@@ -290,7 +283,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
                   type="button"
                   onClick={handleOpenBrowserAndFolder}
                   disabled={isOpening}
-                  className="inline-flex items-center space-x-1.5 bg-[#2f6feb] hover:bg-[#255ec4] text-white px-3 py-1.5 rounded-md font-medium text-fs-sm transition-colors shadow-sm"
+                  className="inline-flex items-center space-x-1.5 bg-accent hover:bg-accent-lt text-white px-3 py-1.5 rounded-md font-medium text-fs-sm transition-colors shadow-sm"
                 >
                   <ExternalLink size={16} />
                   <span>
@@ -303,7 +296,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
 
             {/* Step 2 */}
             <div className="flex items-start space-x-3 bg-n22252c p-3 rounded-lg border border-n303642">
-              <div className="w-5 h-5 rounded-full bg-blue-600/30 text-blue-400 font-bold flex items-center justify-center text-fs-xs shrink-0 mt-0.5">
+              <div className="w-5 h-5 rounded-full bg-accent-soft text-accent-lt font-bold flex items-center justify-center text-fs-xs shrink-0 mt-0.5">
                 2
               </div>
               <div className="flex-1">
@@ -318,7 +311,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
 
             {/* Step 3 */}
             <div className="flex items-start space-x-3 bg-n22252c p-3 rounded-lg border border-n303642">
-              <div className="w-5 h-5 rounded-full bg-blue-600/30 text-blue-400 font-bold flex items-center justify-center text-fs-xs shrink-0 mt-0.5">
+              <div className="w-5 h-5 rounded-full bg-accent-soft text-accent-lt font-bold flex items-center justify-center text-fs-xs shrink-0 mt-0.5">
                 3
               </div>
               <div className="flex-1 space-y-2">
@@ -335,7 +328,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
                     onClick={handleOpenFolder}
                     className="inline-flex items-center space-x-1.5 bg-n2d323b hover:bg-n383e4a text-nwhite px-3 py-1.5 rounded-md border border-n3f4654 transition-colors"
                   >
-                    <FolderOpen size={16} className="text-amber-400" />
+                    <FolderOpen size={16} className="text-warning" />
                     <span>{t.btnOpenFolder}</span>
                   </button>
 
@@ -345,7 +338,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
                     className="inline-flex items-center space-x-1.5 bg-n2d323b hover:bg-n383e4a text-ncfd3dc px-3 py-1.5 rounded-md border border-n3f4654 transition-colors"
                   >
                     {copied ? (
-                      <Check size={16} className="text-emerald-400" />
+                      <Check size={16} className="text-success" />
                     ) : (
                       <Copy size={16} />
                     )}
@@ -364,8 +357,8 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
 
           {/* Success Auto-detection Banner */}
           {isConnected && (
-            <div className="p-3 bg-emerald-950/60 border border-emerald-600/60 rounded-lg flex items-center space-x-2.5 text-emerald-300">
-              <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+            <div className="p-3 bg-success-soft border border-success-line rounded-lg flex items-center space-x-2.5 text-success">
+              <CheckCircle2 size={16} className="text-success shrink-0" />
               <span className="text-fs-sm font-medium">{t.autoDetected}</span>
             </div>
           )}
@@ -374,7 +367,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
         {/* Footer */}
         <div className="h-12 px-5 bg-n1e2126 border-t border-n323843 flex items-center justify-between select-none">
           <div className="flex items-center space-x-1.5 text-fs-xs text-n8e95a5">
-            <RefreshCw size={16} className="animate-spin text-blue-400" />
+            <RefreshCw size={16} className="animate-spin text-accent-lt" />
             <span>Otomatik algılama devrede</span>
           </div>
 

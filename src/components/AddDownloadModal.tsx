@@ -58,7 +58,7 @@ export const AddDownloadModal: React.FC<AddDownloadModalProps> = ({
         {/* Header */}
         <div className="h-9 px-4 bg-n1e2126 border-b border-n323843 flex items-center justify-between select-none">
           <div className="flex items-center space-x-2">
-            <Link2 size={16} className="text-blue-400" />
+            <Link2 size={16} className="text-accent-lt" />
             <span className="font-medium text-nwhite">{t.title}</span>
           </div>
           <button
@@ -81,7 +81,7 @@ export const AddDownloadModal: React.FC<AddDownloadModalProps> = ({
               value={url}
               onChange={(e) => handleUrlChange(e.target.value)}
               placeholder="https://..."
-              className="w-full bg-n181a1e border border-n343a46 rounded-md px-3 py-1.5 text-fs-sm text-nwhite placeholder-n6f7787 focus:outline-none focus:border-blue-500 tabular-nums transition-colors"
+              className="w-full bg-n181a1e border border-n343a46 rounded-md px-3 py-1.5 text-fs-sm text-nwhite placeholder-n6f7787 focus:outline-none focus:border-accent tabular-nums transition-colors"
             />
           </div>
 
@@ -92,7 +92,7 @@ export const AddDownloadModal: React.FC<AddDownloadModalProps> = ({
               value={fileName}
               onChange={(e) => setFileName(e.target.value)}
               placeholder="example.zip"
-              className="w-full bg-n181a1e border border-n343a46 rounded-md px-3 py-1.5 text-fs-sm text-nwhite placeholder-n6f7787 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full bg-n181a1e border border-n343a46 rounded-md px-3 py-1.5 text-fs-sm text-nwhite placeholder-n6f7787 focus:outline-none focus:border-accent transition-colors"
             />
           </div>
 
@@ -102,7 +102,7 @@ export const AddDownloadModal: React.FC<AddDownloadModalProps> = ({
                 type="checkbox"
                 checked={isVideo}
                 onChange={(e) => setIsVideo(e.target.checked)}
-                className="rounded bg-n181a1e border-n343a46 text-blue-600 focus:ring-0"
+                className="rounded bg-n181a1e border-n343a46 text-accent-lt focus:ring-0"
               />
               <span className="text-ncfd3dc">{t.isVideo}</span>
             </label>
@@ -118,7 +118,7 @@ export const AddDownloadModal: React.FC<AddDownloadModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-3.5 py-1 bg-[#2f6feb] hover:bg-[#255ec4] text-white rounded border border-[#3b75f2] transition-colors font-medium shadow-sm"
+              className="px-3.5 py-1 bg-accent hover:bg-accent-lt text-white rounded border border-accent transition-colors font-medium shadow-sm"
             >
               {t.start}
             </button>

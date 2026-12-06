@@ -33,7 +33,7 @@ body { background-color: var(--bg); color: var(--text); user-select: none; trans
 
 .indir-menu {
   position: absolute; top: 100%; left: 0; margin-top: var(--sp-1); min-width: calc(var(--sp-8) * 6); padding: var(--sp-1);
-  background: var(--card); border: 1px solid var(--bdr-2); border-radius: var(--r-md); box-shadow: var(--elev-2, 0 8px 24px rgb(0 0 0 / .35));
+  background: var(--card); border: 1px solid var(--bdr-2); border-radius: var(--r-md); box-shadow: var(--elev-2);
 }
 .indir-menu-oge {
   display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--sp-3); height: var(--sp-8); padding: 0 var(--sp-3);
@@ -57,3 +57,9 @@ body { background-color: var(--bg); color: var(--text); user-select: none; trans
 .tarus-kabuk-durum .indir-durum-sayac svg { color: var(--muted); }
 
 .indir-kabuk .tarus-ayar-sayfa { height: 100%; min-height: 0; flex: 1; }
+
+/* Başlık: pencerenin yerel başlık çubuğu (macOS/Windows) var; içeride ikinci bir logo+ad satırı çizilmez (kit kuralı). */
+.indir-kabuk > .tarus-kabuk-baslik { display: none; }
+
+/* Modal perdesi: tema zemininden türer (sabit renk yok). */
+.modal-perde { background-color: color-mix(in srgb, var(--bg) 72%, transparent); }
