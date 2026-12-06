@@ -113,11 +113,13 @@ test('Ayarlar ana pencerede sayfa: kit kopyası, ayrı pencere yok, anında kay�
   }
   // Ana pencere: dişli düğmesi ve yan menü öğesi sayfayı açar, içerik AyarlarGorunumu olur.
   const app = oku('src', 'App.tsx');
-  assert.match(app, /ayarlarAcik \? <AyarlarGorunumu/);
-  assert.equal((app.match(/setAyarlarAcik\(true\)/g) || []).length >= 2, true);
+  assert.match(app, /sayfaAyarlarMi \? <AyarlarGorunumu/);
+  assert.match(app, /onClick=\{\(\) => setSayfa\(YAN_AYARLAR\)\}/);
   // Sekmeler: Tema ilk (kit), Genel, eklenti, Hakkında + güncelleme kartı; anında kayıt.
   const sayfa = oku('src', 'AyarlarGorunumu.tsx');
   assert.match(sayfa, /tur: "eklenti"/);
+  assert.match(sayfa, /<HakkindaSayfasi/);
+  assert.ok(!/hakkinda=\{/.test(sayfa), 'Hakkında artık Ayarlar sekmesi değil');
   assert.match(sayfa, /<GuncellemeKarti/);
   assert.match(sayfa, /invoke\("save_settings"/);
 });
@@ -164,7 +166,8 @@ test('ana pencere ortak UygulamaKabugu ve BosDurum kullanır, uygulama rengi tan
   assert.match(app, /<UygulamaKabugu/);
   assert.match(app, /<BosDurum/);
   assert.ok(!/<(header|footer|aside)\b/.test(app), 'elle yazılmış başlık/alt çubuk kalmamalı');
-  assert.ok(!/<aside\b/.test(oku('src', 'components', 'Sidebar.tsx')));
+  assert.match(app, /<YanMenu/);
+  assert.ok(!fs.existsSync(path.join(kok, 'src', 'components', 'Sidebar.tsx')), 'elle yazılmış yan menü kalmamalı');
   // İkon düğmeleri SimgeDugmesi (etiket zorunlu), ham araç çubuğu düğmesi yok.
   assert.match(app, /<SimgeDugmesi[^>]*etiket=/);
   assert.match(oku('src', 'styles', 'app.css'), /--uygulama-renk:\s*#[0-9a-fA-F]{6}/);

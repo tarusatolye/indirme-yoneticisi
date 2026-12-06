@@ -3,7 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { Check, Copy, ExternalLink, FolderOpen } from "lucide-react";
 import {
-  Anahtar, AyarBolumu, AyarlarSayfasi, AyarSatiri, Dugme, GenelBolumu, GuncellemeKarti, HakkindaBolumu, Secim,
+  AyarBolumu, AyarlarSayfasi, AyarSatiri, Dugme, GenelBolumu, GuncellemeKarti, HakkindaSayfasi, Secim,
   TemaBolumu, type GuncellemeDurumu,
 } from "./components/ayarlar";
 import { AppSettings, ExtensionInfo, ThemeMode } from "./types";
@@ -50,7 +50,7 @@ const SayiGirisi: React.FC<{ deger: number; en: number; çok: number; etiket: st
   );
 };
 
-export const AyarlarGorunumu: React.FC = () => {
+export const AyarlarGorunumu: React.FC<{ sayfa: "ayarlar" | "hakkinda" }> = ({ sayfa }) => {
   const [s, setS] = useState<AppSettings>(VARSAYILAN);
   const [yuklendi, setYuklendi] = useState(false);
   const [surum, setSurum] = useState(__APP_VERSION__);
@@ -133,12 +133,35 @@ export const AyarlarGorunumu: React.FC = () => {
     </>
   );
 
+  if (sayfa === "hakkinda") {
+    return (
+      <HakkindaSayfasi
+        dil={dil}
+        uygulama={t.appTitle}
+        simge={simge}
+        surum={surum}
+        aciklama={t.settingsModal.aboutSubtitle}
+        depoUrl={DEPO}
+        sozlesmeUrl={`${DEPO}/blob/main/KULLANIM-SOZLESMESI.md`}
+        ucuncuTaraf={UCUNCU_TARAF}
+        onBaglanti={baglanti}
+        guncelleme={
+            <GuncellemeKarti
+              dil={dil}
+              durum={durum}
+              otomatik={s.auto_update_check !== false}
+              onOtomatik={(v) => kaydet({ auto_update_check: v })}
+              onDenetle={() => { invoke("check_for_updates").catch(console.error); }}
+              onYenidenBaslat={() => { invoke("restart_and_update").catch(console.error); }}
+            />
+          }
+      />
+    );
+  }
+
   return (
     <AyarlarSayfasi
       dil={dil}
-      uygulama={t.appTitle}
-      simge={simge}
-      surum={surum}
       tema={<TemaBolumu dil={dil} tema={s.theme || "system"} onDegis={(tema) => kaydet({ theme: tema as ThemeMode })} />}
       genel={
         <GenelBolumu
@@ -183,29 +206,6 @@ export const AyarlarGorunumu: React.FC = () => {
         />
       }
       ozel={[{ id: "eklenti", tur: "eklenti", ad: sp.tabExtension, icerik: eklentiIcerik }]}
-      hakkinda={
-        <HakkindaBolumu
-          dil={dil}
-          uygulama={t.appTitle}
-          simge={simge}
-          surum={surum}
-          aciklama={t.settingsModal.aboutSubtitle}
-          depoUrl={DEPO}
-          sozlesmeUrl={`${DEPO}/blob/main/KULLANIM-SOZLESMESI.md`}
-          ucuncuTaraf={UCUNCU_TARAF}
-          onBaglanti={baglanti}
-          guncelleme={
-            <GuncellemeKarti
-              dil={dil}
-              durum={durum}
-              otomatik={s.auto_update_check !== false}
-              onOtomatik={(v) => kaydet({ auto_update_check: v })}
-              onDenetle={() => { invoke("check_for_updates").catch(console.error); }}
-              onYenidenBaslat={() => { invoke("restart_and_update").catch(console.error); }}
-            />
-          }
-        />
-      }
     />
   );
 };

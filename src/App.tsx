@@ -14,9 +14,18 @@ import {
   Puzzle,
   Download,
   SearchX,
+  Folder,
+  Image as ImageIcon,
+  Music,
+  Film,
+  LayoutGrid,
+  FileText,
+  Archive,
+  File,
+  CheckCircle2,
+  History,
 } from "lucide-react";
 import { DownloadItem, AppSettings, AddDownloadPayload, ExtensionInfo } from "./types";
-import { Sidebar } from "./components/Sidebar";
 import { DownloadTable } from "./components/DownloadTable";
 import { AddDownloadModal } from "./components/AddDownloadModal";
 import { SegmentsModal } from "./components/SegmentsModal";
@@ -26,7 +35,7 @@ import { translations } from "./i18n";
 import { temaUygula } from "./tema";
 import { useEscape } from "./useEscape";
 import { AyarlarGorunumu } from "./AyarlarGorunumu";
-import { BosDurum, Dugme, SimgeDugmesi, UygulamaKabugu } from "./components/ayarlar";
+import { BosDurum, Dugme, SimgeDugmesi, UygulamaKabugu, YanMenu, YAN_AYARLAR, YAN_HAKKINDA, type YanOge } from "./components/ayarlar";
 
 export const App: React.FC = () => {
   const [items, setItems] = useState<DownloadItem[]>([]);
@@ -47,8 +56,9 @@ export const App: React.FC = () => {
 
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isExtensionOpen, setIsExtensionOpen] = useState(false);
-  // Ayarlar ana pencerenin içinde sayfa olarak açılır (ayrı pencere yok).
-  const [ayarlarAcik, setAyarlarAcik] = useState(false);
+  // Ayarlar ve Hakkında ana pencerenin içinde sayfadır (ayrı pencere yok); öteki değerler kütüphane kategorisidir.
+  const [sayfa, setSayfa] = useState<string>("all");
+  const sayfaAyarlarMi = sayfa === YAN_AYARLAR || sayfa === YAN_HAKKINDA;
   const [extensionInfo, setExtensionInfo] = useState<ExtensionInfo | null>(null);
   const [detailItem, setDetailItem] = useState<DownloadItem | null>(null);
   const [updateDownloadedVersion, setUpdateDownloadedVersion] = useState<string | null>(null);
@@ -335,6 +345,26 @@ export const App: React.FC = () => {
     return (bytes / (1024 * 1024)).toFixed(1) + " MB/s";
   };
 
+  const sayac = (filtre: string) => {
+    const n = filtre === "all" ? items.length
+      : filtre === "finished" ? items.filter((i) => i.state === "completed").length
+      : filtre === "unfinished" ? items.filter((i) => i.state !== "completed").length
+      : items.filter((i) => i.category === filtre).length;
+    return n > 0 ? n : undefined;
+  };
+  const kutuphaneOgeleri: YanOge[] = [
+    { id: "all", ad: t.sidebar.all, simge: Folder },
+    { id: "image", ad: t.sidebar.image, simge: ImageIcon },
+    { id: "music", ad: t.sidebar.music, simge: Music },
+    { id: "video", ad: t.sidebar.video, simge: Film },
+    { id: "apps", ad: t.sidebar.apps, simge: LayoutGrid },
+    { id: "document", ad: t.sidebar.document, simge: FileText },
+    { id: "compressed", ad: t.sidebar.compressed, simge: Archive },
+    { id: "other", ad: t.sidebar.other, simge: File },
+    { id: "finished", ad: t.sidebar.finished, simge: CheckCircle2 },
+    { id: "unfinished", ad: t.sidebar.unfinished, simge: History },
+  ].map((o) => ({ ...o, sayac: sayac(o.id) }));
+
   const kayitVar = items.length > 0;
   const bos = kayitVar ? (
     <BosDurum simge={SearchX} baslik={t.noResults.title} aciklama={t.noResults.desc} />
@@ -392,7 +422,7 @@ export const App: React.FC = () => {
                 <SimgeDugmesi simge={Puzzle} etiket={eklentiBasligi} onClick={() => setIsExtensionOpen(true)} />
                 <span className={`indir-nokta${eklentiBagli ? " is-bagli" : ""}`} aria-hidden="true" />
               </span>
-              <SimgeDugmesi simge={SettingsIcon} etiket={t.toolbar.settings} onClick={() => setAyarlarAcik(true)} />
+              <SimgeDugmesi simge={SettingsIcon} etiket={t.toolbar.settings} onClick={() => setSayfa(YAN_AYARLAR)} />
             </div>
             <div className="indir-arama">
               <Search aria-hidden="true" />
@@ -408,25 +438,15 @@ export const App: React.FC = () => {
           </>
         }
         yan={
-          <div className="indir-yan">
-          <Sidebar
-            selectedCategory={ayarlarAcik ? "" : selectedCategory}
-            onSelectCategory={(c) => { setSelectedCategory(c); setAyarlarAcik(false); }}
-            items={items}
-            lang={lang}
-            onClearFinished={handleClearFinished}
-            onClearUnfinished={handleClearUnfinished}
+          <YanMenu
+            dil={lang}
+            ogeler={kutuphaneOgeleri}
+            aktif={sayfa}
+            onSec={(id) => {
+              setSayfa(id);
+              if (id !== YAN_AYARLAR && id !== YAN_HAKKINDA) setSelectedCategory(id);
+            }}
           />
-          <button
-            type="button"
-            className={`indir-yan-oge${ayarlarAcik ? " is-aktif" : ""}`}
-            aria-current={ayarlarAcik ? "page" : undefined}
-            onClick={() => setAyarlarAcik(true)}
-          >
-            <SettingsIcon aria-hidden="true" />
-            <span>{t.toolbar.settings}</span>
-          </button>
-          </div>
         }
         durum={
           <>
@@ -450,7 +470,7 @@ export const App: React.FC = () => {
           </>
         }
       >
-        {ayarlarAcik ? <AyarlarGorunumu /> : (
+        {sayfaAyarlarMi ? <AyarlarGorunumu sayfa={sayfa === YAN_HAKKINDA ? "hakkinda" : "ayarlar"} /> : (
         <DownloadTable
           items={filteredItems}
           selectedIds={selectedIds}
