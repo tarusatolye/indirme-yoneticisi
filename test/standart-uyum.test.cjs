@@ -30,7 +30,7 @@ test('modal perdesi sabit bg-black yerine tema zemininden (--bg) gelir', () => {
   }
   assert.deepEqual(kaba, []);
   const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles', 'app.css'), 'utf8');
-  assert.match(css, /\.modal-perde\s*{[^}]*var\(--bg\)/);
+  assert.match(css, /\.indir-perde\s*{[^}]*var\(--bg\)/);
 });
 
 test('arayüz metninde uzun tire, büyük harf CSS ve gizli satır işlemi yok', () => {
@@ -86,7 +86,7 @@ test('tema: varsayılan sistem, açık palet tanımlı, nötr renkler sabit hex 
   // Gri sınıflar (bg-n181a1e …) tema token'larına (--bg, --card, --ovl-*, --text, --muted) bağlıdır; ayrı açık palet yok.
   const cfg = fs.readFileSync(path.join(kok, 'tailwind.config.js'), 'utf8');
   assert.match(cfg, /n181a1e: 'var\(--bg\)'/);
-  assert.ok(!/:root\[data-theme='light'\]/.test(fs.readFileSync(path.join(kok, 'src', 'index.css'), 'utf8')));
+  assert.ok(!/:root\[data-theme='light'\]/.test(fs.readFileSync(path.join(kok, 'src', 'styles', 'app.css'), 'utf8')));
   const kaba = [];
   for (const f of kaynaklar(path.join(kok, 'src'))) {
     if (/\b(bg|text|border)-\[#(181a1e|8e95a5|343a46)\]/.test(fs.readFileSync(f, 'utf8'))) kaba.push(f);
@@ -146,7 +146,7 @@ test('modallar Escape ile kapanır, ikon düğmelerinin erişilebilir adı var',
   const araclar = (app.match(/aria-label=|etiket=/g) || []).length;
   assert.ok(araclar >= 8, `App.tsx aria-label sayısı ${araclar}`);
   for (const f of ['AddDownloadModal', 'ExtensionModal', 'SegmentsModal']) {
-    assert.match(fs.readFileSync(path.join(kok, 'src', 'components', `${f}.tsx`), 'utf8'), /aria-label=/, f);
+    assert.match(fs.readFileSync(path.join(kok, 'src', 'components', `${f}.tsx`), 'utf8'), /<SimgeDugmesi[^>]*etiket=/, f);
   }
 });
 
@@ -173,8 +173,9 @@ test('ana pencere ortak UygulamaKabugu ve BosDurum kullanır, uygulama rengi tan
   assert.ok(!fs.existsSync(path.join(kok, 'src', 'components', 'Sidebar.tsx')), 'elle yazılmış yan menü kalmamalı');
   // İkon düğmeleri SimgeDugmesi (etiket zorunlu), ham araç çubuğu düğmesi yok.
   assert.match(app, /<SimgeDugmesi[^>]*etiket=/);
-  assert.match(oku('src', 'styles', 'app.css'), /--uygulama-renk:\s*#[0-9a-fA-F]{6}/);
-  assert.match(oku('src', 'ana-giris.css'), /tarus-masaustu-ayarlar\.css[\s\S]*styles\/app\.css/);
+  assert.match(oku('src', 'marka.json'), /"renk":\s*"#[0-9a-fA-F]{6}"/);
+  assert.match(oku('src', 'main.tsx'), /--uygulama-renk/);
+  assert.match(oku('src', 'main.tsx'), /tarus-masaustu-ayarlar\.css[\s\S]*app\.css/);
   // Boş durum metinleri (TR + EN) i18n'de.
   const i18n = oku('src', 'i18n.ts');
   for (const k of ['İndirme Yok', 'Sonuç Bulunamadı', 'No Downloads', 'No Results Found']) assert.ok(i18n.includes(k), k);
@@ -199,4 +200,11 @@ test('kit dışı dosyalarda sabit renk yok: yalnız tema token\'ları; kabukta 
   }
   assert.deepEqual(kaba, []);
   assert.match(fs.readFileSync(path.join(kok, 'src', 'styles', 'app.css'), 'utf8'), /\.indir-kabuk > \.tarus-kabuk-baslik \{ display: none/);
+});
+
+test('kit denetimi (scripts/denetim.mjs) 0 ihlal verir', () => {
+  const { spawnSync } = require('child_process');
+  const kok = path.join(__dirname, '..');
+  const r = spawnSync('node', [path.join(kok, 'scripts', 'denetim.mjs'), kok], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout);
 });

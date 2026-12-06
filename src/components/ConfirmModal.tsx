@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { Dugme } from "./ayarlar";
 
 interface ConfirmModalProps {
   message: string;
@@ -18,30 +19,14 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({ message, confirmLabe
   }, [onCancel]);
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center modal-perde" onMouseDown={onCancel}>
-      <div
-        role="alertdialog"
-        aria-modal="true"
-        className="w-[360px] max-w-[90vw] bg-n22252b border border-n343a46 rounded-xl p-4 shadow-2xl"
-        onMouseDown={(e) => e.stopPropagation()}
-      >
-        <p className="text-fs-md text-nwhite mb-4">{message}</p>
-        <div className="flex justify-end space-x-2">
-          <button
-            type="button"
-            autoFocus
-            onClick={onCancel}
-            className="px-3 py-1.5 text-fs-sm rounded-md border border-n343a46 text-nc5cad6 hover:bg-n2c374d"
-          >
-            {cancelLabel}
-          </button>
-          <button
-            type="button"
-            onClick={onConfirm}
-            className="px-3 py-1.5 text-fs-sm rounded-md bg-danger text-white hover:opacity-90"
-          >
-            {confirmLabel}
-          </button>
+    <div className="indir-perde is-ust" onMouseDown={onCancel}>
+      <div role="alertdialog" aria-modal="true" className="indir-modal is-dar" onMouseDown={(e) => e.stopPropagation()}>
+        <div className="indir-modal-govde">
+          <p className="indir-modal-metin">{message}</p>
+          <div className="indir-modal-alt is-sade">
+            <Dugme autoFocus onClick={onCancel}>{cancelLabel}</Dugme>
+            <Dugme gorunum="tehlike" onClick={onConfirm}>{confirmLabel}</Dugme>
+          </div>
         </div>
       </div>
     </div>

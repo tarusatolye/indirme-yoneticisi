@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { ConfirmModal } from "./ConfirmModal";
+import { Dugme, SimgeDugmesi } from "./ayarlar";
 import {
   FileText,
   Image as ImageIcon,
@@ -17,6 +18,7 @@ import {
   Copy,
   RotateCw,
   FileDown,
+  type LucideIcon,
 } from "lucide-react";
 import { DownloadItem, FileCategory } from "../types";
 import { translations } from "../i18n";
@@ -161,10 +163,8 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
       title={t.table.resizeHint}
       onPointerDown={(e) => startResize(column, e)}
       onDoubleClick={() => setWidths({ ...DEFAULT_WIDTHS })}
-      className="absolute -left-[3px] top-0 h-full w-[6px] cursor-col-resize z-10 group/handle"
-    >
-      <div className="mx-auto h-full w-px bg-n2d323b group-hover/handle:bg-accent-lt group-hover/handle:w-0.5" />
-    </div>
+      className="indir-tutamac"
+    />
   );
 
   // Close context menu on outside click or escape
@@ -204,13 +204,13 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
 
   const getCategoryIcon = (category: FileCategory) => {
     switch (category) {
-      case "image": return <ImageIcon size={16} className="text-n8e95a5" />;
-      case "music": return <Music size={16} className="text-n8e95a5" />;
-      case "video": return <Film size={16} className="text-n8e95a5" />;
-      case "apps": return <LayoutGrid size={16} className="text-n8e95a5" />;
-      case "document": return <FileText size={16} className="text-n8e95a5" />;
-      case "compressed": return <Archive size={16} className="text-n8e95a5" />;
-      default: return <File size={16} className="text-n8e95a5" />;
+      case "image": return <ImageIcon size={16} className="indir-soluk" />;
+      case "music": return <Music size={16} className="indir-soluk" />;
+      case "video": return <Film size={16} className="indir-soluk" />;
+      case "apps": return <LayoutGrid size={16} className="indir-soluk" />;
+      case "document": return <FileText size={16} className="indir-soluk" />;
+      case "compressed": return <Archive size={16} className="indir-soluk" />;
+      default: return <File size={16} className="indir-soluk" />;
     }
   };
 
@@ -284,10 +284,29 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
     setContextMenu((prev) => ({ ...prev, visible: false }));
   };
 
+  const menuKapat = () => setContextMenu((prev) => ({ ...prev, visible: false }));
+  const menuOge = (simge: LucideIcon, etiket: string, onClick: () => void, ton = "") => (
+    <Dugme simge={simge} className={`indir-menu-oge ${ton}`.trim()} onClick={onClick}>
+      {etiket}
+    </Dugme>
+  );
+  const satirIslem = (simge: LucideIcon, etiket: string, onClick: () => void, gorunum?: "tehlike") => (
+    <SimgeDugmesi
+      simge={simge}
+      etiket={etiket}
+      gorunum={gorunum}
+      className="indir-satir-simge"
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+    />
+  );
+
   return (
     <div
       ref={tableRef}
-      className="flex-1 flex flex-col overflow-hidden bg-n181a1e select-none text-nd6d9e0 text-fs-md relative"
+      className="indir-tablo"
       onContextMenu={(e) => {
         // Prevent default browser menu if clicking background
         if ((e.target as HTMLElement).tagName !== "INPUT") {
@@ -296,24 +315,23 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
       }}
     >
       {/* Table Header */}
-      <div
-        className="h-7 bg-n212429 border-b border-n2d323b grid text-muted2 text-fs-sm font-medium px-4 items-center"
-        style={{ gridTemplateColumns }}
-      >
-        <div className="pr-2 truncate">{t.table.name}</div>
-        <div className="relative h-full flex items-center px-3 truncate">{resizeHandle("size")}{t.table.size}</div>
-        <div className="relative h-full flex items-center px-3 truncate">{resizeHandle("status")}{t.table.status}</div>
-        <div className="relative h-full flex items-center px-3 truncate">{resizeHandle("speed")}{t.table.speed}</div>
+      <div className="indir-tablo-bas" style={{ gridTemplateColumns }}>
+        <div className="indir-hucre-bas indir-hucre-ad">{t.table.name}</div>
+        <div className="indir-hucre-bas">{resizeHandle("size")}{t.table.size}</div>
+        <div className="indir-hucre-bas">{resizeHandle("status")}{t.table.status}</div>
+        <div className="indir-hucre-bas">{resizeHandle("speed")}{t.table.speed}</div>
       </div>
 
       {/* Table Body */}
-      <div className="flex-1 overflow-y-auto">
+      <div className="indir-tablo-govde">
         {items.length === 0 ? (
           <>{bos}</>
         ) : (
           items.map((item, index) => {
             const isSelected = selectedIds.includes(item.id);
             const isZebra = index % 2 === 1;
+            const durumSinifi =
+              item.state === "completed" ? "is-bitti" : item.state === "downloading" ? "is-aktif" : item.state === "failed" ? "is-hata" : "";
 
             return (
               <div
@@ -322,49 +340,36 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 onDoubleClick={() => onOpenDetail(item)}
                 onContextMenu={(e) => handleContextMenu(item, e)}
                 style={{ gridTemplateColumns }}
-                className={`grid items-center px-4 py-2 border-b border-n212429 cursor-pointer transition-colors group ${
-                  isSelected
-                    ? "bg-n28395a text-nwhite"
-                    : isZebra
-                    ? "bg-n1d2025 hover:bg-n252930"
-                    : "bg-n181a1e hover:bg-n252930"
-                }`}
+                className={`indir-satir${isSelected ? " is-secili" : isZebra ? " is-zebra" : ""}`}
               >
                 {/* Name Column */}
-                <div className="flex items-center space-x-3 pr-2 min-w-0">
-                  <div className="shrink-0">{getCategoryIcon(item.category)}</div>
-                  <div className="min-w-0">
-                    <div className="font-medium truncate text-fs-md">{item.fileName}</div>
-                    <div className="text-fs-xs text-n8e95a5 truncate">
+                <div className="indir-ad">
+                  <div className="indir-ad-simge">{getCategoryIcon(item.category)}</div>
+                  <div className="indir-ad-metin">
+                    <div className="indir-ad-baslik">{item.fileName}</div>
+                    <div className="indir-ad-alt">
                       {getCategoryLabel(item.category)}
                       {item.state === "downloading" && (
-                        <span className="text-accent-lt ml-1.5 font-medium">
-                          · {item.segments?.length || 8} Bağlantı
-                        </span>
+                        <span className="indir-ad-baglanti">· {item.segments?.length || 8} Bağlantı</span>
                       )}
                     </div>
                   </div>
                 </div>
 
                 {/* Size Column */}
-                <div className="px-3 min-w-0 tabular-nums text-fs-sm text-nc0c5d1">
+                <div className="indir-hucre">
                   {item.state === "downloading" ? (
                     <div>
-                      <div className="truncate text-fs-xs">
+                      <div className="indir-hucre-ince">
                         {item.totalBytes > 0
                           ? `${formatSize(item.receivedBytes)} / ${formatSize(item.totalBytes)}`
                           : formatSize(item.receivedBytes)}
                       </div>
                       {item.totalBytes > 0 && (
-                        <div className="w-full bg-n2d323b h-1.5 rounded-full mt-1 overflow-hidden">
+                        <div className="indir-ilerleme">
                           <div
-                            className="bg-accent-lt h-full transition-all duration-300 rounded-full"
-                            style={{
-                              width: `${Math.min(
-                                100,
-                                Math.round((item.receivedBytes / item.totalBytes) * 100)
-                              )}%`,
-                            }}
+                            className="indir-ilerleme-dolgu"
+                            style={{ width: `${Math.min(100, Math.round((item.receivedBytes / item.totalBytes) * 100))}%` }}
                           />
                         </div>
                       )}
@@ -375,25 +380,13 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                 </div>
 
                 {/* Status Column */}
-                <div className="px-3 min-w-0 truncate text-fs-sm">
-                  <span
-                    className={
-                      item.state === "completed"
-                        ? "text-success font-medium"
-                        : item.state === "downloading"
-                        ? "text-accent-lt font-medium"
-                        : item.state === "failed"
-                        ? "text-danger-text"
-                        : "text-n8e95a5"
-                    }
-                  >
-                    {getStatusLabel(item)}
-                  </span>
+                <div className="indir-hucre">
+                  <span className={`indir-durum ${durumSinifi}`}>{getStatusLabel(item)}</span>
                 </div>
 
                 {/* Speed Column + Actions on Hover */}
-                <div className="px-3 flex items-center justify-between min-w-0 tabular-nums text-fs-sm text-nc0c5d1">
-                  <span className="truncate text-accent-lt font-semibold">
+                <div className="indir-hucre indir-hucre-hiz">
+                  <span className="indir-hiz">
                     {item.state === "downloading" && item.speed > 0
                       ? formatSpeed(item.speed)
                       : item.state === "downloading"
@@ -402,65 +395,15 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
                   </span>
 
                   {/* Action buttons on hover */}
-                  <div className="flex items-center space-x-1 tarus-satir-islem">
-                    <button
-                      title={t.detail.showDetails}
-                      aria-label={t.detail.showDetails}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenDetail(item);
-                      }}
-                      className="p-1 hover:text-nwhite text-n8e95a5 rounded hover:bg-n343a46"
-                    >
-                      <Info size={16} />
-                    </button>
-                    {item.state === "downloading" ? (
-                      <button
-                        title={t.detail.pause}
-                        aria-label={t.detail.pause}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onPause(item.id);
-                        }}
-                        className="p-1 hover:text-nwhite text-n8e95a5 rounded hover:bg-n343a46"
-                      >
-                        <Pause size={16} />
-                      </button>
-                    ) : item.state === "paused" || item.state === "failed" ? (
-                      <button
-                        title={t.detail.resume}
-                        aria-label={t.detail.resume}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onResume(item.id);
-                        }}
-                        className="p-1 hover:text-nwhite text-n8e95a5 rounded hover:bg-n343a46"
-                      >
-                        <Play size={16} />
-                      </button>
-                    ) : null}
-                    <button
-                      title={t.detail.showInFolder}
-                      aria-label={t.detail.showInFolder}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenFolder(item.savePath);
-                      }}
-                      className="p-1 hover:text-nwhite text-n8e95a5 rounded hover:bg-n343a46"
-                    >
-                      <FolderOpen size={16} />
-                    </button>
-                    <button
-                      title={t.toolbar.clearFinished}
-                      aria-label={t.toolbar.clearFinished}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onDelete(item.id);
-                      }}
-                      className="p-1 hover:text-danger-text text-n8e95a5 rounded hover:bg-n343a46"
-                    >
-                      <Trash2 size={16} />
-                    </button>
+                  <div className="indir-satir-islem tarus-satir-islem">
+                    {satirIslem(Info, t.detail.showDetails, () => onOpenDetail(item))}
+                    {item.state === "downloading"
+                      ? satirIslem(Pause, t.detail.pause, () => onPause(item.id))
+                      : item.state === "paused" || item.state === "failed"
+                      ? satirIslem(Play, t.detail.resume, () => onResume(item.id))
+                      : null}
+                    {satirIslem(FolderOpen, t.detail.showInFolder, () => onOpenFolder(item.savePath))}
+                    {satirIslem(Trash2, t.toolbar.clearFinished, () => onDelete(item.id), "tehlike")}
                   </div>
                 </div>
               </div>
@@ -474,121 +417,30 @@ export const DownloadTable: React.FC<DownloadTableProps> = ({
         <div
           ref={menuRef}
           style={{ top: `${contextMenu.y}px`, left: `${contextMenu.x}px` }}
-          className="fixed z-50 w-56 bg-n212429 border border-n343a46 rounded-lg shadow-2xl py-1 text-fs-sm text-nd6d9e0 font-sans divide-y divide-n2c313a"
+          className="indir-sag-menu"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Section 1: File Actions */}
-          <div className="py-1">
-            {contextMenu.item.state === "completed" && onOpenFile && (
-              <button
-                onClick={() => {
-                  onOpenFile(contextMenu.item!.savePath);
-                  setContextMenu((prev) => ({ ...prev, visible: false }));
-                }}
-                className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left font-medium text-accent-lt"
-              >
-                <FileDown size={16} className="text-accent-lt" />
-                <span>{t.contextMenu.openFile}</span>
-              </button>
-            )}
-
-            <button
-              onClick={() => {
-                onOpenFolder(contextMenu.item!.savePath);
-                setContextMenu((prev) => ({ ...prev, visible: false }));
-              }}
-              className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
-            >
-              <FolderOpen size={16} className="text-n8e95a5" />
-              <span>{t.contextMenu.openFolder}</span>
-            </button>
+          <div className="indir-sag-menu-bolum">
+            {contextMenu.item.state === "completed" && onOpenFile &&
+              menuOge(FileDown, t.contextMenu.openFile, () => { onOpenFile(contextMenu.item!.savePath); menuKapat(); }, "is-vurgu")}
+            {menuOge(FolderOpen, t.contextMenu.openFolder, () => { onOpenFolder(contextMenu.item!.savePath); menuKapat(); })}
           </div>
 
-          {/* Section 2: Queue / State Controls */}
-          <div className="py-1">
-            {contextMenu.item.state === "downloading" ? (
-              <button
-                onClick={() => {
-                  onPause(contextMenu.item!.id);
-                  setContextMenu((prev) => ({ ...prev, visible: false }));
-                }}
-                className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
-              >
-                <Pause size={16} className="text-warning" />
-                <span>{t.contextMenu.pause}</span>
-              </button>
-            ) : (
-              <button
-                onClick={() => {
-                  onResume(contextMenu.item!.id);
-                  setContextMenu((prev) => ({ ...prev, visible: false }));
-                }}
-                className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
-              >
-                <Play size={16} className="text-success" />
-                <span>{t.contextMenu.resume}</span>
-              </button>
-            )}
-
-            {onRedownload && (
-              <button
-                onClick={() => {
-                  onRedownload(contextMenu.item!);
-                  setContextMenu((prev) => ({ ...prev, visible: false }));
-                }}
-                className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
-              >
-                <RotateCw size={16} className="text-accent-lt" />
-                <span>{t.contextMenu.redownload}</span>
-              </button>
-            )}
+          <div className="indir-sag-menu-bolum">
+            {contextMenu.item.state === "downloading"
+              ? menuOge(Pause, t.contextMenu.pause, () => { onPause(contextMenu.item!.id); menuKapat(); })
+              : menuOge(Play, t.contextMenu.resume, () => { onResume(contextMenu.item!.id); menuKapat(); })}
+            {onRedownload && menuOge(RotateCw, t.contextMenu.redownload, () => { onRedownload(contextMenu.item!); menuKapat(); })}
           </div>
 
-          {/* Section 3: URL and Details */}
-          <div className="py-1">
-            <button
-              onClick={() => handleCopyUrl(contextMenu.item!.url)}
-              className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
-            >
-              <Copy size={16} className="text-n8e95a5" />
-              <span>{t.contextMenu.copyUrl}</span>
-            </button>
-
-            <button
-              onClick={() => {
-                onOpenDetail(contextMenu.item!);
-                setContextMenu((prev) => ({ ...prev, visible: false }));
-              }}
-              className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left"
-            >
-              <Info size={16} className="text-n8e95a5" />
-              <span>{t.contextMenu.showDetails}</span>
-            </button>
+          <div className="indir-sag-menu-bolum">
+            {menuOge(Copy, t.contextMenu.copyUrl, () => handleCopyUrl(contextMenu.item!.url))}
+            {menuOge(Info, t.contextMenu.showDetails, () => { onOpenDetail(contextMenu.item!); menuKapat(); })}
           </div>
 
-          {/* Section 4: Deletion Options */}
-          <div className="py-1">
-            <button
-              onClick={() => {
-                onDelete(contextMenu.item!.id, false);
-                setContextMenu((prev) => ({ ...prev, visible: false }));
-              }}
-              className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-n2c374d hover:text-nwhite text-left text-danger-text"
-            >
-              <Trash2 size={16} className="text-danger-text" />
-              <span>{t.contextMenu.removeFromList}</span>
-            </button>
-
-            <button
-              onClick={() => {
-                setDeleteFileTarget(contextMenu.item!.id);
-                setContextMenu((prev) => ({ ...prev, visible: false }));
-              }}
-              className="w-full flex items-center space-x-2 px-3 py-1.5 hover:bg-danger-soft text-left text-danger-text font-medium"
-            >
-              <Trash2 size={16} className="text-danger-text" />
-              <span>{t.contextMenu.deleteWithFile}</span>
-            </button>
+          <div className="indir-sag-menu-bolum">
+            {menuOge(Trash2, t.contextMenu.removeFromList, () => { onDelete(contextMenu.item!.id, false); menuKapat(); }, "is-tehlike")}
+            {menuOge(Trash2, t.contextMenu.deleteWithFile, () => { setDeleteFileTarget(contextMenu.item!.id); menuKapat(); }, "is-tehlike")}
           </div>
         </div>
       )}

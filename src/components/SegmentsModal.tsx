@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { X, Check, Pause, Play, FolderOpen } from "lucide-react";
 import { DownloadItem } from "../types";
 import { translations } from "../i18n";
+import { Anahtar, Dugme, SimgeDugmesi } from "./ayarlar";
 
 interface DownloadDetailModalProps {
   item: DownloadItem | null;
@@ -98,186 +99,110 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
         };
       });
 
+  const durumSinifi = item.state === "completed" ? "is-bitti" : item.state === "downloading" ? "is-aktif" : item.state === "failed" ? "is-hata" : "";
+  const bilgi = (etiket: string, deger: React.ReactNode, sinif = "") => (
+    <>
+      <div className="indir-bilgi-etiket">{etiket}</div>
+      <div className={`indir-bilgi-deger ${sinif}`.trim()}>{deger}</div>
+    </>
+  );
+
   return (
-    <div className="fixed inset-0 modal-perde backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-n24272d border border-n3b424e rounded-xl shadow-2xl w-full max-w-xl text-nd4d8e2 text-fs-md font-sans overflow-hidden">
-        {/* macOS style Window Header */}
-        <div className="h-9 px-4 bg-n1e2126 border-b border-n323843 flex items-center justify-between select-none">
-          <div className="flex items-center space-x-2">
-            <span className="tabular-nums text-fs-sm text-n8e95a5 font-semibold">{pct}%</span>
-            <span className="text-n626875">·</span>
-            <span className="font-medium text-fs-sm text-nwhite truncate max-w-xs">{item.fileName}</span>
+    <div className="indir-perde tarus-ayar-alan">
+      <div className="indir-modal is-genis">
+        <div className="indir-modal-bas">
+          <div className="indir-modal-baslik">
+            <span className="indir-sayi">{pct}%</span>
+            <span className="indir-soluk">·</span>
+            <span className="indir-kes">{item.fileName}</span>
           </div>
-          <button
-            onClick={onClose}
-            aria-label={translations[lang].extensionModal.close}
-            className="text-n8e95a5 hover:text-nwhite p-1 rounded hover:bg-n343a46 transition-colors"
-          >
-            <X size={16} />
-          </button>
+          <SimgeDugmesi simge={X} etiket={translations[lang].extensionModal.close} onClick={onClose} />
         </div>
 
-        {/* Content Body */}
-        <div className="p-5 space-y-4">
-          {/* Two-Column Info Grid matching docs/detail.png */}
-          <div className="grid grid-cols-12 gap-y-2 text-fs-sm">
-            <div className="col-span-3 text-n8e95a5">{t.detail.url}</div>
-            <div className="col-span-9 tabular-nums text-nc0c5d1 truncate select-all">{item.url}</div>
-
-            <div className="col-span-3 text-n8e95a5">{t.detail.status}</div>
-            <div className="col-span-9 font-medium">
-              <span
-                className={
-                  item.state === "completed"
-                    ? "text-success"
-                    : item.state === "downloading"
-                    ? "text-accent-lt"
-                    : item.state === "failed"
-                    ? "text-danger-text"
-                    : "text-n8e95a5"
-                }
-              >
-                {item.state === "downloading" ? t.detail.receivingData : t.status[item.state]}
-              </span>
-            </div>
-
-            <div className="col-span-3 text-n8e95a5">{t.detail.fileSize}</div>
-            <div className="col-span-9 tabular-nums text-nc0c5d1">{formatSize(item.totalBytes)}</div>
-
-            <div className="col-span-3 text-n8e95a5">{t.detail.downloaded}</div>
-            <div className="col-span-9 tabular-nums text-nc0c5d1">
-              {formatSize(item.receivedBytes)} ({pct}%)
-            </div>
-
-            <div className="col-span-3 text-n8e95a5">{t.detail.transferRate}</div>
-            <div className="col-span-9 tabular-nums text-nc0c5d1">{formatSpeed(item.speed)}</div>
-
-            <div className="col-span-3 text-n8e95a5">{t.detail.timeLeft}</div>
-            <div className="col-span-9 tabular-nums text-nc0c5d1">{formatTimeLeft()}</div>
-
-            <div className="col-span-3 text-n8e95a5">{t.detail.resumeCapability}</div>
-            <div className="col-span-9 text-nc0c5d1">
-              {item.supportsRanges || item.totalBytes > 0 ? t.detail.yes : t.detail.no}
-            </div>
-
-            <div className="col-span-3 text-n8e95a5">{t.detail.saveTo}</div>
-            <div className="col-span-9 tabular-nums text-n8e95a5 truncate select-all">{item.savePath}</div>
+        <div className="indir-modal-govde">
+          <div className="indir-bilgi">
+            {bilgi(t.detail.url, item.url, "indir-kes indir-secilebilir")}
+            {bilgi(t.detail.status, <span className={`indir-durum ${durumSinifi}`}>{item.state === "downloading" ? t.detail.receivingData : t.status[item.state]}</span>)}
+            {bilgi(t.detail.fileSize, formatSize(item.totalBytes))}
+            {bilgi(t.detail.downloaded, `${formatSize(item.receivedBytes)} (${pct}%)`)}
+            {bilgi(t.detail.transferRate, formatSpeed(item.speed))}
+            {bilgi(t.detail.timeLeft, formatTimeLeft())}
+            {bilgi(t.detail.resumeCapability, item.supportsRanges || item.totalBytes > 0 ? t.detail.yes : t.detail.no)}
+            {bilgi(t.detail.saveTo, item.savePath, "indir-kes indir-secilebilir indir-soluk")}
           </div>
 
           {/* Primary Progress Bar */}
-          <div className="w-full bg-n16181b h-3 rounded-full overflow-hidden border border-n363c48">
-            <div
-              className="bg-accent-lt h-full rounded-full transition-all duration-300"
-              style={{ width: `${pct}%` }}
-            />
+          <div className="indir-ilerleme is-kalin">
+            <div className="indir-ilerleme-dolgu" style={{ width: `${pct}%` }} />
           </div>
 
           {/* Action Row */}
-          <div className="flex items-center justify-between pt-1">
-            <div className="flex items-center space-x-3">
-              <button
-                onClick={() => setShowDetails(!showDetails)}
-                className="px-2.5 py-1 text-fs-sm bg-n2d323b hover:bg-n383e4a text-ncfd3dc rounded border border-n3b424e transition-colors"
-              >
-                {showDetails ? t.detail.hideDetails : t.detail.showDetails}
-              </button>
-
-              <label className="flex items-center space-x-1.5 text-fs-sm text-n8e95a5 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={autoClose}
-                  onChange={(e) => setAutoClose(e.target.checked)}
-                  className="rounded bg-n1e2126 border-n3b424e text-accent-lt focus:ring-0"
-                />
-                <span>{t.detail.closeWhenCompleted}</span>
-              </label>
+          <div className="indir-eylem-satiri">
+            <div className="indir-eylem-grup">
+              <Dugme onClick={() => setShowDetails(!showDetails)}>{showDetails ? t.detail.hideDetails : t.detail.showDetails}</Dugme>
+              <div className="indir-alan-satir">
+                <Anahtar acik={autoClose} onDegis={setAutoClose} etiket={t.detail.closeWhenCompleted} />
+                <span className="indir-soluk">{t.detail.closeWhenCompleted}</span>
+              </div>
             </div>
 
-            <div className="flex items-center space-x-2">
+            <div className="indir-eylem-grup">
               {item.state === "downloading" ? (
-                <button
-                  onClick={() => onPause(item.id)}
-                  className="px-3 py-1 text-fs-sm bg-n2d323b hover:bg-n383e4a text-nwhite rounded border border-n3b424e transition-colors font-medium"
-                >
-                  {t.detail.pause}
-                </button>
+                <Dugme onClick={() => onPause(item.id)}>{t.detail.pause}</Dugme>
               ) : item.state === "paused" ? (
-                <button
-                  onClick={() => onResume(item.id)}
-                  className="px-3 py-1 text-fs-sm bg-accent hover:bg-accent-lt text-white rounded border border-accent transition-colors font-medium"
-                >
-                  {t.detail.resume}
-                </button>
+                <Dugme gorunum="birincil" onClick={() => onResume(item.id)}>{t.detail.resume}</Dugme>
               ) : null}
 
               {item.state === "completed" ? (
-                <button
-                  onClick={() => onOpenFolder(item.savePath)}
-                  className="px-3 py-1 text-fs-sm bg-n2d323b hover:bg-n383e4a text-nwhite rounded border border-n3b424e transition-colors font-medium"
-                >
-                  {t.detail.showInFolder}
-                </button>
+                <Dugme onClick={() => onOpenFolder(item.savePath)}>{t.detail.showInFolder}</Dugme>
               ) : (
-                <button
-                  onClick={() => onCancel(item.id)}
-                  className="px-3 py-1 text-fs-sm bg-n2d323b hover:bg-n383e4a text-ncfd3dc rounded border border-n3b424e transition-colors"
-                >
-                  {t.detail.cancel}
-                </button>
+                <Dugme onClick={() => onCancel(item.id)}>{t.detail.cancel}</Dugme>
               )}
             </div>
           </div>
 
           {/* Details Section (Connection Segment Bar & Table) */}
           {showDetails && (
-            <div className="border-t border-n323843 pt-4 space-y-3">
-              <div className="text-center text-fs-xs text-n8e95a5 font-medium tracking-wide">
-                {t.detail.connectionsTitle}
-              </div>
+            <div className="indir-modal-ek">
+              <div className="indir-baslik-ortali">{t.detail.connectionsTitle}</div>
 
               {/* IDM Segment Visualizer Bar matching docs/detail.png */}
-              <div className="w-full bg-n181a1e h-3 rounded flex overflow-hidden border border-n343a46 p-0.5 space-x-0.5">
+              <div className="indir-segment-cubuk">
                 {displaySegments.map((seg, i) => {
                   const chunkLen = seg.end > seg.start ? seg.end - seg.start : 1;
                   const segPct = Math.min(100, Math.round((seg.received / chunkLen) * 100));
                   return (
-                    <div key={i} className="flex-1 bg-n252931 h-full rounded-sm overflow-hidden">
-                      <div
-                        className="bg-accent-lt h-full transition-all duration-300"
-                        style={{ width: `${segPct}%` }}
-                      />
+                    <div key={i} className="indir-segment">
+                      <div className="indir-ilerleme-dolgu" style={{ width: `${segPct}%` }} />
                     </div>
                   );
                 })}
               </div>
 
               {/* Connections Table */}
-              <div className="bg-n1b1e23 border border-n323843 rounded-md overflow-hidden text-fs-sm">
-                <div className="grid grid-cols-12 bg-n212429 border-b border-n323843 text-n8e95a5 font-medium px-3 py-1">
-                  <div className="col-span-1">{t.detail.colN}</div>
-                  <div className="col-span-3">{t.detail.colDownloaded}</div>
-                  <div className="col-span-3">{t.detail.colStart}</div>
-                  <div className="col-span-5">{t.detail.colInfo}</div>
+              <div className="indir-baglanti-tablo">
+                <div className="indir-baglanti-satir is-bas">
+                  <div>{t.detail.colN}</div>
+                  <div>{t.detail.colDownloaded}</div>
+                  <div>{t.detail.colStart}</div>
+                  <div>{t.detail.colInfo}</div>
                 </div>
 
-                <div className="max-h-36 overflow-y-auto divide-y divide-n282c35">
+                <div className="indir-baglanti-govde">
                   {displaySegments.map((seg, idx) => (
-                    <div
-                      key={idx}
-                      className="grid grid-cols-12 px-3 py-1.5 tabular-nums text-fs-xs text-nc0c5d1 items-center hover:bg-n252931"
-                    >
-                      <div className="col-span-1 text-n8e95a5 font-sans">{idx + 1}</div>
-                      <div className="col-span-3">{formatSize(seg.received)}</div>
-                      <div className="col-span-3">{formatSize(seg.start)}</div>
-                      <div className="col-span-5 font-sans">
+                    <div key={idx} className="indir-baglanti-satir">
+                      <div className="indir-soluk">{idx + 1}</div>
+                      <div>{formatSize(seg.received)}</div>
+                      <div>{formatSize(seg.start)}</div>
+                      <div>
                         {item.state === "completed" ? (
-                          <span className="text-success">{t.status.completed}</span>
+                          <span className="indir-durum is-bitti">{t.status.completed}</span>
                         ) : seg.active ? (
-                          <span className="text-accent-lt">{t.detail.receivingData}</span>
+                          <span className="indir-durum is-aktif">{t.detail.receivingData}</span>
                         ) : seg.received > 0 ? (
-                          <span className="text-n8e95a5">{t.detail.standby}</span>
+                          <span className="indir-soluk">{t.detail.standby}</span>
                         ) : (
-                          <span className="text-n626875">-</span>
+                          <span className="indir-soluk">-</span>
                         )}
                       </div>
                     </div>

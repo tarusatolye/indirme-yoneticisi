@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { X, Link2 } from "lucide-react";
 import { AddDownloadPayload } from "../types";
 import { translations } from "../i18n";
+import { Anahtar, Dugme, SimgeDugmesi } from "./ayarlar";
 
 interface AddDownloadModalProps {
   isOpen: boolean;
@@ -16,7 +17,6 @@ export const AddDownloadModal: React.FC<AddDownloadModalProps> = ({
   onAdd,
   lang,
 }) => {
-  if (!isOpen) return null;
   const t = translations[lang].addModal;
 
   const [url, setUrl] = useState("");
@@ -46,28 +46,22 @@ export const AddDownloadModal: React.FC<AddDownloadModalProps> = ({
     }
   };
 
+  if (!isOpen) return null;
+
   return (
-    <div className="fixed inset-0 z-50 modal-perde backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-n24272d border border-n3b424e rounded-xl w-full max-w-md shadow-2xl overflow-hidden text-nd4d8e2 text-fs-sm font-sans">
-        {/* Header */}
-        <div className="h-9 px-4 bg-n1e2126 border-b border-n323843 flex items-center justify-between select-none">
-          <div className="flex items-center space-x-2">
-            <Link2 size={16} className="text-accent-lt" />
-            <span className="font-medium text-nwhite">{t.title}</span>
+    <div className="indir-perde tarus-ayar-alan">
+      <div className="indir-modal is-orta">
+        <div className="indir-modal-bas">
+          <div className="indir-modal-baslik">
+            <Link2 aria-hidden="true" />
+            <span>{t.title}</span>
           </div>
-          <button
-            onClick={onClose}
-            aria-label={t.cancel}
-            className="text-n8e95a5 hover:text-nwhite p-1 rounded hover:bg-n343a46 transition-colors"
-          >
-            <X size={16} />
-          </button>
+          <SimgeDugmesi simge={X} etiket={t.cancel} onClick={onClose} />
         </div>
 
-        {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-4 space-y-3.5">
-          <div className="space-y-1">
-            <label className="text-n8e95a5 font-medium">{t.urlLabel}</label>
+        <form onSubmit={handleSubmit} className="indir-modal-govde">
+          <label className="indir-alan">
+            <span className="indir-alan-etiket">{t.urlLabel}</span>
             <input
               type="url"
               required
@@ -75,47 +69,29 @@ export const AddDownloadModal: React.FC<AddDownloadModalProps> = ({
               value={url}
               onChange={(e) => handleUrlChange(e.target.value)}
               placeholder="https://..."
-              className="w-full bg-n181a1e border border-n343a46 rounded-md px-3 py-1.5 text-fs-sm text-nwhite placeholder-n6f7787 focus:outline-none focus:border-accent tabular-nums transition-colors"
+              className="tarus-input"
             />
-          </div>
+          </label>
 
-          <div className="space-y-1">
-            <label className="text-n8e95a5 font-medium">{t.nameLabel}</label>
+          <label className="indir-alan">
+            <span className="indir-alan-etiket">{t.nameLabel}</span>
             <input
               type="text"
               value={fileName}
               onChange={(e) => setFileName(e.target.value)}
               placeholder="example.zip"
-              className="w-full bg-n181a1e border border-n343a46 rounded-md px-3 py-1.5 text-fs-sm text-nwhite placeholder-n6f7787 focus:outline-none focus:border-accent transition-colors"
+              className="tarus-input"
             />
+          </label>
+
+          <div className="indir-alan-satir">
+            <span className="indir-alan-etiket">{t.isVideo}</span>
+            <Anahtar acik={isVideo} onDegis={setIsVideo} etiket={t.isVideo} />
           </div>
 
-          <div className="pt-1">
-            <label className="flex items-center space-x-2 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={isVideo}
-                onChange={(e) => setIsVideo(e.target.checked)}
-                className="rounded bg-n181a1e border-n343a46 text-accent-lt focus:ring-0"
-              />
-              <span className="text-ncfd3dc">{t.isVideo}</span>
-            </label>
-          </div>
-
-          <div className="flex items-center justify-end space-x-2 pt-2 border-t border-n323843">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-3 py-1 bg-n2d323b hover:bg-n383e4a text-ncfd3dc rounded border border-n3b424e transition-colors"
-            >
-              {t.cancel}
-            </button>
-            <button
-              type="submit"
-              className="px-3.5 py-1 bg-accent hover:bg-accent-lt text-white rounded border border-accent transition-colors font-medium shadow-sm"
-            >
-              {t.start}
-            </button>
+          <div className="indir-modal-alt">
+            <Dugme onClick={onClose}>{t.cancel}</Dugme>
+            <Dugme type="submit" gorunum="birincil">{t.start}</Dugme>
           </div>
         </form>
       </div>

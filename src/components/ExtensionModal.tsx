@@ -9,14 +9,11 @@ import {
   FolderOpen,
   Copy,
   Check,
-  Globe,
-  Compass,
-  ArrowRight,
-  ShieldCheck,
   RefreshCw,
 } from "lucide-react";
 import { ExtensionInfo } from "../types";
 import { translations } from "../i18n";
+import { Dugme, SecimIzgarasi, SimgeDugmesi } from "./ayarlar";
 
 interface ExtensionModalProps {
   isOpen: boolean;
@@ -31,8 +28,6 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
   lang,
   port = 48213,
 }) => {
-  if (!isOpen) return null;
-
   const t = translations[lang].extensionModal;
   const [selectedBrowser, setSelectedBrowser] = useState<
     "chrome" | "edge" | "brave" | "firefox" | "opera"
@@ -43,6 +38,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
 
   // Poll extension info to detect real-time connection
   useEffect(() => {
+    if (!isOpen) return;
     let isMounted = true;
 
     const fetchInfo = async () => {
@@ -63,7 +59,7 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
       isMounted = false;
       clearInterval(interval);
     };
-  }, []);
+  }, [isOpen]);
 
   const handleOpenBrowserAndFolder = async () => {
     setIsOpening(true);
@@ -97,281 +93,120 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
     }
   };
 
-  const browsers: {
-    id: "chrome" | "edge" | "brave" | "firefox" | "opera";
-    name: string;
-    urlName: string;
-    icon: React.ReactNode;
-  }[] = [
-    {
-      id: "chrome",
-      name: "Google Chrome",
-      urlName: "chrome://extensions",
-      icon: <Globe size={16} />,
-    },
-    {
-      id: "edge",
-      name: "Microsoft Edge",
-      urlName: "edge://extensions",
-      icon: <Compass size={16} />,
-    },
-    {
-      id: "brave",
-      name: "Brave",
-      urlName: "brave://extensions",
-      icon: <ShieldCheck size={16} />,
-    },
-    {
-      id: "firefox",
-      name: "Mozilla Firefox",
-      urlName: "about:debugging",
-      icon: <Puzzle size={16} />,
-    },
-    {
-      id: "opera",
-      name: "Opera",
-      urlName: "opera://extensions",
-      icon: <Compass size={16} />,
-    },
+  const browsers: { id: "chrome" | "edge" | "brave" | "firefox" | "opera"; name: string; urlName: string }[] = [
+    { id: "chrome", name: "Google Chrome", urlName: "chrome://extensions" },
+    { id: "edge", name: "Microsoft Edge", urlName: "edge://extensions" },
+    { id: "brave", name: "Brave", urlName: "brave://extensions" },
+    { id: "firefox", name: "Mozilla Firefox", urlName: "about:debugging" },
+    { id: "opera", name: "Opera", urlName: "opera://extensions" },
   ];
 
   const isConnected = Boolean(info && info.isConnected);
 
+  if (!isOpen) return null;
+  const secili = browsers.find((b) => b.id === selectedBrowser)?.name;
+
+  const adim = (no: number, baslik: string, aciklama: string, ek?: React.ReactNode) => (
+    <div className="indir-adim">
+      <div className="indir-adim-no">{no}</div>
+      <div className="indir-adim-metin">
+        <div className="indir-adim-baslik">{baslik}</div>
+        <p className="indir-adim-aciklama">{aciklama}</p>
+        {ek}
+      </div>
+    </div>
+  );
+
   return (
-    <div className="fixed inset-0 z-50 modal-perde backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-n24272d border border-n3b424e rounded-xl w-full max-w-xl shadow-2xl overflow-hidden text-nd4d8e2 text-fs-sm font-sans">
-        {/* Header */}
-        <div className="h-11 px-4 bg-n1e2126 border-b border-n323843 flex items-center justify-between select-none">
-          <div className="flex items-center space-x-2.5">
-            <div className="w-6 h-6 rounded-md bg-accent-soft border border-accent-line flex items-center justify-center text-accent-lt">
-              <Puzzle size={16} />
-            </div>
+    <div className="indir-perde tarus-ayar-alan">
+      <div className="indir-modal is-genis">
+        <div className="indir-modal-bas">
+          <div className="indir-modal-baslik">
+            <Puzzle aria-hidden="true" />
             <div>
-              <span className="font-semibold text-nwhite text-fs-md block leading-tight">
-                {t.title}
-              </span>
-              <span className="text-fs-tiny text-n8e95a5 block">
-                {t.subtitle}
-              </span>
+              <div>{t.title}</div>
+              <div className="indir-modal-alt-baslik">{t.subtitle}</div>
             </div>
           </div>
-          <button
-            onClick={onClose}
-            aria-label={t.close}
-            className="text-n8e95a5 hover:text-nwhite p-1 rounded hover:bg-n343a46 transition-colors"
-          >
-            <X size={16} />
-          </button>
+          <SimgeDugmesi simge={X} etiket={t.close} onClick={onClose} />
         </div>
 
-        <div className="p-5 space-y-4 max-h-[80vh] overflow-y-auto custom-scroll">
+        <div className="indir-modal-govde is-kayar">
           {/* Live Status Banner */}
-          <div
-            className={`p-3.5 rounded-lg border flex items-center justify-between transition-all ${
-              isConnected
-                ? "bg-success-soft border-success-line text-success"
-                : "bg-warning-soft border-warning-line text-warning"
-            }`}
-          >
-            <div className="flex items-center space-x-3">
-              <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                  isConnected
-                    ? "bg-success-soft text-success"
-                    : "bg-warning-soft text-warning"
-                }`}
-              >
-                {isConnected ? (
-                  <CheckCircle2 size={16} />
-                ) : (
-                  <AlertCircle size={16} />
-                )}
-              </div>
+          <div className={`indir-bant ${isConnected ? "is-bagli" : "is-bagli-degil"}`}>
+            <div className="indir-bant-ic">
+              {isConnected ? <CheckCircle2 aria-hidden="true" /> : <AlertCircle aria-hidden="true" />}
               <div>
-                <div className="flex items-center space-x-2">
-                  <span className="font-semibold text-fs-md">
-                    {isConnected ? t.statusConnected : t.statusDisconnected}
-                  </span>
-                  <span
-                    className={`inline-block w-2 h-2 rounded-full ${
-                      isConnected
-                        ? "bg-success animate-pulse shadow-sm shadow-success"
-                        : "bg-warning"
-                    }`}
-                  />
+                <div className="indir-bant-baslik">
+                  <span>{isConnected ? t.statusConnected : t.statusDisconnected}</span>
+                  <span className="indir-nokta is-canli" aria-hidden="true" />
                 </div>
-                <p className="text-fs-xs opacity-80 mt-0.5">
+                <p className="indir-bant-aciklama">
                   {isConnected
-                    ? `${t.connectedBrowser}: ${
-                        info?.browser
-                          ? info.browser.toUpperCase()
-                          : "WebExtension"
-                      } · 127.0.0.1:${port}`
+                    ? `${t.connectedBrowser}: ${info?.browser ? info.browser.toUpperCase() : "WebExtension"} · 127.0.0.1:${port}`
                     : t.howItWorks}
                 </p>
               </div>
             </div>
-
-            <div className="text-right shrink-0">
-              <span className="text-fs-tiny tabular-nums px-2 py-0.5 rounded bg-ovl-4 border border-ovl-4 text-muted2">
-                Port: {port}
-              </span>
-            </div>
+            <span className="indir-port-etiket">Port: {port}</span>
           </div>
 
-          {/* Browser Selector Pills */}
-          <div className="space-y-1.5 select-none">
-            <label className="text-fs-xs font-medium text-n8e95a5">
-              {t.selectBrowser}
-            </label>
-            <div className="grid grid-cols-5 gap-2">
-              {browsers.map((b) => {
-                const isSelected = selectedBrowser === b.id;
-                return (
-                  <button
-                    key={b.id}
-                    type="button"
-                    onClick={() => setSelectedBrowser(b.id)}
-                    className={`flex flex-col items-center justify-center p-2 rounded-lg border transition-all text-center ${
-                      isSelected
-                        ? "bg-n2d333e border-accent text-nwhite shadow-sm"
-                        : "bg-n1c1e23 border-n323843 text-n8e95a5 hover:text-ncfd3dc hover:bg-n252830"
-                    }`}
-                  >
-                    <div
-                      className="mb-1"
-                    >
-                      {b.icon}
-                    </div>
-                    <span className="text-fs-xs font-medium leading-none">
-                      {b.name.split(" ")[0]}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+          {/* Browser selector */}
+          <div className="indir-alan">
+            <span className="indir-alan-etiket">{t.selectBrowser}</span>
+            <SecimIzgarasi
+              sutun={3}
+              etiket={t.selectBrowser}
+              deger={selectedBrowser}
+              onSec={setSelectedBrowser}
+              secenekler={browsers.map((b) => ({ deger: b.id, etiket: b.name.split(" ")[0] }))}
+            />
           </div>
 
-          {/* 3 Step Interactive Setup Card */}
-          <div className="bg-n1b1e23 border border-n343a46 rounded-xl p-4 space-y-3.5">
-            <div className="text-fs-sm font-semibold text-nwhite flex items-center space-x-1.5">
+          {/* 3 Step Interactive Setup */}
+          <div className="indir-adimlar">
+            <div className="indir-adimlar-baslik">
               <span>Kurulum Adımları</span>
-              <span className="text-fs-xs font-normal text-n8e95a5">
-                ({browsers.find((b) => b.id === selectedBrowser)?.name} için)
-              </span>
+              <span className="indir-soluk">({secili} için)</span>
             </div>
 
-            {/* Step 1 */}
-            <div className="flex items-start space-x-3 bg-n22252c p-3 rounded-lg border border-n303642">
-              <div className="w-5 h-5 rounded-full bg-accent-soft text-accent-lt font-bold flex items-center justify-center text-fs-xs shrink-0 mt-0.5">
-                1
-              </div>
-              <div className="flex-1 space-y-1.5">
-                <div className="font-medium text-nwhite text-fs-sm">
-                  {t.step1Title}
+            {adim(
+              1, t.step1Title, t.step1Desc,
+              <Dugme simge={ExternalLink} gorunum="birincil" disabled={isOpening} onClick={handleOpenBrowserAndFolder}>
+                {secili} Eklentiler Sayfasını Aç
+              </Dugme>,
+            )}
+            {adim(2, t.step2Title, t.step2Desc)}
+            {adim(
+              3, t.step3Title, t.step3Desc,
+              <>
+                <div className="indir-eylem-grup">
+                  <Dugme simge={FolderOpen} onClick={handleOpenFolder}>{t.btnOpenFolder}</Dugme>
+                  <Dugme simge={copied ? Check : Copy} onClick={handleCopyPath}>{copied ? t.copied : t.btnCopyPath}</Dugme>
                 </div>
-                <p className="text-fs-xs text-n8e95a5 leading-relaxed">
-                  {t.step1Desc}
-                </p>
-                <button
-                  type="button"
-                  onClick={handleOpenBrowserAndFolder}
-                  disabled={isOpening}
-                  className="inline-flex items-center space-x-1.5 bg-accent hover:bg-accent-lt text-white px-3 py-1.5 rounded-md font-medium text-fs-sm transition-colors shadow-sm"
-                >
-                  <ExternalLink size={16} />
-                  <span>
-                    {browsers.find((b) => b.id === selectedBrowser)?.name}{" "}
-                    Eklentiler Sayfasını Aç
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            {/* Step 2 */}
-            <div className="flex items-start space-x-3 bg-n22252c p-3 rounded-lg border border-n303642">
-              <div className="w-5 h-5 rounded-full bg-accent-soft text-accent-lt font-bold flex items-center justify-center text-fs-xs shrink-0 mt-0.5">
-                2
-              </div>
-              <div className="flex-1">
-                <div className="font-medium text-nwhite text-fs-sm">
-                  {t.step2Title}
-                </div>
-                <p className="text-fs-xs text-n8e95a5 leading-relaxed mt-0.5">
-                  {t.step2Desc}
-                </p>
-              </div>
-            </div>
-
-            {/* Step 3 */}
-            <div className="flex items-start space-x-3 bg-n22252c p-3 rounded-lg border border-n303642">
-              <div className="w-5 h-5 rounded-full bg-accent-soft text-accent-lt font-bold flex items-center justify-center text-fs-xs shrink-0 mt-0.5">
-                3
-              </div>
-              <div className="flex-1 space-y-2">
-                <div className="font-medium text-nwhite text-fs-sm">
-                  {t.step3Title}
-                </div>
-                <p className="text-fs-xs text-n8e95a5 leading-relaxed">
-                  {t.step3Desc}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={handleOpenFolder}
-                    className="inline-flex items-center space-x-1.5 bg-n2d323b hover:bg-n383e4a text-nwhite px-3 py-1.5 rounded-md border border-n3f4654 transition-colors"
-                  >
-                    <FolderOpen size={16} className="text-warning" />
-                    <span>{t.btnOpenFolder}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleCopyPath}
-                    className="inline-flex items-center space-x-1.5 bg-n2d323b hover:bg-n383e4a text-ncfd3dc px-3 py-1.5 rounded-md border border-n3f4654 transition-colors"
-                  >
-                    {copied ? (
-                      <Check size={16} className="text-success" />
-                    ) : (
-                      <Copy size={16} />
-                    )}
-                    <span>{copied ? t.copied : t.btnCopyPath}</span>
-                  </button>
-                </div>
-
-                {info?.path && (
-                  <div className="bg-n181a1e p-2 rounded border border-n2d333e tabular-nums text-fs-tiny text-n8e95a5 break-all select-all">
-                    {info.path}
-                  </div>
-                )}
-              </div>
-            </div>
+                {info?.path && <div className="indir-yol">{info.path}</div>}
+              </>,
+            )}
           </div>
 
           {/* Success Auto-detection Banner */}
           {isConnected && (
-            <div className="p-3 bg-success-soft border border-success-line rounded-lg flex items-center space-x-2.5 text-success">
-              <CheckCircle2 size={16} className="text-success shrink-0" />
-              <span className="text-fs-sm font-medium">{t.autoDetected}</span>
+            <div className="indir-bant is-bagli">
+              <div className="indir-bant-ic">
+                <CheckCircle2 aria-hidden="true" />
+                <span className="indir-bant-baslik">{t.autoDetected}</span>
+              </div>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="h-12 px-5 bg-n1e2126 border-t border-n323843 flex items-center justify-between select-none">
-          <div className="flex items-center space-x-1.5 text-fs-xs text-n8e95a5">
-            <RefreshCw size={16} className="animate-spin text-accent-lt" />
+        <div className="indir-modal-alt is-yan">
+          <div className="indir-soluk indir-alan-satir">
+            <RefreshCw aria-hidden="true" />
             <span>Otomatik algılama devrede</span>
           </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-1.5 bg-n2d323b hover:bg-n383e4a text-nwhite rounded-md border border-n3f4654 transition-colors font-medium text-fs-sm"
-          >
-            {t.close}
-          </button>
+          <Dugme onClick={onClose}>{t.close}</Dugme>
         </div>
       </div>
     </div>

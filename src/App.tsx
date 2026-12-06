@@ -383,10 +383,10 @@ export const App: React.FC = () => {
   return (
     <>
       <UygulamaKabugu
+        surum={__APP_VERSION__}
         uygulama={t.appTitle}
         simge={<img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />}
         className="indir-kabuk"
-        surum={__APP_VERSION__}
         arac={
           <>
             <div className="indir-arac-grup">
@@ -398,19 +398,19 @@ export const App: React.FC = () => {
                 <SimgeDugmesi simge={ChevronDown} etiket={t.toolbar.clearOptions} onClick={() => setClearMenuOpen(!clearMenuOpen)} />
                 {clearMenuOpen && (
                   <div className="indir-menu" onMouseLeave={() => setClearMenuOpen(false)}>
-                    <button type="button" className="indir-menu-oge" onClick={handleClearFinished}>
+                    <Dugme className="indir-menu-oge" onClick={handleClearFinished}>
                       <span>{t.toolbar.clearFinished}</span>
                       <span className="indir-sayi">{silinecekler("completed", "cancelled")}</span>
-                    </button>
-                    <button type="button" className="indir-menu-oge" onClick={handleClearUnfinished}>
+                    </Dugme>
+                    <Dugme className="indir-menu-oge" onClick={handleClearUnfinished}>
                       <span>{t.toolbar.clearUnfinished}</span>
                       <span className="indir-sayi">{silinecekler("paused", "failed")}</span>
-                    </button>
+                    </Dugme>
                     <div className="indir-menu-ayrac" />
-                    <button type="button" className="indir-menu-oge is-tehlike" onClick={handleClearAll}>
+                    <Dugme className="indir-menu-oge is-tehlike" onClick={handleClearAll}>
                       <span>{t.toolbar.clearAll}</span>
                       <span className="indir-sayi">{items.length}</span>
-                    </button>
+                    </Dugme>
                   </div>
                 )}
               </div>
@@ -451,14 +451,14 @@ export const App: React.FC = () => {
         }
         durum={
           <>
-            <button type="button" className="indir-durum-eklenti" onClick={() => setIsExtensionOpen(true)} title={t.toolbar.extension}>
+            <Dugme className="indir-durum-eklenti" onClick={() => setIsExtensionOpen(true)} title={t.toolbar.extension}>
               <span className={`indir-nokta${eklentiBagli ? " is-bagli" : ""}`} aria-hidden="true" />
               <span>
                 {eklentiBagli
                   ? `${t.statusBar.extensionConnected}${extensionInfo?.browser ? ` (${extensionInfo.browser.toUpperCase()})` : ""}`
                   : t.statusBar.extensionNotConnected}
               </span>
-            </button>
+            </Dugme>
             <span className="indir-durum-sayac" title={t.statusBar.totalDownloads}>
               <List aria-hidden="true" />
               <span>{items.length}</span>
@@ -529,33 +529,19 @@ export const App: React.FC = () => {
 
       {/* Auto Update Notification Toast */}
       {(updateDownloadedVersion || updateError) && (
-        <div className="fixed bottom-10 right-4 z-50 bg-card border border-accent-line shadow-2xl rounded-lg p-3.5 max-w-sm flex items-start space-x-3 backdrop-blur-md">
-          <div className="w-8 h-8 rounded-full bg-accent-soft text-accent-lt flex items-center justify-center shrink-0 mt-0.5">
-            <CloudDownload size={16} />
+        <div className="indir-bildirim tarus-ayar-alan">
+          <div className="indir-bildirim-simge">
+            <CloudDownload aria-hidden="true" />
           </div>
-          <div className="flex-1 min-w-0">
-            <h4 className="text-fs-sm font-semibold text-nwhite">Yeni Sürüm Hazır!</h4>
-            <p className="text-fs-xs text-na0a7b6 mt-0.5 leading-relaxed">
+          <div className="indir-bildirim-metin">
+            <h4 className="indir-bildirim-baslik">Yeni Sürüm Hazır!</h4>
+            <p className="indir-bildirim-aciklama">
               İndirme Yöneticisi {updateDownloadedVersion} indirildi. Güncellemeyi tamamlamak için yeniden başlatın.
             </p>
-            {updateError && (
-              <p className="text-fs-xs text-danger-text mt-1.5 leading-relaxed break-words">
-                Güncelleme kurulamadı: {updateError}
-              </p>
-            )}
-            <div className="mt-2.5 flex items-center space-x-2">
-              <button
-                onClick={() => invoke("restart_and_update")}
-                className="px-2.5 py-1 text-fs-sm bg-accent hover:bg-accent-lt text-white rounded font-medium shadow-sm transition-colors"
-              >
-                Yeniden Başlat ve Güncelle
-              </button>
-              <button
-                onClick={() => { setUpdateDownloadedVersion(null); setUpdateError(null); }}
-                className="px-2 py-1 text-fs-sm text-n8e95a5 hover:text-nwhite transition-colors"
-              >
-                Sonra
-              </button>
+            {updateError && <p className="indir-bildirim-aciklama is-hata">Güncelleme kurulamadı: {updateError}</p>}
+            <div className="indir-eylem-grup">
+              <Dugme gorunum="birincil" onClick={() => invoke("restart_and_update")}>Yeniden Başlat ve Güncelle</Dugme>
+              <Dugme onClick={() => { setUpdateDownloadedVersion(null); setUpdateError(null); }}>Sonra</Dugme>
             </div>
           </div>
         </div>
