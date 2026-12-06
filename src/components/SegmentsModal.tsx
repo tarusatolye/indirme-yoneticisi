@@ -22,6 +22,12 @@ export const SegmentsModal: React.FC<DownloadDetailModalProps> = ({
   onOpenFolder,
   lang,
 }) => {
+  React.useEffect(() => {
+    if (!item) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [item, onClose]);
   const [showDetails, setShowDetails] = useState(true);
   const [autoClose, setAutoClose] = useState(false);
   const t = translations[lang];

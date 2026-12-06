@@ -54,6 +54,7 @@ export const AyarlarPenceresi: React.FC = () => {
   const [s, setS] = useState<AppSettings>(VARSAYILAN);
   const [yuklendi, setYuklendi] = useState(false);
   const [surum, setSurum] = useState(__APP_VERSION__);
+  const [ayarDosyasi, setAyarDosyasi] = useState("");
   const [durum, setDurum] = useState<GuncellemeDurumu>({ kind: "idle" });
   const [ext, setExt] = useState<ExtensionInfo | null>(null);
   const [kopyalandi, setKopyalandi] = useState(false);
@@ -64,7 +65,7 @@ export const AyarlarPenceresi: React.FC = () => {
 
   useEffect(() => {
     invoke<AppSettings>("get_settings").then((x) => { setS({ ...VARSAYILAN, ...x, theme: temaNormallestir(x.theme) }); setYuklendi(true); }).catch(console.error);
-    invoke<{ version: string }>("get_app_info").then((i) => setSurum(i.version)).catch(console.error);
+    invoke<{ version: string; configPath?: string }>("get_app_info").then((i) => { setSurum(i.version); setAyarDosyasi(i.configPath || ""); }).catch(console.error);
     invoke<GuncellemeDurumu>("get_update_state").then(setDurum).catch(console.error);
     invoke<ExtensionInfo>("get_extension_info").then(setExt).catch(console.error);
     const kapat = [
@@ -147,6 +148,7 @@ export const AyarlarPenceresi: React.FC = () => {
           onDil={(l) => kaydet({ language: l })}
           giristeBaslat={!!s.start_at_login}
           onGiristeBaslat={(v) => kaydet({ start_at_login: v })}
+          ayarDosyasi={ayarDosyasi}
           ek={
             <>
               <AyarSatiri etiket={sp.downloadDir} aciklama={sp.downloadDirDesc}>

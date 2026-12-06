@@ -31,6 +31,12 @@ export const ExtensionModal: React.FC<ExtensionModalProps> = ({
   lang,
   port = 48213,
 }) => {
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose]);
   if (!isOpen) return null;
 
   const t = translations[lang].extensionModal;
