@@ -8,7 +8,7 @@ import {
 } from "./components/ayarlar";
 import { AppSettings, ExtensionInfo, ThemeMode } from "./types";
 import { translations } from "./i18n";
-import { temaNormallestir, temaUygula } from "./tema";
+import { temaNormallestir } from "./tema";
 
 const DEPO = "https://github.com/tarusatolye/indirme-yoneticisi";
 // Kompakt: tek satır (Hakkında 600 px yüksekliğe sığsın).
@@ -50,7 +50,7 @@ const SayiGirisi: React.FC<{ deger: number; en: number; çok: number; etiket: st
   );
 };
 
-export const AyarlarPenceresi: React.FC = () => {
+export const AyarlarGorunumu: React.FC = () => {
   const [s, setS] = useState<AppSettings>(VARSAYILAN);
   const [yuklendi, setYuklendi] = useState(false);
   const [surum, setSurum] = useState(__APP_VERSION__);
@@ -78,8 +78,6 @@ export const AyarlarPenceresi: React.FC = () => {
     return () => kapat.forEach((p) => p.then((f) => f()));
   }, []);
 
-  useEffect(() => temaUygula(s.theme), [s.theme]);
-  useEffect(() => { document.title = sp.title; }, [sp.title]);
 
   /** Anında kayıt: yerel durum + ana süreç (ana pencere `settings_changed` ile haberdar olur). */
   const kaydet = useCallback((yama: Partial<AppSettings>) => {

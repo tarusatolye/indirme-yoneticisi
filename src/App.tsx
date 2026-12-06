@@ -25,6 +25,7 @@ import { ConfirmModal } from "./components/ConfirmModal";
 import { translations } from "./i18n";
 import { temaUygula } from "./tema";
 import { useEscape } from "./useEscape";
+import { AyarlarGorunumu } from "./AyarlarGorunumu";
 import { BosDurum, Dugme, SimgeDugmesi, UygulamaKabugu } from "./components/ayarlar";
 
 export const App: React.FC = () => {
@@ -46,6 +47,8 @@ export const App: React.FC = () => {
 
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isExtensionOpen, setIsExtensionOpen] = useState(false);
+  // Ayarlar ana pencerenin içinde sayfa olarak açılır (ayrı pencere yok).
+  const [ayarlarAcik, setAyarlarAcik] = useState(false);
   const [extensionInfo, setExtensionInfo] = useState<ExtensionInfo | null>(null);
   const [detailItem, setDetailItem] = useState<DownloadItem | null>(null);
   const [updateDownloadedVersion, setUpdateDownloadedVersion] = useState<string | null>(null);
@@ -389,7 +392,7 @@ export const App: React.FC = () => {
                 <SimgeDugmesi simge={Puzzle} etiket={eklentiBasligi} onClick={() => setIsExtensionOpen(true)} />
                 <span className={`indir-nokta${eklentiBagli ? " is-bagli" : ""}`} aria-hidden="true" />
               </span>
-              <SimgeDugmesi simge={SettingsIcon} etiket={t.toolbar.settings} onClick={() => invoke("open_settings")} />
+              <SimgeDugmesi simge={SettingsIcon} etiket={t.toolbar.settings} onClick={() => setAyarlarAcik(true)} />
             </div>
             <div className="indir-arama">
               <Search aria-hidden="true" />
@@ -405,14 +408,25 @@ export const App: React.FC = () => {
           </>
         }
         yan={
+          <div className="indir-yan">
           <Sidebar
-            selectedCategory={selectedCategory}
-            onSelectCategory={setSelectedCategory}
+            selectedCategory={ayarlarAcik ? "" : selectedCategory}
+            onSelectCategory={(c) => { setSelectedCategory(c); setAyarlarAcik(false); }}
             items={items}
             lang={lang}
             onClearFinished={handleClearFinished}
             onClearUnfinished={handleClearUnfinished}
           />
+          <button
+            type="button"
+            className={`indir-yan-oge${ayarlarAcik ? " is-aktif" : ""}`}
+            aria-current={ayarlarAcik ? "page" : undefined}
+            onClick={() => setAyarlarAcik(true)}
+          >
+            <SettingsIcon aria-hidden="true" />
+            <span>{t.toolbar.settings}</span>
+          </button>
+          </div>
         }
         durum={
           <>
@@ -436,6 +450,7 @@ export const App: React.FC = () => {
           </>
         }
       >
+        {ayarlarAcik ? <AyarlarGorunumu /> : (
         <DownloadTable
           items={filteredItems}
           selectedIds={selectedIds}
@@ -451,6 +466,7 @@ export const App: React.FC = () => {
           lang={lang}
           bos={bos}
         />
+        )}
       </UygulamaKabugu>
 
       {/* Modals */}

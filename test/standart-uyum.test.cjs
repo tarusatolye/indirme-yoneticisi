@@ -91,13 +91,17 @@ test('tema: varsayılan sistem, açık palet tanımlı, nötr renkler sabit hex 
   assert.deepEqual(kaba, []);
 });
 
-test('Ayarlar modal değil, ayrı pencere: kit kopyası, 780×600 pencere, anında kayıt', () => {
+test('Ayarlar ana pencerede sayfa: kit kopyası, ayrı pencere yok, anında kayıt', () => {
   const kok = path.join(__dirname, '..');
   const oku = (...p) => fs.readFileSync(path.join(kok, ...p), 'utf8');
-  // Eski modal ve Kaydet/Vazgeç yok.
+  // Eski modal, Kaydet/Vazgeç ve ayrı pencere yok.
   assert.ok(!fs.existsSync(path.join(kok, 'src', 'components', 'SettingsModal.tsx')));
+  assert.ok(!fs.existsSync(path.join(kok, 'ayarlar.html')));
   assert.ok(!/SettingsModal/.test(oku('src', 'App.tsx')));
-  assert.ok(!/settingsModal\.(save|cancel)/.test(oku('src', 'AyarlarPenceresi.tsx')));
+  assert.ok(!/settingsModal\.(save|cancel)/.test(oku('src', 'AyarlarGorunumu.tsx')));
+  const main = oku('electron', 'main.cjs');
+  assert.ok(!/openSettingsWindow|open_settings|settingsWindow/.test(main));
+  assert.ok(!/ayarlar\.html/.test(oku('vite.config.ts')));
   // Kit dosyaları ve kabuk bağımlılıkları yerinde.
   for (const f of ['AyarlarSayfasi', 'AyarBolumu', 'AyarSatiri', 'Anahtar', 'Secim', 'Dugme', 'SekmeSimgeleri', 'TemaBolumu',
     'GenelBolumu', 'GuncellemeKarti', 'HakkindaBolumu']) {
@@ -107,18 +111,15 @@ test('Ayarlar modal değil, ayrı pencere: kit kopyası, 780×600 pencere, anın
     'src/components/ui/Combobox.tsx', 'src/utils/turkce.ts']) {
     assert.ok(fs.existsSync(path.join(kok, f)), `${f} yok`);
   }
-  // Ayrı pencere, standart boyut (AYAR_PENCERE ile aynı).
-  const kit = oku('src', 'components', 'ayarlar', 'AyarlarSayfasi.tsx');
-  assert.match(kit, /genislik: 780, yukseklik: 600, enAzGenislik: 680, enAzYukseklik: 480/);
-  const main = oku('electron', 'main.cjs');
-  assert.match(main, /AYAR_PENCERE = \{ width: 780, height: 600, minWidth: 680, minHeight: 480 \}/);
-  assert.match(main, /case 'open_settings'/);
-  assert.match(oku('vite.config.ts'), /ayarlar: resolve\(__dirname, "ayarlar\.html"\)/);
+  // Ana pencere: dişli düğmesi ve yan menü öğesi sayfayı açar, içerik AyarlarGorunumu olur.
+  const app = oku('src', 'App.tsx');
+  assert.match(app, /ayarlarAcik \? <AyarlarGorunumu/);
+  assert.equal((app.match(/setAyarlarAcik\(true\)/g) || []).length >= 2, true);
   // Sekmeler: Tema ilk (kit), Genel, eklenti, Hakkında + güncelleme kartı; anında kayıt.
-  const pencere = oku('src', 'AyarlarPenceresi.tsx');
-  assert.match(pencere, /tur: "eklenti"/);
-  assert.match(pencere, /<GuncellemeKarti/);
-  assert.match(pencere, /invoke\("save_settings"/);
+  const sayfa = oku('src', 'AyarlarGorunumu.tsx');
+  assert.match(sayfa, /tur: "eklenti"/);
+  assert.match(sayfa, /<GuncellemeKarti/);
+  assert.match(sayfa, /invoke\("save_settings"/);
 });
 
 test('güncelleme durumu electron-updater olaylarından üretilir', () => {

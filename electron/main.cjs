@@ -112,7 +112,6 @@ function getFileNameFromUrl(url) {
 }
 
 let mainWindow = null;
-let settingsWindow = null;
 
 // Olay, açık tüm pencerelere (ana pencere + Ayarlar penceresi) gider.
 function emitTauriEvent(event, payload) {
@@ -379,10 +378,6 @@ ipcMain.handle('tauri-invoke', async (_e, cmd, args) => {
     case 'get_app_info':
       return { version: app.getVersion(), configPath: settingsJsonPath, packaged: app.isPackaged };
 
-    case 'open_settings':
-      openSettingsWindow();
-      return true;
-
     case 'open_external': {
       const url = String(args?.url || '');
       if (/^https:\/\//i.test(url)) shell.openExternal(url);
@@ -577,9 +572,6 @@ ipcMain.handle('tauri-invoke', async (_e, cmd, args) => {
   }
 });
 
-// Ayarlar modal değil, ayrı pencere (masaüstü standardı §3A): 780×600, en az 680×480.
-const AYAR_PENCERE = { width: 780, height: 600, minWidth: 680, minHeight: 480 };
-
 function applyLoginItem() {
   if (!app.isPackaged) return; // geliştirme sırasında Electron çalıştırıcısı oturum açılışına eklenmez
   try {
@@ -587,38 +579,6 @@ function applyLoginItem() {
   } catch (e) {
     console.error('Failed to set login item:', e);
   }
-}
-
-function openSettingsWindow() {
-  if (settingsWindow && !settingsWindow.isDestroyed()) {
-    if (settingsWindow.isMinimized()) settingsWindow.restore();
-    settingsWindow.focus();
-    return;
-  }
-  settingsWindow = new BrowserWindow({
-    ...AYAR_PENCERE,
-    resizable: true,
-    title: settings.language === 'en' ? 'Settings' : 'Ayarlar',
-    icon: path.join(__dirname, '..', 'docs', 'icon.png'),
-    backgroundColor: '#1e2124',
-    show: false,
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.cjs'),
-      contextIsolation: true,
-      nodeIntegration: false
-    }
-  });
-  settingsWindow.setMenuBarVisibility(false);
-  settingsWindow.once('ready-to-show', () => settingsWindow && settingsWindow.show());
-  const distPath = path.join(__dirname, '..', 'dist', 'ayarlar.html');
-  if (fs.existsSync(distPath)) {
-    settingsWindow.loadFile(distPath);
-  } else {
-    settingsWindow.loadURL('http://localhost:5173/ayarlar.html');
-  }
-  settingsWindow.on('closed', () => {
-    settingsWindow = null;
-  });
 }
 
 function createWindow() {
