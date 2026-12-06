@@ -19,6 +19,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "node --test test/*.test.cjs",
+    "denetim": "node scripts/denetim.mjs .",
     "start": "electron electron/main.cjs",
     "dist": "npm run build && electron-builder",
     "dist:win": "node scripts/fetch-win-tools.cjs && npm run build && electron-builder --win nsis portable --x64 -c.productName=\"İndirme Yöneticisi\" -c.win.executableName=\"Indirme Yoneticisi\"",

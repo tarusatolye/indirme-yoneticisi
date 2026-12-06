@@ -1,0 +1,9 @@
+/* Tailwind girişi ve kabuk CSS içe aktarımları (yalnız bu dosya). Ayarlar kiti ve app.css main.tsx'ten gelir. */
+@import "./tarus-taban.css";
+@import "./tarus.css";
+@import "./tarus-bilesen.css";
+@import "./tarus-tema-yamasi.css";
+@import "./tarus-atomik.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

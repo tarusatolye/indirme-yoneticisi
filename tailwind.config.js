@@ -16,8 +16,11 @@ export default {
       },
       // Yazı ailesi kit tabanındaki Inter; ayrı monospace yok (sayılar `tabular-nums` ile hizalanır).
       fontFamily: { sans: ["Inter", "sans-serif"], mono: ["Inter", "sans-serif"] },
+      // Köşe ve ağırlık token köprüsü: Tailwind'in rounded-md / font-semibold sınıfları yerine kabuk token'ları.
+      borderRadius: { 'kose-sm': 'var(--r-sm)', 'kose-md': 'var(--r-md)', 'kose-lg': 'var(--r-lg)' },
+      fontWeight: { orta: '500', kalin: '600' },
       colors: {
-        card: 'var(--card)',
+        yuzey: 'var(--card)',
         muted2: 'var(--muted2)',
         'ovl-4': 'var(--ovl-4)',
         'danger-soft': 'color-mix(in srgb, var(--danger) 18%, transparent)',
