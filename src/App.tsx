@@ -386,6 +386,7 @@ export const App: React.FC = () => {
         uygulama={t.appTitle}
         simge={<img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />}
         className="indir-kabuk"
+        surum={__APP_VERSION__}
         arac={
           <>
             <div className="indir-arac-grup">
@@ -450,7 +451,6 @@ export const App: React.FC = () => {
         }
         durum={
           <>
-            <span className="indir-surum">{__APP_VERSION__}</span>
             <button type="button" className="indir-durum-eklenti" onClick={() => setIsExtensionOpen(true)} title={t.toolbar.extension}>
               <span className={`indir-nokta${eklentiBagli ? " is-bagli" : ""}`} aria-hidden="true" />
               <span>
