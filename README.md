@@ -1,16 +1,16 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/afis-koyu.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/readme/afis-acik.svg">
-  <img alt="tarus İndirme Yöneticisi — macOS ve Windows" src="docs/readme/afis-koyu.svg" width="100%">
+  <img alt="tarus tIDM — macOS ve Windows" src="docs/readme/afis-koyu.svg" width="100%">
 </picture>
 
 <p align="center">
-  <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/github/license/tarusatolye/indirme-yoneticisi?style=flat-square&color=c8b89a&labelColor=0c0b0a&label=lisans"></a>
+  <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/github/license/tarusatolye/tIDM?style=flat-square&color=c8b89a&labelColor=0c0b0a&label=lisans"></a>
   <img alt="Platform: macOS ve Windows" src="https://img.shields.io/badge/platform-macOS%20%C2%B7%20Windows-c8b89a?style=flat-square&labelColor=0c0b0a">
-  <a href="https://github.com/tarusatolye/indirme-yoneticisi/releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/tarusatolye/indirme-yoneticisi?style=flat-square&color=c8b89a&labelColor=0c0b0a&label=s%C3%BCr%C3%BCm"></a>
+  <a href="https://github.com/tarusatolye/tIDM/releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/tarusatolye/tIDM?style=flat-square&color=c8b89a&labelColor=0c0b0a&label=s%C3%BCr%C3%BCm"></a>
 </p>
 
-**İndirme Yöneticisi**, macOS ve Windows için hızlı ve sade bir indirme aracıdır. Tarayıcıdaki indirmeleri yakalar, dosyayı parçalara bölüp aynı anda indirir, yarıda kalanı kaldığı yerden sürdürür.
+**tIDM**, macOS ve Windows için hızlı ve sade bir indirme aracıdır. Tarayıcıdaki indirmeleri yakalar, dosyayı parçalara bölüp aynı anda indirir, yarıda kalanı kaldığı yerden sürdürür.
 
 <img src="docs/readme/ekran-ana.png" alt="Ana pencere: indirme listesi ve kategoriler" width="100%">
 
@@ -36,7 +36,7 @@
 
 ### ◢ Kurulum
 
-[**Son sürümü indir →**](https://github.com/tarusatolye/indirme-yoneticisi/releases/latest)
+[**Son sürümü indir →**](https://github.com/tarusatolye/tIDM/releases/latest)
 
 | Sistem | Dosya |
 |---|---|
@@ -70,7 +70,7 @@ npm run dist:win     # Windows: kurulum ve taşınabilir exe
 <details>
 <summary><b>English</b></summary>
 
-**İndirme Yöneticisi** (Download Manager) is a fast, simple download manager for macOS and Windows. It catches browser downloads (Chrome, Edge, Brave, Firefox), splits files into parallel segments, resumes interrupted downloads and saves page videos via yt-dlp and FFmpeg. Everything stays on your computer. Get it from [Releases](https://github.com/tarusatolye/indirme-yoneticisi/releases/latest). MIT licensed.
+**tIDM** (Download Manager) is a fast, simple download manager for macOS and Windows. It catches browser downloads (Chrome, Edge, Brave, Firefox), splits files into parallel segments, resumes interrupted downloads and saves page videos via yt-dlp and FFmpeg. Everything stays on your computer. Get it from [Releases](https://github.com/tarusatolye/tIDM/releases/latest). MIT licensed.
 
 </details>
 

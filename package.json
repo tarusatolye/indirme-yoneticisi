@@ -7,7 +7,7 @@
   "copyright": "Copyright © 2026 tarusatolye",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tarusatolye/indirme-yoneticisi.git"
+    "url": "https://github.com/tarusatolye/tIDM.git"
   },
   "main": "electron/main.cjs",
   "scripts": {
