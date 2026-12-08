@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/afis-koyu.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/readme/afis-acik.svg">
-  <img alt="tarus tIDM — macOS ve Windows" src="docs/readme/afis-koyu.svg" width="100%">
+  <img alt="tIDM — macOS ve Windows" src="docs/readme/afis-koyu.svg" width="100%">
 </picture>
 
 <p align="center">
@@ -61,16 +61,16 @@ npm run dist:win     # Windows: kurulum ve taşınabilir exe
 
 ### ◢ Lisans ve atıf
 
-[MIT](LICENSE) © 2026 tarusatolye. Video indirme için [yt-dlp](https://github.com/yt-dlp/yt-dlp) ve [FFmpeg](https://ffmpeg.org) kullanılır; her biri kendi lisansıyla dağıtılır.
+[MIT](LICENSE) © 2026 tarusatolye. Kullanım koşulları ve sorumluluk reddi: [KULLANIM-SOZLESMESI.md](KULLANIM-SOZLESMESI.md). Video indirme için [yt-dlp](https://github.com/yt-dlp/yt-dlp) ve [FFmpeg](https://ffmpeg.org) kullanılır; her biri kendi lisansıyla dağıtılır.
 
-İndirme Yöneticisi genel amaçlı bir araçtır. İndirilen içeriğin telif ve kullanım koşullarına uygunluğundan kullanıcı sorumludur.
+tIDM genel amaçlı bir araçtır. İndirilen içeriğin telif ve kullanım koşullarına uygunluğundan kullanıcı sorumludur.
 
 ---
 
 <details>
 <summary><b>English</b></summary>
 
-**tIDM** (Download Manager) is a fast, simple download manager for macOS and Windows. It catches browser downloads (Chrome, Edge, Brave, Firefox), splits files into parallel segments, resumes interrupted downloads and saves page videos via yt-dlp and FFmpeg. Everything stays on your computer. Get it from [Releases](https://github.com/tarusatolye/tIDM/releases/latest). MIT licensed.
+**tIDM** is a fast, simple download manager for macOS and Windows. It catches browser downloads (Chrome, Edge, Brave, Firefox), splits files into parallel segments, resumes interrupted downloads and saves page videos via yt-dlp and FFmpeg. Everything stays on your computer. Get it from [Releases](https://github.com/tarusatolye/tIDM/releases/latest). MIT licensed.
 
 </details>
 
