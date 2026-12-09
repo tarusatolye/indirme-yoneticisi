@@ -1,7 +1,7 @@
 {
   "name": "indirme-yoneticisi",
   "private": true,
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "tarus indirme yöneticisi — hızlı ve açık kaynak kodlu indirme yöneticisi",
   "author": "tarusatolye <yazilim@tarus.tr>",
   "copyright": "Copyright © 2026 tarusatolye",
@@ -22,19 +22,19 @@
     "denetim": "node scripts/denetim.mjs .",
     "start": "electron electron/main.cjs",
     "dist": "npm run build && electron-builder",
-    "dist:win": "node scripts/fetch-win-tools.cjs && npm run build && electron-builder --win nsis portable --x64 -c.productName=\"İndirme Yöneticisi\" -c.win.executableName=\"Indirme Yoneticisi\"",
+    "dist:win": "node scripts/fetch-win-tools.cjs && npm run build && electron-builder --win nsis portable --x64 -c.productName=\"tIDM\" -c.win.executableName=\"tIDM\"",
     "dist:mac": "export APPLE_KEYCHAIN_PROFILE=\"${APPLE_KEYCHAIN_PROFILE:-tarus-notary}\" && npm run build && electron-builder --mac dmg zip --arm64"
   },
   "build": {
     "afterSign": "scripts/notarize.cjs",
     "appId": "tr.tarus.indirmeyoneticisi",
-    "productName": "Indirme Yoneticisi",
+    "productName": "tIDM",
     "copyright": "Copyright © 2026 tarusatolye",
     "publish": [
       {
         "provider": "github",
         "owner": "tarusatolye",
-        "repo": "indirme-yoneticisi"
+        "repo": "tIDM"
       }
     ],
     "directories": {
@@ -70,17 +70,17 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "İndirme Yöneticisi",
-      "uninstallDisplayName": "İndirme Yöneticisi",
+      "shortcutName": "tIDM",
+      "uninstallDisplayName": "tIDM",
       "license": "build/license.txt",
-      "artifactName": "Indirme-Yoneticisi-Setup-${version}.${ext}"
+      "artifactName": "tIDM-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "Indirme-Yoneticisi-${version}-portable.${ext}"
+      "artifactName": "tIDM-${version}-portable.${ext}"
     },
     "protocols": [
       {
-        "name": "Indirme Yoneticisi",
+        "name": "tIDM",
         "schemes": [
           "indirmeyoneticisi",
           "tarus-dm"
@@ -110,7 +110,7 @@
       ],
       "icon": "build/icon.icns",
       "category": "public.app-category.utilities",
-      "artifactName": "Indirme-Yoneticisi-${version}-mac.${ext}",
+      "artifactName": "tIDM-${version}-mac.${ext}",
       "extraResources": [
         {
           "from": "bin",
@@ -122,12 +122,12 @@
         }
       ],
       "extendInfo": {
-        "CFBundleDisplayName": "Indirme Yoneticisi",
+        "CFBundleDisplayName": "tIDM",
         "LSHasLocalizedDisplayName": true
       }
     },
     "dmg": {
-      "title": "Indirme Yoneticisi",
+      "title": "tIDM",
       "contents": [
         {
           "x": 130,

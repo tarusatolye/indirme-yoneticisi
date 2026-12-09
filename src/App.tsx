@@ -536,7 +536,7 @@ export const App: React.FC = () => {
           <div className="indir-bildirim-metin">
             <h4 className="indir-bildirim-baslik">Yeni Sürüm Hazır!</h4>
             <p className="indir-bildirim-aciklama">
-              İndirme Yöneticisi {updateDownloadedVersion} indirildi. Güncellemeyi tamamlamak için yeniden başlatın.
+              tIDM {updateDownloadedVersion} indirildi. Güncellemeyi tamamlamak için yeniden başlatın.
             </p>
             {updateError && <p className="indir-bildirim-aciklama is-hata">Güncelleme kurulamadı: {updateError}</p>}
             <div className="indir-eylem-grup">

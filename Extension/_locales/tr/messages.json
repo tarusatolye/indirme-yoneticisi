@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "İndirme Yöneticisi"
+    "message": "tIDM"
   },
   "extDesc": {
-    "message": "Tarayıcı indirmelerini İndirme Yöneticisi uygulamasına yönlendirir ve sayfalardaki videoları yakalar."
+    "message": "Tarayıcı indirmelerini tIDM uygulamasına yönlendirir ve sayfalardaki videoları yakalar."
   },
   "menuDownloadLink": {
-    "message": "İndirme Yöneticisi ile indir"
+    "message": "tIDM ile indir"
   },
   "menuPageVideo": {
     "message": "Bu sayfadaki videoyu indir (yt-dlp)"
@@ -18,13 +18,13 @@
     "message": "Video indirmesi başlatıldı"
   },
   "notifLaunchingTitle": {
-    "message": "İndirme Yöneticisi başlatılıyor"
+    "message": "tIDM başlatılıyor"
   },
   "notifLaunchingBody": {
     "message": "Tarayıcı uygulamayı açmak için izin isterse onaylayın; indirme ardından başlayacak."
   },
   "notifOfflineTitle": {
-    "message": "İndirme Yöneticisi çalışmıyor"
+    "message": "tIDM çalışmıyor"
   },
   "notifOfflineBody": {
     "message": "Uygulamayı açın ve tekrar deneyin."
@@ -52,7 +52,7 @@
     "message": "Uygulama kapalı"
   },
   "popupOfflineBox": {
-    "message": "Uygulama çalışmıyor. İndirme Yöneticisi uygulamasını açın."
+    "message": "Uygulama çalışmıyor. tIDM uygulamasını açın."
   },
   "popupLaunch": {
     "message": "Uygulamayı Aç"

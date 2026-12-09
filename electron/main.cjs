@@ -592,7 +592,7 @@ function createWindow() {
     useContentSize: true, // 780×600 içerik alanı (Tauri iç boyutuyla aynı)
     center: true,
     resizable: true,
-    title: 'İndirme Yöneticisi',
+    title: 'tIDM',
     icon: path.join(__dirname, '..', 'docs', 'icon.png'),
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#050505' : '#f1f5f9', // kit karanlik/modern --bg (yalnız ilk boyama; sonra tema belirler)
     webPreferences: {

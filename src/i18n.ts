@@ -1,6 +1,6 @@
 export const translations = {
   tr: {
-    appTitle: "İndirme Yöneticisi",
+    appTitle: "tIDM",
     toolbar: {
       addUrl: "Bağlantı Ekle",
       startQueue: "Kuyruğu Başlat",
@@ -145,7 +145,7 @@ export const translations = {
       themeDark: "Koyu",
       save: "Kaydet",
       cancel: "Vazgeç",
-      aboutTitle: "İndirme Yöneticisi",
+      aboutTitle: "tIDM",
       aboutSubtitle: "Hızlı, Güvenli ve Açık Kaynak Kodlu İndirme Yöneticisi",
       version: "Sürüm",
       license: "Lisans",
@@ -188,7 +188,7 @@ export const translations = {
     },
   },
   en: {
-    appTitle: "Download Manager",
+    appTitle: "tIDM",
     toolbar: {
       addUrl: "Add URL",
       startQueue: "Start Queue",
@@ -333,7 +333,7 @@ export const translations = {
       themeDark: "Dark",
       save: "Save",
       cancel: "Cancel",
-      aboutTitle: "Download Manager",
+      aboutTitle: "tIDM",
       aboutSubtitle: "Fast, Secure and Open Source Download Manager",
       version: "Version",
       license: "License",
